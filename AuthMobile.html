@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verbo — Вход и язык (Mobile)</title>
+  <script src="tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#A63A21',
+        'success': '#1E6B43',
+        'on-success': '#FFFFFF',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C1B1B',
+        'light-on-primary-container': '#858383',
+        'light-secondary': '#A63A21',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD2',
+        'light-on-secondary-container': '#6F1300',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#E0E3E3',
+        'light-on-surface-variant': '#444748',
+        'light-outline': '#747878',
+        'light-outline-variant': '#C4C7C7',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'dark-primary': '#C8C6C5',
+        'dark-on-primary': '#313030',
+        'dark-primary-container': '#141414',
+        'dark-on-primary-container': '#807E7E',
+        'dark-secondary': '#FFB4A3',
+        'dark-on-secondary': '#630F00',
+        'dark-secondary-container': '#89250E',
+        'dark-on-secondary-container': '#FFA089',
+        'dark-tertiary': '#CAC6C4',
+        'dark-on-tertiary': '#32302F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#444748',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-outline': '#8E9192',
+        'dark-outline-variant': '#444748',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'arch': '48px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'card-flip': '500ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=STIX+Two+Text:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="catalog.js"></script>
+  <script>window.VerboMobile = true;
+    const preferMobile = matchMedia('(max-width: 767px)').matches;
+    const deviceChoice = new URLSearchParams(location.search).get('view');
+    const alternate = window.VerboRoutes["auth"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
+    if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
+  </script>
+  <script src="progress.js"></script>
+  <script src="conjugation.js"></script>
+  <script src="interface.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Minimal Mobile Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="LandingMobile.html" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary" aria-label="На главную">
+          <span data-design-text-token="title-md" class="font-display text-title-md">V</span>
+        </a>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">VERBO</span>
+      </div>
+    </header>
+
+    <!-- Mobile Auth & Language Content -->
+    <main class="flex-1 flex flex-col gap-gutter-xl px-gutter-lg py-gutter-xl">
+      <div class="flex items-center gap-gutter-md border-b border-light-outline-variant pb-gutter-sm" role="tablist" aria-label="Режим входа">
+        <button type="button" id="tab-login" role="tab" aria-selected="true" class="font-headline text-headline-md text-light-primary underline underline-offset-8">
+          <span data-design-text-token="headline-md" id="lbl-tab-login">Вход</span>
+        </button>
+        <button type="button" id="tab-register" role="tab" aria-selected="false" class="font-headline text-headline-md text-light-on-surface-variant">
+          <span data-design-text-token="headline-md" id="lbl-tab-register">Регистрация</span>
+        </button>
+      </div>
+
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="display-md-mobile" id="auth-title" class="font-display text-display-md-mobile text-light-primary">С возвращением</h1>
+        <p data-design-text-token="body-md" id="auth-sub" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Сохраняйте открытые иллюстрации и ежедневную серию на любом устройстве.
+        </p>
+      </section>
+
+      <form class="flex flex-col gap-gutter-lg" id="local-profile-form">
+        <label class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-xs focus-within:border-light-primary">
+          <span data-design-text-token="label-sm" id="lbl-email" class="font-label text-label-sm text-light-on-surface-variant">Электронная почта</span>
+          <input name="nickname" type="text" autocomplete="nickname" maxlength="40" placeholder="Как к вам обращаться?" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface focus:ring-0">
+        </label>
+
+        
+
+        <!-- Target Level (Register mode only) -->
+        <div id="register-level-row" class="hidden flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" id="lbl-level" class="font-label text-label-sm text-light-on-surface-variant">Стартовый уровень</span>
+          <div class="flex items-center gap-gutter-xs" role="group" aria-label="Стартовый уровень">
+            <button type="button" data-lvl="A1" class="lvl-pill flex-1 py-gutter-xs rounded-full bg-light-primary text-light-on-primary">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">A1</span>
+            </button>
+            <button type="button" data-lvl="A2" class="lvl-pill flex-1 py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">A2</span>
+            </button>
+            <button type="button" data-lvl="B1" class="lvl-pill flex-1 py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">B1</span>
+            </button>
+            <button type="button" data-lvl="B2" class="lvl-pill flex-1 py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">B2</span>
+            </button>
+            <button type="button" data-lvl="C1" class="lvl-pill flex-1 py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">C1</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary">
+          <span data-design-text-token="label-lg" id="lbl-submit" class="font-label text-label-lg">Войти в студию</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </form>
+
+      <div class="text-center border-t border-light-outline-variant pt-gutter-md">
+        <a href="DailyConjugationMobile.html" class="font-label text-label-sm text-light-on-surface-variant">
+          <span data-design-text-token="label-sm" id="lbl-guest">Продолжить без регистрации →</span>
+        </a>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    const COPY = {
+      ru: {
+        loginTab: 'Вход',
+        registerTab: 'Регистрация',
+        loginTitle: 'С возвращением',
+        registerTitle: 'Создать профиль',
+        loginSub: 'Сохраняйте открытые иллюстрации и ежедневную серию на любом устройстве.',
+        registerSub: 'Выберите язык подсказок и начните собирать коллекцию глаголов.',
+        email: 'Электронная почта',
+        password: 'Пароль',
+        lang: 'Основной язык интерфейса',
+        level: 'Стартовый уровень',
+        loginBtn: 'Войти в студию',
+        registerBtn: 'Создать аккаунт',
+        guest: 'Продолжить без регистрации →'
+      },
+      en: {
+        loginTab: 'Sign in',
+        registerTab: 'Sign up',
+        loginTitle: 'Welcome back',
+        registerTitle: 'Create profile',
+        loginSub: 'Keep your unlocked illustrations and daily streak synced across devices.',
+        registerSub: 'Choose your interface language and start collecting French verbs.',
+        email: 'Email address',
+        password: 'Password',
+        lang: 'Interface language',
+        level: 'Starting level',
+        loginBtn: 'Enter studio',
+        registerBtn: 'Create account',
+        guest: 'Continue without account →'
+      },
+      es: {
+        loginTab: 'Entrar',
+        registerTab: 'Registro',
+        loginTitle: 'Bienvenido',
+        registerTitle: 'Crear perfil',
+        loginSub: 'Guarda tus ilustraciones desbloqueadas y tu racha diaria.',
+        registerSub: 'Elige tu idioma de interfaz y empieza tu colección de verbos.',
+        email: 'Correo electrónico',
+        password: 'Contraseña',
+        lang: 'Idioma de la interfaz',
+        level: 'Nivel inicial',
+        loginBtn: 'Entrar al estudio',
+        registerBtn: 'Crear cuenta',
+        guest: 'Continuar sin registro →'
+      },
+      de: {
+        loginTab: 'Anmelden',
+        registerTab: 'Registrieren',
+        loginTitle: 'Willkommen',
+        registerTitle: 'Profil erstellen',
+        loginSub: 'Speichere freigeschaltete Illustrationen und deine tägliche Serie.',
+        registerSub: 'Wähle deine Sprache und starte deine Verben-Sammlung.',
+        email: 'E-Mail-Adresse',
+        password: 'Passwort',
+        lang: 'Oberflächensprache',
+        level: 'Startniveau',
+        loginBtn: 'Studio öffnen',
+        registerBtn: 'Konto erstellen',
+        guest: 'Ohne Registrierung testen →'
+      }
+    };
+
+    let mode = 'login';
+    let currentLang = 'ru';
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+    const levelRow = document.getElementById('register-level-row');
+
+    function applyCopy() {
+      const c = COPY[currentLang];
+      document.getElementById('lbl-tab-login').textContent = c.loginTab;
+      document.getElementById('lbl-tab-register').textContent = c.registerTab;
+      document.getElementById('auth-title').textContent = mode === 'login' ? c.loginTitle : c.registerTitle;
+      document.getElementById('auth-sub').textContent = mode === 'login' ? c.loginSub : c.registerSub;
+      document.getElementById('lbl-email').textContent = c.email;
+      document.getElementById('lbl-level').textContent = c.level;
+      document.getElementById('lbl-submit').textContent = mode === 'login' ? c.loginBtn : c.registerBtn;
+      document.getElementById('lbl-guest').textContent = c.guest;
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      if (mode === 'login') {
+        tabLogin.className = 'font-headline text-headline-md text-light-primary underline underline-offset-8';
+        tabRegister.className = 'font-headline text-headline-md text-light-on-surface-variant';
+        levelRow.classList.add('hidden');
+      } else {
+        tabRegister.className = 'font-headline text-headline-md text-light-primary underline underline-offset-8';
+        tabLogin.className = 'font-headline text-headline-md text-light-on-surface-variant';
+        levelRow.classList.remove('hidden');
+      }
+      applyCopy();
+      syncLocalCopy();
+    }
+
+    function syncLocalCopy() {
+      document.getElementById('lbl-tab-login').textContent = 'Мой профиль';
+      document.getElementById('lbl-tab-register').textContent = 'Выбрать цель';
+      document.getElementById('auth-title').textContent = 'Профиль Verbo';
+      document.getElementById('auth-sub').textContent = 'Имя и прогресс хранятся в этом браузере.';
+      document.getElementById('lbl-email').textContent = 'Имя';
+      document.getElementById('lbl-level').textContent = 'Целевой уровень';
+      document.getElementById('lbl-submit').textContent = 'Перейти к тренировкам';
+      document.getElementById('lbl-guest').textContent = 'Продолжить без профиля';
+    }
+    const localForm = document.getElementById('local-profile-form');
+    localForm.elements.nickname.value = Verbo.settings().nickname || '';
+    localForm.addEventListener('submit', event => {
+      event.preventDefault();
+      Verbo.setSetting('nickname', localForm.elements.nickname.value.trim());
+      window.location.href = Verbo.link('home');
+    });
+    syncLocalCopy();
+    tabLogin.addEventListener('click', () => setMode('login'));
+    tabRegister.addEventListener('click', () => setMode('register'));
+    document.querySelectorAll('.lvl-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lvl = btn.getAttribute('data-lvl');
+        Verbo.setSetting('level', lvl);
+        document.querySelectorAll('.lvl-pill').forEach((b) => {
+          const active = b.getAttribute('data-lvl') === lvl;
+          b.className = active
+            ? 'lvl-pill flex-1 py-gutter-xs rounded-full bg-light-primary text-light-on-primary'
+            : 'lvl-pill flex-1 py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface';
+        });
+      });
+    });
+
+  </script>
+
+
+</body></html>

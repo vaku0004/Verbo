@@ -1,0 +1,697 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verbo — Игра: Пропуски в тексте</title>
+  <script src="tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#A63A21',
+        'success': '#1E6B43',
+        'on-success': '#FFFFFF',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C1B1B',
+        'light-on-primary-container': '#858383',
+        'light-secondary': '#A63A21',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD2',
+        'light-on-secondary-container': '#6F1300',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#E0E3E3',
+        'light-on-surface-variant': '#444748',
+        'light-outline': '#747878',
+        'light-outline-variant': '#C4C7C7',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'dark-primary': '#C8C6C5',
+        'dark-on-primary': '#313030',
+        'dark-primary-container': '#141414',
+        'dark-on-primary-container': '#807E7E',
+        'dark-secondary': '#FFB4A3',
+        'dark-on-secondary': '#630F00',
+        'dark-secondary-container': '#89250E',
+        'dark-on-secondary-container': '#FFA089',
+        'dark-tertiary': '#CAC6C4',
+        'dark-on-tertiary': '#32302F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#444748',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-outline': '#8E9192',
+        'dark-outline-variant': '#444748',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'arch': '48px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'card-flip': '500ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=STIX+Two+Text:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="catalog.js"></script>
+  <script>window.VerboMobile = false;
+    const preferMobile = matchMedia('(max-width: 767px)').matches;
+    const deviceChoice = new URLSearchParams(location.search).get('view');
+    const alternate = window.VerboRoutes["game"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
+    if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
+  </script>
+  <script src="progress.js"></script>
+  <script src="conjugation.js"></script>
+  <script src="interface.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between max-w-screen-xl mx-auto px-page-margin py-gutter-lg gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <a href="../home-v2/HomeV2.html" class="flex items-center gap-gutter-md shrink-0" aria-label="На главную Verbo">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary">
+          <span data-design-text-token="title-lg" class="font-display text-title-lg">V</span>
+        </span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">VERBO</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs" role="group" aria-label="Выбор глагола">
+          <button type="button" data-verb="être" class="verb-pill px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">être</span>
+          </button>
+          <button type="button" data-verb="avoir" class="verb-pill px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">avoir</span>
+          </button>
+          <button type="button" data-verb="faire" class="verb-pill px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">faire</span>
+          </button>
+        </div>
+
+        <a href="DailyConjugation.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">К карточкам</span>
+        </a>
+
+        <a href="Profile.html" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change" aria-label="Личный кабинет" title="Личный кабинет">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Minimalist Centered Workspace -->
+    <main class="flex-1 flex flex-col justify-center gap-section max-w-3xl w-full mx-auto py-gutter-md">
+
+      <!-- Clean Title & 6-Game Steps -->
+      <section class="flex items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" id="game-eyebrow" class="font-mono text-mono-sm text-light-secondary uppercase">ИГРА 1 / 6 · ВСЕ ВРЕМЕНА</span>
+          <h1 data-design-text-token="display-md" id="game-title" class="font-display text-display-md text-light-primary">être</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs" id="game-steps" role="group" aria-label="6 игр">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Story with 6 Droppable Blanks -->
+      <section aria-label="Текст с пропусками" class="flex flex-col gap-gutter-md">
+        <div id="story-container" class="font-body text-body-lg text-light-on-surface leading-loose flex flex-col gap-gutter-md">
+          <!-- 6 lines rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Minimalist 6 Draggable Word Cards -->
+      <section aria-label="Слова для подстановки" class="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">Перетяните слово в пропуск</span>
+          <span data-design-text-token="mono-sm" id="filled-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">0 / 6</span>
+        </div>
+
+        <div id="word-bank" class="grid grid-cols-3 sm:grid-cols-6 gap-gutter-sm">
+          <!-- 6 draggable cards rendered by JS -->
+        </div>
+
+        <div id="game-feedback" class="hidden">
+          <span data-design-text-token="label-sm" id="feedback-text" class="font-label text-label-sm"></span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" id="check-game-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Проверить</span>
+            </button>
+
+            <button type="button" id="reset-game-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Сбросить</span>
+            </button>
+          </div>
+
+          <button type="button" id="next-game-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Следующая</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    const GAMES_DB = {
+      'être': [
+        {
+          pronoun: 'je',
+          lines: [
+            { before: 'Aujourd’hui, je ', answer: 'suis', after: ' prêt pour le voyage.' },
+            { before: 'Hier, j’', answer: 'ai été', after: ' surpris par la nouvelle.' },
+            { before: 'Quand j’', answer: 'étais', after: ' petit, j’habitais à Lyon.' },
+            { before: 'Demain, je ', answer: 'serai', after: ' à Paris dès le matin.' },
+            { before: 'À ta place, je ', answer: 'serais', after: ' plus prudent.' },
+            { before: 'Il faut que je ', answer: 'sois', after: ' à l’heure ce soir.' }
+          ]
+        },
+        {
+          pronoun: 'tu',
+          lines: [
+            { before: 'Tu ', answer: 'es', after: ' toujours très attentif.' },
+            { before: 'Hier, tu ', answer: 'as été', after: ' très patient avec nous.' },
+            { before: 'Autrefois, tu ', answer: 'étais', after: ' souvent ici.' },
+            { before: 'Demain, tu ', answer: 'seras', after: ' déjà à Nice.' },
+            { before: 'À ma place, tu ', answer: 'serais', after: ' ravi.' },
+            { before: 'Il faut que tu ', answer: 'sois', after: ' honnête.' }
+          ]
+        },
+        {
+          pronoun: 'il / elle',
+          lines: [
+            { before: 'Elle ', answer: 'est', after: ' déjà sur la scène.' },
+            { before: 'Il ', answer: 'a été', after: ' le premier à répondre.' },
+            { before: 'Le climat ', answer: 'était', after: ' doux au printemps.' },
+            { before: 'Il ', answer: 'sera', after: ' en route pendant deux heures.' },
+            { before: 'Elle ', answer: 'serait', after: ' d’accord avec ce plan.' },
+            { before: 'Il faut qu’elle ', answer: 'soit', after: ' prête avant midi.' }
+          ]
+        },
+        {
+          pronoun: 'nous',
+          lines: [
+            { before: 'Nous ', answer: 'sommes', after: ' déjà à la gare.' },
+            { before: 'Hier, nous ', answer: 'avons été', after: ' au musée ensemble.' },
+            { before: 'Nous ', answer: 'étions', after: ' ravis de cette rencontre.' },
+            { before: 'Nous ', answer: 'serons', after: ' prêts pour l’examen.' },
+            { before: 'Nous ', answer: 'serions', after: ' reconnaissants pour votre aide.' },
+            { before: 'Je veux que nous ', answer: 'soyons', after: ' ensemble.' }
+          ]
+        },
+        {
+          pronoun: 'vous',
+          lines: [
+            { before: 'Vous ', answer: 'êtes', after: ' très aimables de nous aider.' },
+            { before: 'Vous ', answer: 'avez été', after: ' formidables aujourd’hui.' },
+            { before: 'Vous ', answer: 'étiez', after: ' au premier rang.' },
+            { before: 'Vous ', answer: 'serez', after: ' fiers de vos progrès.' },
+            { before: 'Vous ', answer: 'seriez', after: ' surpris par ce résultat.' },
+            { before: 'Il est important que vous ', answer: 'soyez', after: ' calmes.' }
+          ]
+        },
+        {
+          pronoun: 'ils / elles',
+          lines: [
+            { before: 'Ils ', answer: 'sont', after: ' dans le jardin depuis une heure.' },
+            { before: 'L’an dernier, ils ', answer: 'ont été', after: ' à Nice en juillet.' },
+            { before: 'Ils ', answer: 'étaient', after: ' fatigués après le cours.' },
+            { before: 'Ils ', answer: 'seront', after: ' dans la salle à vingt heures.' },
+            { before: 'Si c’était possible, ils ', answer: 'seraient', after: ' très heureux.' },
+            { before: 'Je souhaite qu’ils ', answer: 'soient', after: ' heureux.' }
+          ]
+        }
+      ],
+      'avoir': [
+        {
+          pronoun: 'je',
+          lines: [
+            { before: 'J’', answer: 'ai', after: ' un nouveau roman français.' },
+            { before: 'J’', answer: 'ai eu', after: ' de la peine à le croire.' },
+            { before: 'J’', answer: 'avais', after: ' un vieux vélo bleu.' },
+            { before: 'J’', answer: 'aurai', after: ' une semaine de vacances.' },
+            { before: 'J’', answer: 'aurais', after: ' préféré attendre un peu.' },
+            { before: 'Je doute que j’', answer: 'aie', after: ' le temps ce soir.' }
+          ]
+        },
+        {
+          pronoun: 'tu',
+          lines: [
+            { before: 'Tu ', answer: 'as', after: ' la clé de la porte.' },
+            { before: 'Tu ', answer: 'as eu', after: ' un très bon réflexe.' },
+            { before: 'Tu ', answer: 'avais', after: ' toujours le sourire.' },
+            { before: 'Demain, tu ', answer: 'auras', after: ' enfin ta réponse.' },
+            { before: 'Tu ', answer: 'aurais', after: ' tort de partir si vite.' },
+            { before: 'Je veux que tu ', answer: 'aies', after: ' du succès.' }
+          ]
+        },
+        {
+          pronoun: 'il / elle',
+          lines: [
+            { before: 'Elle ', answer: 'a', after: ' un vrai talent.' },
+            { before: 'Elle ', answer: 'a eu', after: ' une lettre ce matin.' },
+            { before: 'Avant, il ', answer: 'avait', after: ' plus de temps libre.' },
+            { before: 'Il ', answer: 'aura', after: ' bientôt son permis.' },
+            { before: 'Elle ', answer: 'aurait', after: ' envie de voyager.' },
+            { before: 'Il faut qu’elle ', answer: 'ait', after: ' confiance en elle.' }
+          ]
+        },
+        {
+          pronoun: 'nous',
+          lines: [
+            { before: 'Nous ', answer: 'avons', after: ' une carte de la ville.' },
+            { before: 'Hier, nous ', answer: 'avons eu', after: ' beaucoup de chance.' },
+            { before: 'Nous ', answer: 'avions', after: ' le même objectif.' },
+            { before: 'Nous ', answer: 'aurons', after: ' une belle fête samedi.' },
+            { before: 'Nous ', answer: 'aurions', after: ' aimé rester plus longtemps.' },
+            { before: 'Il faut que nous ', answer: 'ayons', after: ' de la patience.' }
+          ]
+        },
+        {
+          pronoun: 'vous',
+          lines: [
+            { before: 'Vous ', answer: 'avez', after: ' déjà une grande expérience.' },
+            { before: 'Vous ', answer: 'avez eu', after: ' raison de venir.' },
+            { before: 'Vous ', answer: 'aviez', after: ' l’habitude de lire tôt.' },
+            { before: 'Vous ', answer: 'aurez', after: ' de bons résultats.' },
+            { before: 'Vous ', answer: 'auriez', after: ' besoin d’un peu de repos.' },
+            { before: 'Il faut que vous ', answer: 'ayez', after: ' un plan clair.' }
+          ]
+        },
+        {
+          pronoun: 'ils / elles',
+          lines: [
+            { before: 'Ils ', answer: 'ont', after: ' encore deux questions.' },
+            { before: 'Ils ', answer: 'ont eu', after: ' une réponse rapide.' },
+            { before: 'Ils ', answer: 'avaient', after: ' une maison au bord de la mer.' },
+            { before: 'Ils ', answer: 'auront', after: ' une réunion demain.' },
+            { before: 'Ils ', answer: 'auraient', after: ' une meilleure idée.' },
+            { before: 'J’espère qu’ils ', answer: 'aient', after: ' de la chance.' }
+          ]
+        }
+      ],
+      'faire': [
+        {
+          pronoun: 'je',
+          lines: [
+            { before: 'Je ', answer: 'fais', after: ' du sport chaque matin.' },
+            { before: 'Hier, j’', answer: 'ai fait', after: ' une longue promenade.' },
+            { before: 'Quand j’étais jeune, je ', answer: 'faisais', after: ' du piano.' },
+            { before: 'Demain, je ', answer: 'ferai', after: ' un gâteau au chocolat.' },
+            { before: 'À ta place, je ', answer: 'ferais', after: ' une pause.' },
+            { before: 'Il faut que je ', answer: 'fasse', after: ' attention.' }
+          ]
+        },
+        {
+          pronoun: 'tu',
+          lines: [
+            { before: 'Tu ', answer: 'fais', after: ' un excellent café.' },
+            { before: 'Tu ', answer: 'as fait', after: ' de gros progrès.' },
+            { before: 'Tu ', answer: 'faisais', after: ' souvent du vélo ici.' },
+            { before: 'Demain, tu ', answer: 'feras', after: ' le premier pas.' },
+            { before: 'Tu ', answer: 'ferais', after: ' mieux de rester.' },
+            { before: 'Je veux que tu ', answer: 'fasses', after: ' de ton mieux.' }
+          ]
+        },
+        {
+          pronoun: 'il / elle',
+          lines: [
+            { before: 'Elle ', answer: 'fait', after: ' toujours son travail à temps.' },
+            { before: 'Il ', answer: 'a fait', after: ' beau toute la semaine.' },
+            { before: 'Elle ', answer: 'faisait', after: ' la cuisine le dimanche.' },
+            { before: 'Il ', answer: 'fera', after: ' froid demain soir.' },
+            { before: 'Elle ', answer: 'ferait', after: ' un bon choix.' },
+            { before: 'Il faut qu’il ', answer: 'fasse', after: ' un effort.' }
+          ]
+        },
+        {
+          pronoun: 'nous',
+          lines: [
+            { before: 'Nous ', answer: 'faisons', after: ' nos valises ce soir.' },
+            { before: 'Nous ', answer: 'avons fait', after: ' le tour du lac.' },
+            { before: 'Nous ', answer: 'faisions', after: ' du théâtre au lycée.' },
+            { before: 'Nous ', answer: 'ferons', after: ' un voyage en septembre.' },
+            { before: 'Nous ', answer: 'ferions', after: ' volontiers ce projet.' },
+            { before: 'Il faut que nous ', answer: 'fassions', after: ' une liste.' }
+          ]
+        },
+        {
+          pronoun: 'vous',
+          lines: [
+            { before: 'Vous ', answer: 'faites', after: ' un travail remarquable.' },
+            { before: 'Vous ', answer: 'avez fait', after: ' le bon choix.' },
+            { before: 'Vous ', answer: 'faisiez', after: ' du ski chaque hiver.' },
+            { before: 'Vous ', answer: 'ferez', after: ' connaissance demain.' },
+            { before: 'Vous ', answer: 'feriez', after: ' bien d’accepter.' },
+            { before: 'Il est temps que vous ', answer: 'fassiez', after: ' signe.' }
+          ]
+        },
+        {
+          pronoun: 'ils / elles',
+          lines: [
+            { before: 'Ils ', answer: 'font', after: ' beaucoup de bruit.' },
+            { before: 'Ils ', answer: 'ont fait', after: ' une belle découverte.' },
+            { before: 'Ils ', answer: 'faisaient', after: ' leurs devoirs ensemble.' },
+            { before: 'Ils ', answer: 'feront', after: ' de leur mieux.' },
+            { before: 'Ils ', answer: 'feraient', after: ' un long voyage.' },
+            { before: 'Il faut qu’ils ', answer: 'fassent', after: ' silence.' }
+          ]
+        }
+      ]
+    };
+
+    const gameVerb = Verbo.requestedWord();
+    if (gameVerb && !GAMES_DB[gameVerb]) {
+      const forms = Conjugation.forms(gameVerb, Verbo.entry(gameVerb).group);
+      GAMES_DB[gameVerb] = forms[0].map(({ pronoun }, i) => ({
+        pronoun, lines: forms.map((tense, j) => ({
+          before: Verbo.names[j] + ' · ' + tense[i].pronoun + ' ', answer: tense[i].answer, after: ''
+        }))
+      }));
+    }
+    let currentVerb = gameVerb || 'être';
+    let currentGameIdx = 0;
+    let selectedSlotIdx = 0;
+    let slotValues = Array(6).fill(null);
+    let checked = false;
+    let shuffledWords = [];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function placeWordInSlot(word, targetIdx) {
+      if (checked) return;
+      const existingIdx = slotValues.indexOf(word);
+      if (existingIdx !== -1) slotValues[existingIdx] = null;
+      slotValues[targetIdx] = word;
+      const nextEmpty = slotValues.findIndex(v => v === null);
+      if (nextEmpty !== -1) selectedSlotIdx = nextEmpty;
+      renderStory();
+      renderBank();
+      updateFilledCount();
+    }
+
+    function loadGame(resetSelection = true) {
+      const game = GAMES_DB[currentVerb][currentGameIdx];
+      if (resetSelection) {
+        slotValues = Array(6).fill(null);
+        selectedSlotIdx = 0;
+        checked = false;
+        shuffledWords = shuffleArray(game.lines.map((l, i) => l.answer + '\u200b'.repeat(i + 1)));
+        document.getElementById('game-feedback').classList.add('hidden');
+      }
+
+      document.getElementById('game-eyebrow').textContent = `ИГРА ${currentGameIdx + 1} / 6 · МЕСТОИМЕНИЕ «${game.pronoun}»`;
+      document.getElementById('game-title').textContent = `${currentVerb} (${game.pronoun})`;
+
+      renderSteps();
+      renderStory();
+      renderBank();
+      updateFilledCount();
+    }
+
+    function renderSteps() {
+      const container = document.getElementById('game-steps');
+      container.innerHTML = '';
+      for (let i = 0; i < 6; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = i === currentGameIdx;
+        btn.className = isActive
+          ? 'w-8 h-8 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change'
+          : 'w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change';
+        btn.innerHTML = `<span data-design-text-token="mono-sm" class="font-mono text-mono-sm">${i + 1}</span>`;
+        btn.addEventListener('click', () => {
+          currentGameIdx = i;
+          loadGame(true);
+        });
+        container.appendChild(btn);
+      }
+    }
+
+    function renderStory() {
+      const lines = GAMES_DB[currentVerb][currentGameIdx].lines;
+      const container = document.getElementById('story-container');
+      container.innerHTML = '';
+
+      lines.forEach((line, idx) => {
+        const p = document.createElement('p');
+        p.className = 'flex flex-wrap items-baseline gap-gutter-xs';
+
+        const beforeSpan = document.createElement('span');
+        beforeSpan.textContent = line.before;
+
+        const slotBtn = document.createElement('button');
+        slotBtn.type = 'button';
+        const val = slotValues[idx];
+        const isSelected = idx === selectedSlotIdx;
+
+        let slotCls = 'inline-flex items-center justify-center min-w-24 px-gutter-sm py-0.5 rounded-sm border font-label text-label-lg transition-colors duration-state-change ';
+        if (checked) {
+          slotCls += val?.replace(/\u200b/g, '') === line.answer
+            ? 'border-success bg-light-surface text-success'
+            : 'border-light-error bg-light-error-container text-light-on-error-container';
+        } else if (val) {
+          slotCls += 'border-light-primary bg-light-surface-container-low text-light-primary cursor-grab';
+        } else {
+          slotCls += isSelected
+            ? 'border-light-secondary bg-light-secondary-container text-light-on-secondary-container'
+            : 'border-light-outline-variant bg-light-surface text-light-on-surface-variant';
+        }
+
+        slotBtn.className = slotCls;
+        slotBtn.textContent = val ? val : '______';
+
+        // Drag & drop target on blank slot
+        slotBtn.addEventListener('dragover', (e) => {
+          if (checked) return;
+          e.preventDefault();
+          slotBtn.classList.add('border-light-primary', 'bg-light-secondary-container');
+        });
+        slotBtn.addEventListener('dragleave', () => {
+          slotBtn.classList.remove('bg-light-secondary-container');
+        });
+        slotBtn.addEventListener('drop', (e) => {
+          if (checked) return;
+          e.preventDefault();
+          const word = e.dataTransfer.getData('text/plain');
+          if (word) placeWordInSlot(word, idx);
+        });
+
+        // Click fallback (clear or select)
+        slotBtn.addEventListener('click', () => {
+          if (checked) return;
+          if (slotValues[idx]) slotValues[idx] = null;
+          selectedSlotIdx = idx;
+          renderStory();
+          renderBank();
+          updateFilledCount();
+        });
+
+        const afterSpan = document.createElement('span');
+        afterSpan.textContent = line.after;
+
+        p.appendChild(beforeSpan);
+        p.appendChild(slotBtn);
+        p.appendChild(afterSpan);
+        container.appendChild(p);
+      });
+    }
+
+    function renderBank() {
+      const bank = document.getElementById('word-bank');
+      bank.innerHTML = '';
+
+      shuffledWords.forEach((word) => {
+        const used = slotValues.includes(word);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.draggable = !used && !checked;
+        btn.disabled = used || checked;
+        btn.className = used
+          ? 'px-gutter-sm py-gutter-sm rounded-DEFAULT border border-light-outline-variant bg-light-surface-container text-light-on-surface-variant line-through cursor-not-allowed'
+          : 'px-gutter-sm py-gutter-sm rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary cursor-grab active:cursor-grabbing transition-colors duration-state-change';
+        btn.innerHTML = `<span data-design-text-token="label-lg" class="font-label text-label-lg">${word}</span>`;
+
+        btn.addEventListener('dragstart', (e) => {
+          if (used || checked) return;
+          e.dataTransfer.setData('text/plain', word);
+          e.dataTransfer.effectAllowed = 'move';
+          btn.classList.add('opacity-50');
+        });
+        btn.addEventListener('dragend', () => {
+          btn.classList.remove('opacity-50');
+        });
+
+        btn.addEventListener('click', () => {
+          if (used || checked) return;
+          placeWordInSlot(word, selectedSlotIdx);
+        });
+        bank.appendChild(btn);
+      });
+    }
+
+    function updateFilledCount() {
+      const count = slotValues.filter(v => v !== null).length;
+      document.getElementById('filled-count').textContent = `${count} / 6`;
+    }
+
+    document.getElementById('check-game-btn').addEventListener('click', () => {
+      const lines = GAMES_DB[currentVerb][currentGameIdx].lines;
+      checked = true;
+      const correctCount = lines.filter((l, i) => slotValues[i]?.replace(/\u200b/g, '') === l.answer).length;
+      const box = document.getElementById('game-feedback');
+      const txt = document.getElementById('feedback-text');
+      box.classList.remove('hidden');
+      if (correctCount === 6) {
+        txt.className = 'font-label text-label-sm text-success';
+        txt.textContent = 'Верно: 6 / 6';
+      } else {
+        txt.className = 'font-label text-label-sm text-light-error';
+        txt.textContent = `Верно: ${correctCount} / 6`;
+      }
+      renderStory();
+      renderBank();
+    });
+
+    document.getElementById('reset-game-btn').addEventListener('click', () => loadGame(true));
+    document.getElementById('next-game-btn').addEventListener('click', () => {
+      currentGameIdx = (currentGameIdx + 1) % 6;
+      loadGame(true);
+    });
+
+    document.querySelectorAll('.verb-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        currentVerb = pill.dataset.verb;
+        currentGameIdx = 0;
+        document.querySelectorAll('.verb-pill').forEach((p) => {
+          if (p === pill) {
+            p.className = 'verb-pill px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary';
+          } else {
+            p.className = 'verb-pill px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low';
+          }
+        });
+        loadGame(true);
+      });
+    });
+
+    loadGame(true);
+  </script>
+
+
+</body></html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verbo — Статистика (Mobile)</title>
+  <script src="tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#A63A21',
+        'success': '#1E6B43',
+        'on-success': '#FFFFFF',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C1B1B',
+        'light-on-primary-container': '#858383',
+        'light-secondary': '#A63A21',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD2',
+        'light-on-secondary-container': '#6F1300',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#E0E3E3',
+        'light-on-surface-variant': '#444748',
+        'light-outline': '#747878',
+        'light-outline-variant': '#C4C7C7',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'dark-primary': '#C8C6C5',
+        'dark-on-primary': '#313030',
+        'dark-primary-container': '#141414',
+        'dark-on-primary-container': '#807E7E',
+        'dark-secondary': '#FFB4A3',
+        'dark-on-secondary': '#630F00',
+        'dark-secondary-container': '#89250E',
+        'dark-on-secondary-container': '#FFA089',
+        'dark-tertiary': '#CAC6C4',
+        'dark-on-tertiary': '#32302F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#444748',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-outline': '#8E9192',
+        'dark-outline-variant': '#444748',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'arch': '48px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'card-flip': '500ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=STIX+Two+Text:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="catalog.js"></script>
+  <script>window.VerboMobile = true;
+    const preferMobile = matchMedia('(max-width: 767px)').matches;
+    const deviceChoice = new URLSearchParams(location.search).get('view');
+    const alternate = window.VerboRoutes["stats"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
+    if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
+  </script>
+  <script src="progress.js"></script>
+  <script src="conjugation.js"></script>
+  <script src="interface.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Mobile Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="HomeMobile.html" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary" aria-label="На главную">
+          <span data-design-text-token="title-md" class="font-display text-title-md">V</span>
+        </a>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">СТАТИСТИКА</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span data-verbo-streak data-verbo-streak data-design-text-token="label-sm" class="font-label text-label-sm">Серия: 0</span>
+        </span>
+        <a href="StatsMobile.html" aria-current="page" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary" aria-label="Статистика">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+        </a>
+        <a href="ProfileMobile.html" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface" aria-label="Личный кабинет">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 flex flex-col gap-gutter-xl px-gutter-lg py-gutter-xl">
+      <section class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary uppercase">Аналитика по дням</span>
+        <h1 data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-light-primary">Статистика практики</h1>
+
+        <div class="flex items-center gap-gutter-xs pt-gutter-xs" role="group" aria-label="Период">
+          <button type="button" data-period="7" class="period-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">7 дней</span>
+          </button>
+          <button type="button" data-period="14" class="period-btn px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface">
+            <span data-verbo-streak data-verbo-streak data-design-text-token="label-sm" class="font-label text-label-sm">Серия: 0</span>
+          </button>
+          <button type="button" data-period="30" class="period-btn px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">30 дней</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2x2 KPI Grid -->
+      <section aria-label="Показатели" class="grid grid-cols-2 gap-gutter-sm">
+        <article class="p-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ОТКРЫТО СЛОВ</span>
+          <span data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-light-primary tabular-nums" id="kpi-words">7</span>
+        </article>
+        <article class="p-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ЗАКРЫТО КАРТОЧЕК</span>
+          <span data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-light-primary tabular-nums" id="kpi-cards">29</span>
+        </article>
+      </section>
+
+      <!-- Daily Chart -->
+      <section aria-label="График по дням" class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Карточки (чёрный) / Слова (терракота)</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <svg id="daily-line-chart" viewBox="0 0 340 160" class="w-full h-40 overflow-visible" aria-label="Линейный график по дням"></svg>
+          <div id="chart-x-labels" class="grid gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant text-center">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact Recent Days -->
+      <section data-verbo-recent aria-label="Последние дни" class="flex flex-col divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+        <div class="py-gutter-sm flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">01.12 · être</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">1 сл. · 1/6 карт.</span>
+        </div>
+        <div class="py-gutter-sm flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">30.11 · avoir</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">1 сл. · 6/6 карт.</span>
+        </div>
+        <div class="py-gutter-sm flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">29.11 · aller</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">1 сл. · 5/6 карт.</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Navigation -->
+    <nav aria-label="Основная навигация" class="bg-light-surface border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="HomeMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Главная</span>
+      </a>
+      <a href="DailyConjugationMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">style</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Глагол</span>
+      </a>
+      <a href="VerbArchiveMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">collections_bookmark</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Архив</span>
+      </a>
+      <a href="LevelPlanMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">route</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">План</span>
+      </a>
+      <a href="GalleryMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_library</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Галерея</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+
+    let activePeriod = '7';
+    const svgEl = document.getElementById('daily-line-chart');
+    const xLabelsEl = document.getElementById('chart-x-labels');
+    const kpiWords = document.getElementById('kpi-words');
+    const kpiCards = document.getElementById('kpi-cards');
+    const periodBtns = document.querySelectorAll('.period-btn');
+
+    function renderStats() {
+      const data = Verbo.stats(activePeriod, true);
+      kpiWords.textContent = data.words;
+      const wordsSub = document.getElementById('kpi-words-sub');
+      if (wordsSub) wordsSub.textContent = '';
+      document.querySelectorAll('[data-verbo-streak]').forEach(node => { node.textContent = 'Серия: ' + Verbo.streak(); });
+      kpiCards.textContent = data.cards;
+
+      const W = 340;
+      const H = 160;
+      const padTop = 20;
+      const padBottom = 12;
+      const plotH = H - padTop - padBottom;
+      const maxVal = Math.max(6, ...data.days.map(point => Math.max(point.cards, point.words)));
+      const n = data.days.length;
+      const stepX = n > 1 ? (W - 36) / (n - 1) : 0;
+      const startX = 18;
+
+      const cardsPts = data.days.map((d, i) => {
+        const x = startX + i * stepX;
+        const y = padTop + plotH - (d.cards / maxVal) * plotH;
+        return { x, y, val: d.cards };
+      });
+
+      const wordsPts = data.days.map((d, i) => {
+        const x = startX + i * stepX;
+        const y = padTop + plotH - (d.words / maxVal) * plotH;
+        return { x, y, val: d.words };
+      });
+
+      const cardsLine = cardsPts.map(p => `${p.x},${p.y}`).join(' ');
+      const cardsArea = `${cardsPts[0].x},${padTop + plotH} ${cardsLine} ${cardsPts[cardsPts.length - 1].x},${padTop + plotH}`;
+      const wordsLine = wordsPts.map(p => `${p.x},${p.y}`).join(' ');
+
+      const gridLines = [0.5, 1].map((r) => {
+        const y = padTop + plotH * (1 - r);
+        return `<line x1="8" y1="${y}" x2="${W - 8}" y2="${y}" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" class="text-light-outline-variant" />`;
+      }).join('');
+
+      const cardsDots = cardsPts.map(p => `
+        <circle cx="${p.x}" cy="${p.y}" r="4" fill="currentColor" class="text-light-primary" />
+        <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" fill="currentColor" class="text-light-primary font-mono text-mono-sm">${p.val}</text>
+      `).join('');
+
+      const wordsDots = wordsPts.map(p => `
+        <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="currentColor" class="text-light-secondary" />
+      `).join('');
+
+      svgEl.innerHTML = `
+        ${gridLines}
+        <polygon points="${cardsArea}" fill="currentColor" opacity="0.08" class="text-light-primary" />
+        <polyline points="${cardsLine}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" class="text-light-primary" />
+        <polyline points="${wordsLine}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round" class="text-light-secondary" />
+        ${cardsDots}
+        ${wordsDots}
+      `;
+
+      xLabelsEl.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
+      xLabelsEl.innerHTML = data.days.map(d => `
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${d.label}</span>
+      `).join('');
+    }
+
+    periodBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePeriod = btn.getAttribute('data-period');
+        periodBtns.forEach((b) => {
+          const active = b.getAttribute('data-period') === activePeriod;
+          b.className = active
+            ? 'period-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary'
+            : 'period-btn px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface';
+        });
+        renderStats();
+      });
+    });
+
+    renderStats();
+  </script>
+
+
+</body></html>

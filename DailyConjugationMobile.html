@@ -1,0 +1,707 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verbo — être (Mobile)</title>
+  <script src="tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#A63A21',
+        'success': '#1E6B43',
+        'on-success': '#FFFFFF',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C1B1B',
+        'light-on-primary-container': '#858383',
+        'light-secondary': '#A63A21',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD2',
+        'light-on-secondary-container': '#6F1300',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#E0E3E3',
+        'light-on-surface-variant': '#444748',
+        'light-outline': '#747878',
+        'light-outline-variant': '#C4C7C7',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'dark-primary': '#C8C6C5',
+        'dark-on-primary': '#313030',
+        'dark-primary-container': '#141414',
+        'dark-on-primary-container': '#807E7E',
+        'dark-secondary': '#FFB4A3',
+        'dark-on-secondary': '#630F00',
+        'dark-secondary-container': '#89250E',
+        'dark-on-secondary-container': '#FFA089',
+        'dark-tertiary': '#CAC6C4',
+        'dark-on-tertiary': '#32302F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#444748',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-outline': '#8E9192',
+        'dark-outline-variant': '#444748',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'arch': '48px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'card-flip': '500ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=STIX+Two+Text:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="catalog.js"></script>
+  <script>window.VerboMobile = true;
+    const preferMobile = matchMedia('(max-width: 767px)').matches;
+    const deviceChoice = new URLSearchParams(location.search).get('view');
+    const alternate = window.VerboRoutes["lesson"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
+    if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
+  </script>
+  <script src="progress.js"></script>
+  <script src="conjugation.js"></script>
+  <script src="interface.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Mobile Header (Matching HomeMobile shell) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="HomeMobile.html" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary" aria-label="На главную">
+          <span data-design-text-token="title-md" class="font-display text-title-md">V</span>
+        </a>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" id="progress-counter">1 / 6 ОТКРЫТО</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">1 глагол в день</span>
+        </span>
+        <a href="StatsMobile.html" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface" aria-label="Статистика">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+        </a>
+        <a href="ProfileMobile.html" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface" aria-label="Личный кабинет">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 flex flex-col gap-gutter-xl px-gutter-lg py-gutter-xl">
+      <section class="relative flex flex-col items-center text-center gap-gutter-sm px-10">
+        <!-- Mid-height Left/Right Verb Switcher Arrows -->
+        <button type="button" id="prev-verb-btn" aria-label="Предыдущий глагол" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change absolute left-0 top-1/2 -translate-y-1/2 z-10">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+        </button>
+
+        <button type="button" id="next-verb-btn" aria-label="Следующий глагол" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change absolute right-0 top-1/2 -translate-y-1/2 z-10">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <span data-design-text-token="mono-sm" id="verb-group-label" class="font-mono text-mono-sm text-light-secondary uppercase">Глагол дня · III группа</span>
+        <h1 data-design-text-token="display-lg-mobile" id="verb-title" class="font-display text-display-lg-mobile text-light-primary">être</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          впишите все 6 местоимений в карточке времени, чтобы открыть иллюстрацию на обороте.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-xs">
+          <button type="button" id="open-translation-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Перевод слова</span>
+          </button>
+
+          <button type="button" id="open-game-btn" disabled title="Решите все 6 карточек, чтобы открыть игру" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container text-light-on-surface-variant cursor-not-allowed transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" id="game-btn-icon" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Игра</span>
+          </button>
+        </div>
+
+        <div id="translation-panel" class="hidden w-full text-left p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" id="trans-meta" class="font-mono text-mono-sm text-light-secondary">ПЕРЕВОД · III ГРУППА</span>
+          <h2 data-design-text-token="headline-md" id="trans-heading" class="font-headline text-headline-md text-light-on-surface">être — быть, являться, находиться</h2>
+          <p data-design-text-token="body-md" id="trans-note" class="font-body text-body-md text-light-on-surface-variant">
+            Один из двух главных вспомогательных глаголов французского языка. Например: <em>Je suis prêt</em> (Я готов).
+          </p>
+        </div>
+      </section>
+
+      <!-- 6 Tense Cards Stack -->
+      <section aria-label="Шесть основных времён">
+        <div id="tense-grid" class="grid grid-cols-1 gap-gutter-md items-stretch">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Navigation -->
+    <nav aria-label="Основная навигация" class="bg-light-surface border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="HomeMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Главная</span>
+      </a>
+      <a href="DailyConjugationMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">style</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Глагол</span>
+      </a>
+      <a href="VerbArchiveMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">collections_bookmark</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Архив</span>
+      </a>
+      <a href="LevelPlanMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">route</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">План</span>
+      </a>
+      <a href="GalleryMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_library</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Галерея</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    const TENSES = [
+      {
+        id: 'present', index: '01', name: 'Présent', ruName: 'Настоящее',
+        image: 'illustration-1.jpg', alt: 'Présent',
+        solved: false, locked: false, flipped: false, showHint: false,
+        hintRule: 'Настоящее время. У глагола être (III гр.) особые супплетивные формы.',
+        hintEndings: 'Формы: suis, es, est, sommes, êtes, sont.',
+        forms: [
+          { pronoun: 'je', answer: 'suis', value: 'suis' },
+          { pronoun: 'tu', answer: 'es', value: 'es' },
+          { pronoun: 'il / elle', answer: 'est', value: '' },
+          { pronoun: 'nous', answer: 'sommes', value: '' },
+          { pronoun: 'vous', answer: 'êtes', value: '' },
+          { pronoun: 'ils / elles', answer: 'sont', value: '' }
+        ]
+      },
+      {
+        id: 'passe', index: '02', name: 'Passé composé', ruName: 'Прошедшее',
+        image: 'illustration-2.jpg', alt: 'Passé composé',
+        solved: true, locked: true, flipped: true, showHint: false,
+        hintRule: 'Прошедшее завершённое: avoir в Présent + причастие été.',
+        hintEndings: 'ai / as / a / avons / avez / ont + été.',
+        forms: [
+          { pronoun: 'je', answer: 'ai été', value: 'ai été' },
+          { pronoun: 'tu', answer: 'as été', value: 'as été' },
+          { pronoun: 'il / elle', answer: 'a été', value: 'a été' },
+          { pronoun: 'nous', answer: 'avons été', value: 'avons été' },
+          { pronoun: 'vous', answer: 'avez été', value: 'avez été' },
+          { pronoun: 'ils / elles', answer: 'ont été', value: 'ont été' }
+        ]
+      },
+      {
+        id: 'imparfait', index: '03', name: 'Imparfait', ruName: 'Длительное',
+        image: 'illustration-3.jpg', alt: 'Imparfait',
+        solved: false, locked: false, flipped: false, showHint: false,
+        hintRule: 'Прошедшее длительное. Особая основа ét-.',
+        hintEndings: 'Основа ét- + -ais, -ais, -ait, -ions, -iez, -aient.',
+        forms: [
+          { pronoun: 'j’', answer: 'étais', value: '' },
+          { pronoun: 'tu', answer: 'étais', value: '' },
+          { pronoun: 'il / elle', answer: 'était', value: '' },
+          { pronoun: 'nous', answer: 'étions', value: '' },
+          { pronoun: 'vous', answer: 'étiez', value: '' },
+          { pronoun: 'ils / elles', answer: 'étaient', value: '' }
+        ]
+      },
+      {
+        id: 'futur', index: '04', name: 'Futur simple', ruName: 'Будущее',
+        image: 'illustration-4.jpg', alt: 'Futur simple',
+        solved: false, locked: false, flipped: false, showHint: false,
+        hintRule: 'Простое будущее. Основа глагола être меняется на ser-.',
+        hintEndings: 'Основа ser- + -ai, -as, -a, -ons, -ez, -ont.',
+        forms: [
+          { pronoun: 'je', answer: 'serai', value: '' },
+          { pronoun: 'tu', answer: 'seras', value: '' },
+          { pronoun: 'il / elle', answer: 'sera', value: '' },
+          { pronoun: 'nous', answer: 'serons', value: '' },
+          { pronoun: 'vous', answer: 'serez', value: '' },
+          { pronoun: 'ils / elles', answer: 'seront', value: '' }
+        ]
+      },
+      {
+        id: 'conditionnel', index: '05', name: 'Conditionnel', ruName: 'Условное',
+        image: 'illustration-5.jpg', alt: 'Conditionnel',
+        solved: false, locked: false, flipped: false, showHint: false,
+        hintRule: 'Условное наклонение: основа будущего (ser-) + окончания Imparfait.',
+        hintEndings: 'Основа ser- + -ais, -ais, -ait, -ions, -iez, -aient.',
+        forms: [
+          { pronoun: 'je', answer: 'serais', value: '' },
+          { pronoun: 'tu', answer: 'serais', value: '' },
+          { pronoun: 'il / elle', answer: 'serait', value: '' },
+          { pronoun: 'nous', answer: 'serions', value: '' },
+          { pronoun: 'vous', answer: 'seriez', value: '' },
+          { pronoun: 'ils / elles', answer: 'seraient', value: '' }
+        ]
+      },
+      {
+        id: 'subjonctif', index: '06', name: 'Subjonctif', ruName: 'Сослагат.',
+        image: 'illustration-6.jpg', alt: 'Subjonctif',
+        solved: false, locked: false, flipped: false, showHint: false,
+        hintRule: 'Сослагательное наклонение (после que). Особая основа soi- / soy-.',
+        hintEndings: 'Формы: sois, sois, soit, soyons, soyez, soient.',
+        forms: [
+          { pronoun: 'que je', answer: 'sois', value: '' },
+          { pronoun: 'que tu', answer: 'sois', value: '' },
+          { pronoun: 'qu’il / elle', answer: 'soit', value: '' },
+          { pronoun: 'que nous', answer: 'soyons', value: '' },
+          { pronoun: 'que vous', answer: 'soyez', value: '' },
+          { pronoun: 'qu’ils / elles', answer: 'soient', value: '' }
+        ]
+      }
+    ];
+
+    const VERBS = [
+      {
+        word: 'être',
+        groupLabel: 'Глагол дня · III группа',
+        transMeta: 'ПЕРЕВОД · III ГРУППА',
+        transHeading: 'être — быть, являться, находиться',
+        transNote: 'Один из двух главных вспомогательных глаголов французского языка. Например: Je suis prêt (Я готов).',
+        tenses: TENSES
+      },
+      {
+        word: 'avoir',
+        groupLabel: 'Глагол архива · III группа',
+        transMeta: 'ПЕРЕВОД · III ГРУППА',
+        transHeading: 'avoir — иметь, обладать',
+        transNote: 'Основной вспомогательный глагол для образования сложных времён. Например: J’ai un livre (У меня есть книга).',
+        tenses: [
+          { id: 'present', index: '01', name: 'Présent', ruName: 'Настоящее', image: 'illustration-1.jpg', alt: 'Présent', solved: true, locked: true, flipped: true, showHint: false, hintRule: 'Особые формы глагола avoir в настоящем времени.', hintEndings: 'ai, as, a, avons, avez, ont.', forms: [{ pronoun: 'j’', answer: 'ai', value: 'ai' }, { pronoun: 'tu', answer: 'as', value: 'as' }, { pronoun: 'il / elle', answer: 'a', value: 'a' }, { pronoun: 'nous', answer: 'avons', value: 'avons' }, { pronoun: 'vous', answer: 'avez', value: 'avez' }, { pronoun: 'ils / elles', answer: 'ont', value: 'ont' }] },
+          { id: 'passe', index: '02', name: 'Passé composé', ruName: 'Прошедшее', image: 'illustration-2.jpg', alt: 'Passé composé', solved: true, locked: true, flipped: true, showHint: false, hintRule: 'Вспомогательный avoir + причастие eu.', hintEndings: 'ai / as / a / avons / avez / ont + eu.', forms: [{ pronoun: 'j’', answer: 'ai eu', value: 'ai eu' }, { pronoun: 'tu', answer: 'as eu', value: 'as eu' }, { pronoun: 'il / elle', answer: 'a eu', value: 'a eu' }, { pronoun: 'nous', answer: 'avons eu', value: 'avons eu' }, { pronoun: 'vous', answer: 'avez eu', value: 'avez eu' }, { pronoun: 'ils / elles', answer: 'ont eu', value: 'ont eu' }] },
+          { id: 'imparfait', index: '03', name: 'Imparfait', ruName: 'Длительное', image: 'illustration-3.jpg', alt: 'Imparfait', solved: true, locked: true, flipped: true, showHint: false, hintRule: 'Основа nous (av-) + стандартные окончания Imparfait.', hintEndings: 'avais, avais, avait, avions, aviez, avaient.', forms: [{ pronoun: 'j’', answer: 'avais', value: 'avais' }, { pronoun: 'tu', answer: 'avais', value: 'avais' }, { pronoun: 'il / elle', answer: 'avait', value: 'avait' }, { pronoun: 'nous', answer: 'avions', value: 'avions' }, { pronoun: 'vous', answer: 'aviez', value: 'aviez' }, { pronoun: 'ils / elles', answer: 'avaient', value: 'avaient' }] },
+          { id: 'futur', index: '04', name: 'Futur simple', ruName: 'Будущее', image: 'illustration-4.jpg', alt: 'Futur simple', solved: true, locked: true, flipped: true, showHint: false, hintRule: 'Особая основа aur- + окончания Futur.', hintEndings: 'aurai, auras, aura, aurons, aurez, auront.', forms: [{ pronoun: 'j’', answer: 'aurai', value: 'aurai' }, { pronoun: 'tu', answer: 'auras', value: 'auras' }, { pronoun: 'il / elle', answer: 'aura', value: 'aura' }, { pronoun: 'nous', answer: 'aurons', value: 'aurons' }, { pronoun: 'vous', answer: 'aurez', value: 'aurez' }, { pronoun: 'ils / elles', answer: 'auront', value: 'auront' }] },
+          { id: 'conditionnel', index: '05', name: 'Conditionnel', ruName: 'Условное', image: 'illustration-5.jpg', alt: 'Conditionnel', solved: true, locked: true, flipped: true, showHint: false, hintRule: 'Основа aur- + окончания Imparfait.', hintEndings: 'aurais, aurais, aurait, aurions, auriez, auraient.', forms: [{ pronoun: 'j’', answer: 'aurais', value: 'aurais' }, { pronoun: 'tu', answer: 'aurais', value: 'aurais' }, { pronoun: 'il / elle', answer: 'aurait', value: 'aurait' }, { pronoun: 'nous', answer: 'aurions', value: 'aurions' }, { pronoun: 'vous', answer: 'auriez', value: 'auriez' }, { pronoun: 'ils / elles', answer: 'auraient', value: 'auraient' }] },
+          { id: 'subjonctif', index: '06', name: 'Subjonctif', ruName: 'Сослагат.', image: 'illustration-6.jpg', alt: 'Subjonctif', solved: true, locked: true, flipped: true, showHint: false, hintRule: 'Особая основа ai- / ay- в сослагательном наклонении.', hintEndings: 'aie, aies, ait, ayons, ayez, aient.', forms: [{ pronoun: 'que j’', answer: 'aie', value: 'aie' }, { pronoun: 'que tu', answer: 'aies', value: 'aies' }, { pronoun: 'qu’il / elle', answer: 'ait', value: 'ait' }, { pronoun: 'que nous', answer: 'ayons', value: 'ayons' }, { pronoun: 'que vous', answer: 'ayez', value: 'ayez' }, { pronoun: 'qu’ils / elles', answer: 'aient', value: 'aient' }] }
+        ]
+      },
+      {
+        word: 'parler',
+        groupLabel: 'Глагол очереди · I группа',
+        transMeta: 'ПЕРЕВОД · I ГРУППА',
+        transHeading: 'parler — говорить, разговаривать',
+        transNote: 'Эталонный правильный глагол I группы на -er. Например: Je parle français (Я говорю по-французски).',
+        tenses: [
+          { id: 'present', index: '01', name: 'Présent', ruName: 'Настоящее', image: 'illustration-1.jpg', alt: 'Présent', solved: false, locked: false, flipped: false, showHint: false, hintRule: 'Стандартные окончания I группы.', hintEndings: 'Основа parl- + -e, -es, -e, -ons, -ez, -ent.', forms: [{ pronoun: 'je', answer: 'parle', value: '' }, { pronoun: 'tu', answer: 'parles', value: '' }, { pronoun: 'il / elle', answer: 'parle', value: '' }, { pronoun: 'nous', answer: 'parlons', value: '' }, { pronoun: 'vous', answer: 'parlez', value: '' }, { pronoun: 'ils / elles', answer: 'parlent', value: '' }] },
+          { id: 'passe', index: '02', name: 'Passé composé', ruName: 'Прошедшее', image: 'illustration-2.jpg', alt: 'Passé composé', solved: false, locked: false, flipped: false, showHint: false, hintRule: 'Вспомогательный avoir + причастие parlé.', hintEndings: 'ai / as / a / avons / avez / ont + parlé.', forms: [{ pronoun: 'j’', answer: 'ai parlé', value: '' }, { pronoun: 'tu', answer: 'as parlé', value: '' }, { pronoun: 'il / elle', answer: 'a parlé', value: '' }, { pronoun: 'nous', answer: 'avons parlé', value: '' }, { pronoun: 'vous', answer: 'avez parlé', value: '' }, { pronoun: 'ils / elles', answer: 'ont parlé', value: '' }] },
+          { id: 'imparfait', index: '03', name: 'Imparfait', ruName: 'Длительное', image: 'illustration-3.jpg', alt: 'Imparfait', solved: false, locked: false, flipped: false, showHint: false, hintRule: 'Основа parl- + окончания Imparfait.', hintEndings: '-ais, -ais, -ait, -ions, -iez, -aient.', forms: [{ pronoun: 'je', answer: 'parlais', value: '' }, { pronoun: 'tu', answer: 'parlais', value: '' }, { pronoun: 'il / elle', answer: 'parlait', value: '' }, { pronoun: 'nous', answer: 'parlions', value: '' }, { pronoun: 'vous', answer: 'parliez', value: '' }, { pronoun: 'ils / elles', answer: 'parlaient', value: '' }] },
+          { id: 'futur', index: '04', name: 'Futur simple', ruName: 'Будущее', image: 'illustration-4.jpg', alt: 'Futur simple', solved: false, locked: false, flipped: false, showHint: false, hintRule: 'Инфинитив parler + окончания Futur.', hintEndings: '-ai, -as, -a, -ons, -ez, -ont.', forms: [{ pronoun: 'je', answer: 'parlerai', value: '' }, { pronoun: 'tu', answer: 'parleras', value: '' }, { pronoun: 'il / elle', answer: 'parlera', value: '' }, { pronoun: 'nous', answer: 'parlerons', value: '' }, { pronoun: 'vous', answer: 'parlerez', value: '' }, { pronoun: 'ils / elles', answer: 'parleront', value: '' }] },
+          { id: 'conditionnel', index: '05', name: 'Conditionnel', ruName: 'Условное', image: 'illustration-5.jpg', alt: 'Conditionnel', solved: false, locked: false, flipped: false, showHint: false, hintRule: 'Инфинитив parler + окончания Imparfait.', hintEndings: '-ais, -ais, -ait, -ions, -iez, -aient.', forms: [{ pronoun: 'je', answer: 'parlerais', value: '' }, { pronoun: 'tu', answer: 'parlerais', value: '' }, { pronoun: 'il / elle', answer: 'parlerait', value: '' }, { pronoun: 'nous', answer: 'parlerions', value: '' }, { pronoun: 'vous', answer: 'parleriez', value: '' }, { pronoun: 'ils / elles', answer: 'parleraient', value: '' }] },
+          { id: 'subjonctif', index: '06', name: 'Subjonctif', ruName: 'Сослагат.', image: 'illustration-6.jpg', alt: 'Subjonctif', solved: false, locked: false, flipped: false, showHint: false, hintRule: 'Основа parl- + окончания Subjonctif.', hintEndings: '-e, -es, -e, -ions, -iez, -ent.', forms: [{ pronoun: 'que je', answer: 'parle', value: '' }, { pronoun: 'que tu', answer: 'parles', value: '' }, { pronoun: 'qu’il / elle', answer: 'parle', value: '' }, { pronoun: 'que nous', answer: 'parlions', value: '' }, { pronoun: 'que vous', answer: 'parliez', value: '' }, { pronoun: 'qu’ils / elles', answer: 'parlent', value: '' }] }
+        ]
+      }
+    ];
+
+    const examplesByWord = new Map(VERBS.map(verb => [verb.word, verb]));
+    const artTemplate = VERBS[0].tenses;
+    VERBS.splice(0, VERBS.length, ...Verbo.catalog.map(item => {
+      const base = examplesByWord.get(item.word);
+      const forms = Conjugation.forms(item.word, item.group);
+      return {
+        ...base, word: item.word, groupLabel: item.level + ' · ' + item.group + ' группа',
+        transMeta: base?.transMeta || item.level + ' · ' + item.group + ' группа',
+        transHeading: base?.transHeading || item.translation,
+        transNote: base?.transNote || '',
+        examples: base?.examples || [],
+        tenses: artTemplate.map((tense, index) => {
+          const result = Verbo.cards(item.word)[tense.id];
+          return { ...tense, forms: forms[index], solved: Boolean(result?.solved),
+            unlocked: Boolean(result?.unlocked), flipped: Boolean(result?.unlocked),
+            locked: Boolean(result?.solved), showHint: false,
+            hintRule: base?.tenses[index]?.hintRule || 'Введите формы глагола в этом времени.',
+            hintEndings: base?.tenses[index]?.hintEndings || '',
+            ...(result?.solved ? { forms: forms[index].map(form => ({ ...form, value: form.answer })) } : {})
+          };
+        })
+      };
+    }));
+    const initialWord = Verbo.requestedWord() || Verbo.todaysVerb();
+    Verbo.startDaily(initialWord);
+    let verbIndex = VERBS.findIndex(verb => verb.word === initialWord);
+
+    const grid = document.getElementById('tense-grid');
+    const progressCounter = document.getElementById('progress-counter');
+    const openTranslationBtn = document.getElementById('open-translation-btn');
+    const openGameBtn = document.getElementById('open-game-btn');
+    const gameBtnIcon = document.getElementById('game-btn-icon');
+    const translationPanel = document.getElementById('translation-panel');
+    const prevVerbBtn = document.getElementById('prev-verb-btn');
+    const nextVerbBtn = document.getElementById('next-verb-btn');
+
+    function getCurrentTenses() {
+      return VERBS[verbIndex].tenses;
+    }
+
+    openTranslationBtn.addEventListener('click', () => {
+      translationPanel.classList.toggle('hidden');
+    });
+
+    openGameBtn.addEventListener('click', () => {
+      if (openGameBtn.disabled) return;
+      window.location.href = Verbo.link('game', VERBS[verbIndex].word);
+    });
+
+    function syncVerbHeader() {
+      const v = VERBS[verbIndex];
+      document.title = `Verbo — ${v.word} (Mobile)`;
+      document.getElementById('verb-group-label').textContent = v.groupLabel;
+      document.getElementById('verb-title').textContent = v.word;
+      document.getElementById('trans-meta').textContent = v.transMeta;
+      document.getElementById('trans-heading').textContent = v.transHeading;
+      document.getElementById('trans-note').textContent = v.transNote;
+    }
+
+    function switchVerb(delta) {
+      verbIndex = (verbIndex + delta + VERBS.length) % VERBS.length;
+      history.replaceState(null, '', Verbo.link('lesson', VERBS[verbIndex].word));
+      translationPanel.classList.add('hidden');
+      syncVerbHeader();
+      updateCounter();
+      renderCards();
+    }
+
+    prevVerbBtn.addEventListener('click', () => switchVerb(-1));
+    nextVerbBtn.addEventListener('click', () => switchVerb(1));
+
+    function updateCounter() {
+      const unlockedCount = getCurrentTenses().filter(t => t.unlocked).length;
+      progressCounter.textContent = `${unlockedCount} / 6 ОТКРЫТО`;
+      const allUnlocked = getCurrentTenses().every(t => t.solved);
+      openGameBtn.disabled = !allUnlocked;
+      if (allUnlocked) {
+        openGameBtn.className = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary hover:bg-light-primary transition-colors duration-state-change';
+        gameBtnIcon.textContent = 'sports_esports';
+        openGameBtn.title = 'Сыграть по глаголу';
+      } else {
+        openGameBtn.className = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container text-light-on-surface-variant cursor-not-allowed transition-colors duration-state-change';
+        gameBtnIcon.textContent = 'lock';
+        openGameBtn.title = 'Решите все 6 карточек, чтобы открыть игру';
+      }
+    }
+
+    function renderCards() {
+      grid.innerHTML = '';
+      getCurrentTenses().forEach((tense) => {
+        if (!tense.flipped) {
+          const front = document.createElement('article');
+          front.setAttribute('data-component-id', 'card-outlined');
+          front.setAttribute('data-component-type', 'card');
+          front.setAttribute('data-component-variant', 'outlined');
+          front.className = 'flex flex-col justify-between p-gutter-md rounded-tl-arch rounded-tr-sm rounded-b-sm border border-light-outline-variant bg-light-surface-container-lowest gap-gutter-sm';
+
+          const header = document.createElement('header');
+          header.className = 'pt-gutter-sm pb-gutter-sm border-b border-light-outline-variant flex items-center justify-between gap-gutter-xs';
+          header.innerHTML = `
+            <div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant block">${tense.index} · ${tense.ruName.toUpperCase()}</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">${tense.name}</h2>
+            </div>
+          `;
+
+          const rightControls = document.createElement('div');
+          rightControls.className = 'flex items-center gap-gutter-xs';
+          if (tense.solved) {
+            const solvedSpan = document.createElement('span');
+            solvedSpan.setAttribute('data-design-text-token', 'label-sm');
+            solvedSpan.className = 'font-label text-label-sm text-success';
+            solvedSpan.textContent = 'Верно';
+            rightControls.appendChild(solvedSpan);
+          }
+          const cardHintBtn = document.createElement('button');
+          cardHintBtn.type = 'button';
+          cardHintBtn.ariaLabel = `Подсказка для ${tense.name}`;
+          cardHintBtn.className = tense.showHint
+            ? 'inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary text-light-on-primary'
+            : 'inline-flex items-center justify-center w-6 h-6 rounded-full border border-light-outline-variant text-light-on-surface-variant';
+          cardHintBtn.innerHTML = `<span data-design-text-token="mono-sm" class="font-mono text-mono-sm">?</span>`;
+          cardHintBtn.addEventListener('click', () => {
+            tense.showHint = !tense.showHint;
+            renderCards();
+          });
+          rightControls.appendChild(cardHintBtn);
+          header.appendChild(rightControls);
+
+          const formBody = document.createElement('div');
+          formBody.className = 'flex flex-col gap-gutter-sm';
+
+          if (tense.showHint) {
+            const hintBox = document.createElement('div');
+            hintBox.className = 'flex flex-col gap-gutter-xs p-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-left';
+            hintBox.innerHTML = `
+              <div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary block">ПРАВИЛО</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${tense.hintRule}</p>
+              </div>
+              <div class="border-t border-light-outline-variant pt-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant block">ОКОНЧАНИЯ</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${tense.hintEndings}</p>
+              </div>
+            `;
+            formBody.appendChild(hintBox);
+          } else {
+            tense.forms.forEach((item, idx) => {
+              const row = document.createElement('label');
+              row.setAttribute('data-component-id', 'input-field-text');
+              row.setAttribute('data-component-type', 'input-field');
+              row.setAttribute('data-component-variant', 'text');
+
+              const isWrong = tense.locked && !tense.solved && !Conjugation.matches(item);
+              const isRight = tense.locked && Conjugation.matches(item);
+
+              row.className = `flex items-center gap-gutter-sm border-b pb-gutter-xs ${
+                isWrong ? 'border-light-error' : isRight ? 'border-success' : 'border-light-outline-variant focus-within:border-light-primary'
+              }`;
+
+              const pronounSpan = document.createElement('span');
+              pronounSpan.setAttribute('data-design-text-token', 'label-sm');
+              pronounSpan.className = `font-label text-label-sm shrink-0 w-24 ${isWrong ? 'text-light-error' : 'text-light-on-surface-variant'}`;
+              pronounSpan.textContent = item.pronoun;
+
+              const input = document.createElement('input');
+              input.type = 'text';
+              input.value = item.value;
+              input.placeholder = '…';
+              input.setAttribute('aria-label', tense.name + ' · ' + item.pronoun);
+              input.disabled = tense.locked;
+              input.autocomplete = 'off';
+              input.spellcheck = false;
+              input.className = `w-full min-w-0 bg-transparent border-0 p-0 font-body text-body-md focus:ring-0 ${
+                isWrong ? 'text-light-error' : isRight ? 'text-success font-semibold' : 'text-light-on-surface placeholder:text-light-on-surface-variant'
+              }`;
+              input.addEventListener('input', (e) => {
+                tense.forms[idx].value = e.target.value;
+              });
+
+              row.appendChild(pronounSpan);
+              row.appendChild(input);
+              formBody.appendChild(row);
+            });
+          }
+
+          const footer = document.createElement('footer');
+          footer.className = 'pt-gutter-xs';
+
+          if (tense.showHint) {
+            const closeHintBtn = document.createElement('button');
+            closeHintBtn.setAttribute('data-component-id', 'button-secondary');
+            closeHintBtn.setAttribute('data-component-type', 'button');
+            closeHintBtn.setAttribute('data-component-variant', 'secondary');
+            closeHintBtn.type = 'button';
+            closeHintBtn.className = 'w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface';
+            closeHintBtn.innerHTML = `<span data-design-text-token="label-lg" class="font-label text-label-lg">К формам</span>`;
+            closeHintBtn.addEventListener('click', () => {
+              tense.showHint = false;
+              renderCards();
+            });
+            footer.appendChild(closeHintBtn);
+          } else if (!tense.locked) {
+            const btn = document.createElement('button');
+            btn.setAttribute('data-component-id', 'button-primary');
+            btn.setAttribute('data-component-type', 'button');
+            btn.setAttribute('data-component-variant', 'primary');
+            btn.type = 'button';
+            btn.className = 'w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary';
+            btn.innerHTML = `<span data-design-text-token="label-lg" class="font-label text-label-lg">Проверить</span>`;
+            btn.addEventListener('click', () => {
+              if (tense.forms.some(form => !form.value.trim())) {
+                btn.textContent = 'Заполните все формы';
+                return;
+              }
+              const allCorrect = tense.forms.every(Conjugation.matches);
+              const result = Verbo.record(VERBS[verbIndex].word, tense.id, allCorrect);
+              tense.locked = true;
+              tense.solved = result.solved;
+              tense.unlocked = result.unlocked;
+              tense.flipped = result.unlocked && allCorrect;
+              updateCounter();
+              renderCards();
+            });
+            footer.appendChild(btn);
+          } else if (tense.unlocked) {
+            const btn = document.createElement('button');
+            btn.setAttribute('data-component-id', 'button-with-icon');
+            btn.setAttribute('data-component-type', 'button');
+            btn.setAttribute('data-component-variant', 'with-icon');
+            btn.type = 'button';
+            btn.className = 'w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary';
+            btn.innerHTML = `<span class="material-symbols-outlined text-title-md" aria-hidden="true">flip</span><span data-design-text-token="label-lg" class="font-label text-label-lg">К картинке</span>`;
+            btn.addEventListener('click', () => {
+              tense.flipped = true;
+              renderCards();
+            });
+            footer.appendChild(btn);
+          } else {
+            const span = document.createElement('span');
+            span.setAttribute('data-design-text-token', 'label-sm');
+            span.className = 'font-label text-label-sm text-light-error';
+            span.textContent = tense.solved ? 'Решено · иллюстрация закрыта' : 'Проверьте красные поля';
+            footer.appendChild(span);
+            if (!tense.solved) {
+              const retry = document.createElement('button');
+              retry.type = 'button';
+              retry.className = 'rounded-full border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm';
+              retry.textContent = 'Повторить';
+              retry.addEventListener('click', () => { tense.locked = false; renderCards(); });
+              footer.appendChild(retry);
+            }
+          }
+
+          front.appendChild(header);
+          front.appendChild(formBody);
+          front.appendChild(footer);
+          grid.appendChild(front);
+        } else {
+          const back = document.createElement('article');
+          back.setAttribute('data-component-id', 'card-action');
+          back.setAttribute('data-component-type', 'card');
+          back.setAttribute('data-component-variant', 'action');
+          back.className = 'relative overflow-hidden flex flex-col justify-end rounded-tl-arch rounded-tr-sm rounded-b-sm bg-light-primary-container text-light-on-primary min-h-80';
+
+          const img = document.createElement('img');
+          img.src = tense.image;
+          img.alt = tense.alt;
+          img.className = 'absolute inset-0 w-full h-full object-cover';
+
+          const overlay = document.createElement('div');
+          overlay.className = 'relative z-10 p-gutter-md bg-light-primary-container flex flex-col gap-gutter-sm';
+          overlay.innerHTML = `
+            <div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-surface-container-highest block">${tense.index} · ОТКРЫТО</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">${tense.name}</h2>
+            </div>
+          `;
+
+          const flipBackBtn = document.createElement('button');
+          flipBackBtn.setAttribute('data-component-id', 'button-secondary');
+          flipBackBtn.setAttribute('data-component-type', 'button');
+          flipBackBtn.setAttribute('data-component-variant', 'secondary');
+          flipBackBtn.type = 'button';
+          flipBackBtn.className = 'inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface';
+          flipBackBtn.innerHTML = `<span data-design-text-token="label-sm" class="font-label text-label-sm">Формы</span>`;
+          flipBackBtn.addEventListener('click', () => {
+            tense.flipped = false;
+            renderCards();
+          });
+
+          overlay.appendChild(flipBackBtn);
+          back.appendChild(img);
+          back.appendChild(overlay);
+          grid.appendChild(back);
+        }
+      });
+    }
+
+    syncVerbHeader();
+    if (Verbo.settings().showTranslation) translationPanel.classList.remove("hidden");
+    updateCounter();
+    renderCards();
+  </script>
+
+
+</body></html>

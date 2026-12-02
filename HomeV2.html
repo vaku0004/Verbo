@@ -1,0 +1,508 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verbo — Главная</title>
+  <script src="tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#A63A21',
+        'success': '#1E6B43',
+        'on-success': '#FFFFFF',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C1B1B',
+        'light-on-primary-container': '#858383',
+        'light-secondary': '#A63A21',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD2',
+        'light-on-secondary-container': '#6F1300',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#E0E3E3',
+        'light-on-surface-variant': '#444748',
+        'light-outline': '#747878',
+        'light-outline-variant': '#C4C7C7',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'dark-primary': '#C8C6C5',
+        'dark-on-primary': '#313030',
+        'dark-primary-container': '#141414',
+        'dark-on-primary-container': '#807E7E',
+        'dark-secondary': '#FFB4A3',
+        'dark-on-secondary': '#630F00',
+        'dark-secondary-container': '#89250E',
+        'dark-on-secondary-container': '#FFA089',
+        'dark-tertiary': '#CAC6C4',
+        'dark-on-tertiary': '#32302F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#444748',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-outline': '#8E9192',
+        'dark-outline-variant': '#444748',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'arch': '48px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'card-flip': '500ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=STIX+Two+Text:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="catalog.js"></script>
+  <script>window.VerboMobile = false;
+    const preferMobile = matchMedia('(max-width: 767px)').matches;
+    const deviceChoice = new URLSearchParams(location.search).get('view');
+    const alternate = window.VerboRoutes["home"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
+    if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
+  </script>
+  <script src="progress.js"></script>
+  <script src="conjugation.js"></script>
+  <script src="interface.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between max-w-screen-xl mx-auto px-page-margin py-gutter-lg gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Top Studio Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <a href="HomeV2.html" class="flex items-center gap-gutter-md shrink-0" aria-label="На главную Verbo">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary">
+          <span data-design-text-token="title-lg" class="font-display text-title-lg">V</span>
+        </span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">VERBO</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-gutter-xs" aria-label="Основная навигация">
+        <a href="DailyConjugation.html" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Глагол</span>
+        </a>
+        <a href="VerbArchive.html" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Архив</span>
+        </a>
+        <a href="Gallery.html" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Галерея</span>
+        </a>
+        <a href="LevelPlan.html" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">План</span>
+        </a>
+        <a href="Stats.html" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Статистика</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">1 глагол в день</span>
+        </span>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="rules-toggle-btn" aria-label="Фильтры и правила" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+        </button>
+
+        <a href="Profile.html" aria-label="Личный кабинет" title="Личный кабинет" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Editorial Hero Centerpiece (Minimalist White Space + Clean Queue Summary) -->
+    <main class="flex-1 flex flex-col justify-between gap-gutter-xl">
+      <section class="relative flex-1 flex flex-col items-center justify-center text-center py-gutter-xl gap-gutter-lg">
+        <!-- Left vertical studio metadata -->
+        <div class="hidden lg:flex items-center gap-gutter-xs absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 origin-center">
+          <span data-verbo-edition data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">( 01.12 · СЕРИЯ 14 )</span>
+        </div>
+
+        <!-- Right minimal level & group filter links -->
+        <nav aria-label="Фильтр очереди" class="hidden lg:flex items-center gap-gutter-sm absolute right-0 bottom-gutter-md">
+          <button type="button" data-filter="all" class="filter-link font-mono text-mono-sm text-light-primary underline underline-offset-4">
+            <span data-design-text-token="mono-sm">ВСЕ</span>
+          </button>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">/</span>
+          <button type="button" data-filter="completed" class="filter-link font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="mono-sm">ЗАКОНЧЕННЫЕ</span>
+          </button>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">/</span>
+          <button type="button" data-filter="unfinished" class="filter-link font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="mono-sm">НЕЗАВЕРШЁННЫЕ</span>
+          </button>
+        </nav>
+
+        <div class="flex flex-col items-center gap-gutter-md max-w-2xl">
+          <span data-verbo-today-label data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary uppercase">Глагол дня · A1 · III группа</span>
+
+          <div class="flex items-start justify-center gap-gutter-xs">
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-primary">être</h1>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant pt-gutter-sm">®</span>
+          </div>
+
+          <p data-verbo-today-summary data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-lg">
+            быть, являться — сегодня открыта 1 из 6 карточек. Наведите на ленту карточек, чтобы запустить слайдер; незавершённые глаголы отмечены светлее.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+            <!-- COMPONENT: button-primary -->
+            <a data-verbo-daily href="DailyConjugation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Продолжить «être»</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Collapsible minimal note -->
+        <div id="rules-note" class="hidden max-w-lg px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Иллюстрация открывается, если все формы в карточке верны с первой проверки. После ошибки можно повторить карточку и засчитать её в прогресс.
+          </p>
+        </div>
+      </section>
+
+      <!-- Bottom Horizontal Arch-Cornered Slider (Progress + Queue) -->
+      <section aria-label="Прогресс и очередь глаголов" class="w-full flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span id="slider-status" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ЛЕНТА ГЛАГОЛОВ · НАВЕДИТЕ ДЛЯ ДВИЖЕНИЯ</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" id="slider-prev" aria-label="Предыдущие глаголы" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+            </button>
+            <button type="button" id="slider-next" aria-label="Следующие глаголы" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="cards-viewport" class="w-full overflow-hidden">
+          <div id="cards-strip" class="flex gap-gutter-md items-stretch transition-transform duration-surface-enter ease-out will-change-transform">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    const ROADMAP_CARDS = Verbo.roadmapCards([
+      {
+        verb: 'avoir',
+        meta: 'ЗАКОНЧЕН · 6/6',
+        sub: 'A1 · III группа',
+        completed: true,
+        image: 'illustration-1.jpg',
+        alt: 'Иллюстрация глагола avoir',
+        href: 'VerbArchive.html'
+      },
+      {
+        verb: 'parler',
+        meta: 'ЗАКОНЧЕН · 6/6',
+        sub: 'A1 · I группа (-er)',
+        completed: true,
+        image: 'illustration-3.jpg',
+        alt: 'Иллюстрация глагола parler',
+        href: 'VerbArchive.html'
+      },
+      {
+        verb: 'être',
+        meta: 'СЕГОДНЯ · 1/6',
+        sub: 'A1 · III группа',
+        completed: false,
+        image: 'illustration-2.jpg',
+        alt: 'Иллюстрация глагола être',
+        href: 'DailyConjugation.html'
+      },
+      {
+        verb: 'aller',
+        meta: 'НЕ ЗАКОНЧЕН · 5/6',
+        sub: 'A1 · III группа',
+        completed: false,
+        image: 'illustration-4.jpg',
+        alt: 'Иллюстрация глагола aller',
+        href: 'DailyConjugation.html'
+      },
+      {
+        verb: 'faire',
+        meta: 'НЕ ЗАКОНЧЕН · 4/6',
+        sub: 'A1 · III группа',
+        completed: false,
+        image: 'illustration-5.jpg',
+        alt: 'Иллюстрация глагола faire',
+        href: 'DailyConjugation.html'
+      },
+      {
+        verb: 'finir',
+        meta: 'В ОЧЕРЕДИ · 0/6',
+        sub: 'A1 · II группа (-ir)',
+        completed: false,
+        image: 'illustration-6.jpg',
+        alt: 'Иллюстрация глагола finir',
+        href: 'DailyConjugation.html'
+      },
+      {
+        verb: 'prendre',
+        meta: 'ЗАКОНЧЕН · 6/6',
+        sub: 'A2 · III группа',
+        completed: true,
+        image: 'illustration-4.jpg',
+        alt: 'Иллюстрация глагола prendre',
+        href: 'VerbArchive.html'
+      },
+      {
+        verb: 'conduire',
+        meta: 'В ОЧЕРЕДИ · 0/6',
+        sub: 'B1 · III группа',
+        completed: false,
+        image: 'illustration-5.jpg',
+        alt: 'Иллюстрация глагола conduire',
+        href: 'DailyConjugation.html'
+      },
+      {
+        verb: 'acquérir',
+        meta: 'В ОЧЕРЕДИ · 0/6',
+        sub: 'C1 · III группа',
+        completed: false,
+        image: 'illustration-6.jpg',
+        alt: 'Иллюстрация глагола acquérir',
+        href: 'DailyConjugation.html'
+      }
+    ]);
+
+    const todayWord = Verbo.todaysVerb();
+    const current = Verbo.entry(todayWord);
+    const todayStatus = Verbo.status(todayWord);
+    document.querySelector('main h1').textContent = todayWord;
+    document.querySelector('[data-verbo-today-label]').textContent = 'Глагол дня · ' + current.level + ' · ' + current.group + ' группа';
+    document.querySelector('[data-verbo-today-summary]').textContent = current.translation + ' · решено ' + todayStatus.solved + ' из 6 карточек.';
+    const dailyLink = document.querySelector('[data-verbo-daily]');
+    dailyLink.href = Verbo.link('lesson', todayWord);
+    dailyLink.querySelector('span').textContent = (todayStatus.state === 'ahead' ? 'Начать' : 'Открыть') + ' «' + todayWord + '»';
+    const edition = document.querySelector('[data-verbo-edition]');
+    if (edition) edition.textContent = Verbo.day().slice(5).split('-').reverse().join('.') + ' · СЕРИЯ ' + Verbo.streak();
+
+    let activeFilter = 'all';
+    let slideOffset = 0;
+    let hoverTimer = null;
+    const viewport = document.getElementById('cards-viewport');
+    const strip = document.getElementById('cards-strip');
+    const prevBtn = document.getElementById('slider-prev');
+    const nextBtn = document.getElementById('slider-next');
+    const filterLinks = document.querySelectorAll('.filter-link');
+    const rulesBtn = document.getElementById('rules-toggle-btn');
+    const rulesNote = document.getElementById('rules-note');
+
+    rulesBtn.addEventListener('click', () => {
+      rulesNote.classList.toggle('hidden');
+    });
+
+    function getMaxOffset() {
+      return Math.max(0, strip.scrollWidth - viewport.clientWidth);
+    }
+
+    function applyOffset(next) {
+      const max = getMaxOffset();
+      slideOffset = Math.max(0, Math.min(max, next));
+      strip.style.transform = `translateX(-${slideOffset}px)`;
+    }
+
+    function renderStrip() {
+      strip.innerHTML = '';
+      slideOffset = 0;
+      strip.style.transform = 'translateX(0px)';
+
+      const visible = activeFilter === 'all'
+        ? ROADMAP_CARDS
+        : ROADMAP_CARDS.filter(c => activeFilter === 'completed' ? c.completed : !c.completed);
+
+      visible.forEach((item) => {
+        const card = document.createElement('a');
+        card.href = item.href;
+        const containerTone = item.completed
+          ? 'bg-light-primary-container border border-light-primary-container'
+          : 'bg-light-surface-container-low border border-light-outline-variant';
+        const baseImgTone = item.completed
+          ? 'opacity-100'
+          : 'opacity-40 grayscale';
+        const footerTone = item.completed
+          ? 'bg-light-primary-container'
+          : 'bg-light-surface-container-low border-t border-light-outline-variant';
+        const metaTone = item.completed
+          ? 'text-light-surface-container-highest'
+          : 'text-light-on-surface-variant';
+        const titleTone = item.completed
+          ? 'text-light-on-primary'
+          : 'text-light-on-surface';
+        const subTone = item.completed
+          ? 'text-light-surface-container-highest'
+          : 'text-light-on-surface-variant';
+
+        card.className = `group relative shrink-0 w-52 overflow-hidden rounded-tl-arch rounded-tr-sm rounded-b-sm min-h-80 flex flex-col justify-end transition-transform duration-surface-enter ease-out hover:-translate-y-2 ${containerTone}`;
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.alt}" class="absolute inset-0 w-full h-full object-cover ${baseImgTone} transition-transform duration-surface-enter ease-out group-hover:scale-105" />
+          <div class="relative z-10 p-gutter-md ${footerTone} flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ${metaTone}">${item.meta}</span>
+            <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg ${titleTone}">${item.verb}</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm ${subTone}">${item.sub}</span>
+          </div>
+        `;
+        strip.appendChild(card);
+      });
+    }
+
+    prevBtn.addEventListener('click', () => {
+      applyOffset(slideOffset - 224);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const max = getMaxOffset();
+      if (slideOffset >= max - 4) {
+        applyOffset(0);
+      } else {
+        applyOffset(slideOffset + 224);
+      }
+    });
+
+    viewport.addEventListener('mouseenter', () => {
+      if (hoverTimer) return;
+      hoverTimer = setInterval(() => {
+        const max = getMaxOffset();
+        if (max <= 0) return;
+        if (slideOffset >= max) {
+          applyOffset(0);
+        } else {
+          applyOffset(slideOffset + 224);
+        }
+      }, 1400);
+    });
+
+    viewport.addEventListener('mouseleave', () => {
+      if (hoverTimer) {
+        clearInterval(hoverTimer);
+        hoverTimer = null;
+      }
+    });
+
+    filterLinks.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-filter');
+        filterLinks.forEach((b) => {
+          const isActive = b.getAttribute('data-filter') === activeFilter;
+          b.className = isActive
+            ? 'filter-link font-mono text-mono-sm text-light-primary underline underline-offset-4'
+            : 'filter-link font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change';
+        });
+        renderStrip();
+      });
+    });
+
+    renderStrip();
+  </script>
+
+
+</body></html>

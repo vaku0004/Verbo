@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verbo — Личный кабинет</title>
+  <script src="tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#A63A21',
+        'success': '#1E6B43',
+        'on-success': '#FFFFFF',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C1B1B',
+        'light-on-primary-container': '#858383',
+        'light-secondary': '#A63A21',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD2',
+        'light-on-secondary-container': '#6F1300',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#E0E3E3',
+        'light-on-surface-variant': '#444748',
+        'light-outline': '#747878',
+        'light-outline-variant': '#C4C7C7',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'dark-primary': '#C8C6C5',
+        'dark-on-primary': '#313030',
+        'dark-primary-container': '#141414',
+        'dark-on-primary-container': '#807E7E',
+        'dark-secondary': '#FFB4A3',
+        'dark-on-secondary': '#630F00',
+        'dark-secondary-container': '#89250E',
+        'dark-on-secondary-container': '#FFA089',
+        'dark-tertiary': '#CAC6C4',
+        'dark-on-tertiary': '#32302F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#444748',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-outline': '#8E9192',
+        'dark-outline-variant': '#444748',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'arch': '48px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'card-flip': '500ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=STIX+Two+Text:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="catalog.js"></script>
+  <script>window.VerboMobile = false;
+    const preferMobile = matchMedia('(max-width: 767px)').matches;
+    const deviceChoice = new URLSearchParams(location.search).get('view');
+    const alternate = window.VerboRoutes["profile"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
+    if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
+  </script>
+  <script src="progress.js"></script>
+  <script src="conjugation.js"></script>
+  <script src="interface.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between max-w-screen-xl mx-auto px-page-margin py-gutter-lg gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Top Studio Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <a href="../home-v2/HomeV2.html" class="flex items-center gap-gutter-md shrink-0" aria-label="На главную Verbo">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary">
+          <span data-design-text-token="title-lg" class="font-display text-title-lg">V</span>
+        </span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">VERBO</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-gutter-xs" aria-label="Основная навигация">
+        <a href="DailyConjugation.html" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Глагол</span>
+        </a>
+        <a href="VerbArchive.html" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Архив</span>
+        </a>
+        <a href="Gallery.html" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" data-i18n="navGallery" class="font-label text-label-sm">Галерея</span>
+        </a>
+        <a href="LevelPlan.html" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">План</span>
+        </a>
+        <a href="Stats.html" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" data-i18n="navStats" class="font-label text-label-sm">Статистика</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="Profile.html" aria-current="page" aria-label="Личный кабинет" title="Личный кабинет" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Profile & Language Settings Workspace -->
+    <main class="flex-1 flex flex-col gap-gutter-xl py-gutter-md">
+      <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+        <span data-design-text-token="mono-sm" data-i18n="eyebrow" class="font-mono text-mono-sm text-light-secondary uppercase">ЛИЧНЫЙ КАБИНЕТ</span>
+        <h1 data-design-text-token="display-md" data-i18n="pageTitle" class="font-display text-display-md text-light-primary">Профиль и язык</h1>
+      </div>
+
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Account Identity & Stats -->
+        <section class="col-span-5 p-gutter-xl rounded-tl-arch rounded-tr-sm rounded-b-sm border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span data-design-text-token="headline-md" class="font-display text-headline-md">V</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h2 data-verbo-nickname data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-primary truncate">Локальный профиль</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant truncate">Прогресс в этом браузере</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-sm border-y border-light-outline-variant py-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-primary" id="stat-level">A1</span>
+              <span data-design-text-token="label-sm" data-i18n="statLevelLabel" class="font-label text-label-sm text-light-on-surface-variant">Уровень</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-primary">14</span>
+              <span data-design-text-token="label-sm" data-i18n="statStreakLabel" class="font-label text-label-sm text-light-on-surface-variant">Дней подряд</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-primary">28/84</span>
+              <span data-design-text-token="label-sm" data-i18n="statCardsLabel" class="font-label text-label-sm text-light-on-surface-variant">Карточек</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" data-i18n="accountPlanLabel" class="font-body text-body-md text-light-on-surface-variant">Режим обучения</span>
+              <span data-design-text-token="mono-sm" data-i18n="accountPlanValue" class="font-mono text-mono-sm text-light-primary">1 VERBE / JOUR</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm">
+              <a href="Landing.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                <span data-design-text-token="label-lg" data-i18n="btnLogout" class="font-label text-label-lg">На стартовую страницу</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Interface Language & Training Preferences -->
+        <section class="col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Interface Language Switcher -->
+          <div class="p-gutter-xl rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-md" data-i18n="langSectionTitle" class="font-headline text-headline-md text-light-primary">Основной язык интерфейса</h2>
+                <p data-design-text-token="body-md" data-i18n="langSectionDesc" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  На этом языке отображаются переводы глаголов, грамматические подсказки и меню.
+                </p>
+              </div>
+              <span data-design-text-token="mono-sm" id="active-lang-code" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">RU</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm" role="group" aria-label="Выбор основного языка интерфейса">
+              <button type="button" data-lang="ru" class="lang-option flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-md rounded-DEFAULT bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="title-md" class="font-title text-title-md">Русский</span>
+                <span class="inline-flex items-center gap-gutter-xs shrink-0">
+                  <span data-design-text-token="mono-sm" class="lang-code font-mono text-mono-sm opacity-80">RU</span>
+                  <span class="material-symbols-outlined text-title-md lang-check" aria-hidden="true">check</span>
+                </span>
+              </button>
+
+              <button type="button" data-lang="en" class="lang-option flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-md rounded-DEFAULT border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="title-md" class="font-title text-title-md">English</span>
+                <span class="inline-flex items-center gap-gutter-xs shrink-0">
+                  <span data-design-text-token="mono-sm" class="lang-code font-mono text-mono-sm text-light-on-surface-variant">EN</span>
+                  <span class="material-symbols-outlined text-title-md lang-check hidden" aria-hidden="true">check</span>
+                </span>
+              </button>
+
+              <button type="button" data-lang="es" class="lang-option flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-md rounded-DEFAULT border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="title-md" class="font-title text-title-md">Español</span>
+                <span class="inline-flex items-center gap-gutter-xs shrink-0">
+                  <span data-design-text-token="mono-sm" class="lang-code font-mono text-mono-sm text-light-on-surface-variant">ES</span>
+                  <span class="material-symbols-outlined text-title-md lang-check hidden" aria-hidden="true">check</span>
+                </span>
+              </button>
+
+              <button type="button" data-lang="de" class="lang-option flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-md rounded-DEFAULT border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="title-md" class="font-title text-title-md">Deutsch</span>
+                <span class="inline-flex items-center gap-gutter-xs shrink-0">
+                  <span data-design-text-token="mono-sm" class="lang-code font-mono text-mono-sm text-light-on-surface-variant">DE</span>
+                  <span class="material-symbols-outlined text-title-md lang-check hidden" aria-hidden="true">check</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Training Preferences -->
+          <div class="p-gutter-xl rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" data-i18n="prefsTitle" class="font-headline text-headline-md text-light-primary">Настройки тренировки</h2>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" data-i18n="targetLevelLabel" class="font-label text-label-sm text-light-on-surface-variant">Целевой уровень глаголов</span>
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="Целевой уровень">
+                <button type="button" data-lvl="A1" class="lvl-pill flex-1 py-gutter-xs rounded-full bg-light-primary text-light-on-primary">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">A1</span>
+                </button>
+                <button type="button" data-lvl="A2" class="lvl-pill flex-1 py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">A2</span>
+                </button>
+                <button type="button" data-lvl="B1" class="lvl-pill flex-1 py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">B1</span>
+                </button>
+                <button type="button" data-lvl="B2" class="lvl-pill flex-1 py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">B2</span>
+                </button>
+                <button type="button" data-lvl="C1" class="lvl-pill flex-1 py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">C1</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" data-i18n="prefReminderTitle" class="font-title text-title-md text-light-primary">Ежедневное напоминание</span>
+                <span data-design-text-token="body-md" data-i18n="prefReminderDesc" class="font-body text-body-md text-light-on-surface-variant">Уведомление о новом глаголе в 09:00</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" class="pref-toggle w-11 h-6 rounded-full bg-light-primary p-0.5 transition-colors duration-state-change flex items-center justify-end shrink-0" aria-label="Ежедневное напоминание">
+                <span class="w-5 h-5 rounded-full bg-light-on-primary"></span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" data-i18n="prefTranslationTitle" class="font-title text-title-md text-light-primary">Показывать перевод глагола</span>
+                <span data-design-text-token="body-md" data-i18n="prefTranslationDesc" class="font-body text-body-md text-light-on-surface-variant">Открывать значение слова сразу на карточке</span>
+              </div>
+              <button type="button" role="switch" aria-checked="false" class="pref-toggle w-11 h-6 rounded-full bg-light-surface-container-highest p-0.5 transition-colors duration-state-change flex items-center justify-start shrink-0" aria-label="Показывать перевод глагола">
+                <span class="w-5 h-5 rounded-full bg-light-surface border border-light-outline-variant"></span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+              <span data-design-text-token="label-sm" id="save-status" data-i18n="savedStatus" class="font-label text-label-sm text-success">Изменения применяются автоматически</span>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="flex items-center justify-between border-t border-light-outline-variant pt-gutter-md">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">VERBO · 2026</span>
+      <span data-design-text-token="label-sm" data-i18n="footerNote" class="font-label text-label-sm text-light-on-surface-variant">Один глагол каждый день</span>
+    </footer>
+  </div>
+
+  <script>
+    const i18n = {
+      ru: {
+        navHome: 'Главная',
+        navGallery: 'Галерея',
+        navStats: 'Статистика',
+        navProfile: 'Кабинет',
+        eyebrow: 'ЛИЧНЫЙ КАБИНЕТ',
+        pageTitle: 'Профиль и язык',
+        statLevelLabel: 'Уровень',
+        statStreakLabel: 'Дней подряд',
+        statCardsLabel: 'Карточек',
+        accountPlanLabel: 'Режим обучения',
+        accountPlanValue: '1 VERBE / JOUR',
+        btnLogout: 'На стартовую страницу',
+        langSectionTitle: 'Основной язык интерфейса',
+        langSectionDesc: 'На этом языке отображаются переводы глаголов, грамматические подсказки и меню.',
+        prefsTitle: 'Настройки тренировки',
+        targetLevelLabel: 'Целевой уровень глаголов',
+        prefReminderTitle: 'Ежедневное напоминание',
+        prefReminderDesc: 'Уведомление о новом глаголе в 09:00',
+        prefTranslationTitle: 'Показывать перевод глагола',
+        prefTranslationDesc: 'Открывать значение слова сразу на карточке',
+        savedStatus: 'Изменения применяются автоматически',
+        footerNote: 'Один глагол каждый день'
+      },
+      en: {
+        navHome: 'Home',
+        navGallery: 'Gallery',
+        navStats: 'Stats',
+        navProfile: 'Account',
+        eyebrow: 'ACCOUNT SETTINGS',
+        pageTitle: 'Profile & Language',
+        statLevelLabel: 'Level',
+        statStreakLabel: 'Day streak',
+        statCardsLabel: 'Cards',
+        accountPlanLabel: 'Study pace',
+        accountPlanValue: '1 VERBE / JOUR',
+        btnLogout: 'Back to start',
+        langSectionTitle: 'Primary interface language',
+        langSectionDesc: 'Verb translations, grammar hints, and navigation appear in this language.',
+        prefsTitle: 'Training preferences',
+        targetLevelLabel: 'Target verb level',
+        prefReminderTitle: 'Daily reminder',
+        prefReminderDesc: 'Notification for your daily verb at 09:00',
+        prefTranslationTitle: 'Show verb translation',
+        prefTranslationDesc: 'Reveal word meaning right on the conjugation card',
+        savedStatus: 'Changes are saved automatically',
+        footerNote: 'One verb every day'
+      },
+      es: {
+        navHome: 'Inicio',
+        navGallery: 'Galería',
+        navStats: 'Estadísticas',
+        navProfile: 'Cuenta',
+        eyebrow: 'CUENTA PERSONAL',
+        pageTitle: 'Perfil e idioma',
+        statLevelLabel: 'Nivel',
+        statStreakLabel: 'Racha (días)',
+        statCardsLabel: 'Tarjetas',
+        accountPlanLabel: 'Ritmo de estudio',
+        accountPlanValue: '1 VERBE / JOUR',
+        btnLogout: 'Cerrar sesión',
+        langSectionTitle: 'Idioma principal de la interfaz',
+        langSectionDesc: 'Las traducciones de verbos, pistas gramaticales y menús usan este idioma.',
+        prefsTitle: 'Preferencias de práctica',
+        targetLevelLabel: 'Nivel objetivo',
+        prefReminderTitle: 'Recordatorio diario',
+        prefReminderDesc: 'Aviso del nuevo verbo cada día a las 09:00',
+        prefTranslationTitle: 'Mostrar traducción',
+        prefTranslationDesc: 'Ver el significado del verbo directamente en la tarjeta',
+        savedStatus: 'Los cambios se guardan automáticamente',
+        footerNote: 'Un verbo cada día'
+      },
+      de: {
+        navHome: 'Start',
+        navGallery: 'Galerie',
+        navStats: 'Statistik',
+        navProfile: 'Konto',
+        eyebrow: 'KONTOEINSTELLUNGEN',
+        pageTitle: 'Profil & Sprache',
+        statLevelLabel: 'Niveau',
+        statStreakLabel: 'Tage-Serie',
+        statCardsLabel: 'Karten',
+        accountPlanLabel: 'Lernrhythmus',
+        accountPlanValue: '1 VERBE / JOUR',
+        btnLogout: 'Abmelden',
+        langSectionTitle: 'Hauptsprache der Oberfläche',
+        langSectionDesc: 'Verb-Übersetzungen, Grammatikhinweise und Menüs erscheinen in dieser Sprache.',
+        prefsTitle: 'Trainingseinstellungen',
+        targetLevelLabel: 'Zielniveau der Verben',
+        prefReminderTitle: 'Tägliche Erinnerung',
+        prefReminderDesc: 'Benachrichtigung für das Verb des Tages um 09:00',
+        prefTranslationTitle: 'Verb-Übersetzung zeigen',
+        prefTranslationDesc: 'Wortbedeutung direkt auf der Karte anzeigen',
+        savedStatus: 'Änderungen werden automatisch gespeichert',
+        footerNote: 'Ein Verb jeden Tag'
+      }
+    };
+
+    const langButtons = document.querySelectorAll('.lang-option');
+    const activeCode = document.getElementById('active-lang-code');
+
+    function applyLanguage(lang) {
+      Verbo.setSetting('profileLanguage', lang);
+      const dict = i18n[lang] || i18n.ru;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      activeCode.textContent = lang.toUpperCase();
+
+      langButtons.forEach((btn) => {
+        const isActive = btn.dataset.lang === lang;
+        const check = btn.querySelector('.lang-check');
+        const sub = btn.querySelector('.font-mono');
+        if (isActive) {
+          btn.className = 'lang-option flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-md rounded-DEFAULT bg-light-primary text-light-on-primary transition-colors duration-state-change';
+          check.classList.remove('hidden');
+          sub.className = 'font-mono text-mono-sm opacity-80';
+        } else {
+          btn.className = 'lang-option flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-md rounded-DEFAULT border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change';
+          check.classList.add('hidden');
+          sub.className = 'font-mono text-mono-sm text-light-on-surface-variant';
+        }
+      });
+    }
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    const lvlPills = document.querySelectorAll('.lvl-pill');
+    const statLevel = document.getElementById('stat-level');
+    statLevel.textContent = Verbo.settings().level || 'C1';
+    document.querySelectorAll('[data-i18n="statStreakLabel"]').forEach(el => { el.previousElementSibling.textContent = Verbo.streak(); });
+    document.querySelectorAll('[data-i18n="statCardsLabel"]').forEach(el => {
+      el.previousElementSibling.textContent = Verbo.archive().flatMap(item => item.unlocked).filter(Boolean).length;
+    });
+    lvlPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        statLevel.textContent = pill.dataset.lvl;
+        Verbo.setSetting('level', pill.dataset.lvl);
+        lvlPills.forEach((p) => {
+          if (p === pill) {
+            p.className = 'lvl-pill flex-1 py-gutter-xs rounded-full bg-light-primary text-light-on-primary';
+          } else {
+            p.className = 'lvl-pill flex-1 py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low';
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('.pref-toggle').forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const checked = toggle.getAttribute('aria-checked') === 'true';
+        const next = !checked;
+        toggle.setAttribute('aria-checked', String(next));
+        const knob = toggle.querySelector('span');
+        if (next) {
+          toggle.className = 'pref-toggle w-11 h-6 rounded-full bg-light-primary p-0.5 transition-colors duration-state-change flex items-center justify-end shrink-0';
+          knob.className = 'w-5 h-5 rounded-full bg-light-on-primary';
+        } else {
+          toggle.className = 'pref-toggle w-11 h-6 rounded-full bg-light-surface-container-highest p-0.5 transition-colors duration-state-change flex items-center justify-start shrink-0';
+          knob.className = 'w-5 h-5 rounded-full bg-light-surface border border-light-outline-variant';
+        }
+      });
+    });
+  </script>
+
+
+</body></html>
