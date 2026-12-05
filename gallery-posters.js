@@ -23,8 +23,8 @@
     const pool=[]; for(let i=0;i<Math.max(...lists.map(l=>l.length));i++) for(const l of lists) if(l[i]) pool.push(l[i]);
     return pool;
   })();
-  // One artwork per verb, independent of tense, filter and archive order.
-  const key = 'verbo-paintings-v1';
+  // One artwork per verb and tense, independent of filter and archive order.
+  const key = 'verbo-paintings-v2';
   let assigned = {};
   try { assigned = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch {}
   const hash = word => [...word.normalize('NFC')].reduce((n,c)=>Math.imul(n ^ c.codePointAt(0),16777619)>>>0,2166136261);
@@ -59,7 +59,7 @@
   };
   window.VerboDecorateGallery = async (items, render) => {
     const pool = await window.VerboPosterPool;
-    items.forEach(item=>{ if(item.unlocked){item.poster=window.VerboPaintingFor(item.verb,pool);} });
+    items.forEach(item=>{ if(item.unlocked){item.poster=window.VerboPaintingFor(item.verb+'|'+item.tenseId,pool);} });
     render();
   };
   window.VerboApplyPoster = (card,item) => {
