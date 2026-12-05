@@ -156,6 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
   <script src="catalog.js"></script>
+  <script src="gallery-posters.js?v=verb-art-1"></script>
   <script>window.VerboMobile = true;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
@@ -362,6 +363,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           `;
         }
         collectionGridEl.appendChild(card);
+        if (isUnlocked) window.VerboBindPainting(card.querySelector('img'), verbObj.verb, card.lastElementChild);
       });
     }
 
