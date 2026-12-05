@@ -46,17 +46,21 @@
     if (!img) return;
     const host=img.parentElement;
     if (!host) return;
-    img.style.position='relative';
-    img.style.inset='auto';
-    img.style.width='100%';
-    img.style.height='100%';
-    img.style.maxHeight='none';
-    img.style.minHeight='0';
-    img.style.objectFit='contain';
-    img.style.flex='1 1 0';
-    img.style.display='block';
-    img.style.cursor='zoom-in';
-    if(footer) footer.style.flexShrink='0';
+    // Explicit image viewport, independent of the footer's height and grid stretch.
+    let frame=img.closest('[data-verbo-art-frame]');
+    if(!frame){
+      frame=document.createElement('div');frame.dataset.verboArtFrame='';
+      host.insertBefore(frame,img);frame.appendChild(img);
+    }
+    frame.style.cssText='position:relative;display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:0;min-width:0;width:100%;overflow:hidden;background:#e9e5de;';
+    img.classList.remove('absolute','inset-0','w-full','h-full','object-cover');
+    img.style.cssText='position:static!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;max-width:100%!important;max-height:100%!important;min-height:0!important;object-fit:contain!important;object-position:center!important;flex:none!important;cursor:zoom-in;';
+    // Keep a bounded image area even when the card has only a min-height.
+    frame.style.aspectRatio='4 / 3';
+    frame.style.flex='0 0 auto';
+    if(footer){footer.style.flexShrink='0';footer.style.position='relative';}
+    const card=frame.parentElement;
+    if(card){card.style.justifyContent='space-between';card.style.minWidth='0';}
     img.tabIndex=0; img.setAttribute('role','button'); img.setAttribute('aria-label','Увеличить картину');
     function open(e) {
       e.preventDefault();e.stopPropagation();
