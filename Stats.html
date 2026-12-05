@@ -166,9 +166,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css">
+  <link rel="stylesheet" href="dashboard-layout.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="page-shell page-shell--desktop mx-auto flex flex-col" data-page="stats">
+  <div class="page-shell page-shell--desktop dashboard-shell mx-auto flex flex-col" data-page="stats">
 
     <!-- Top Studio Header -->
     <header class="flex items-center justify-between gap-gutter-md">
@@ -211,7 +212,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <main class="flex-1 flex flex-col gap-gutter-xl">
       <!-- Page Title & Period Switcher -->
-      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
+      <section class="dashboard-heading flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
         <div class="flex flex-col gap-gutter-xs max-w-xl">
           <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary uppercase">Аналитика · Прогресс по дням</span>
           <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-primary">Статистика практики</h1>
@@ -234,7 +235,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- 4 Glanceable KPIs -->
-      <section aria-label="Ключевые показатели" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+      <section aria-label="Ключевые показатели" class="dashboard-metrics grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
         <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col justify-between gap-gutter-xs">
           <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">Открыто слов</span>
           <span data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-primary tabular-nums" id="kpi-words">7</span>
@@ -260,8 +261,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </article>
       </section>
 
+      <div class="stats-detail">
       <!-- Daily Chart: Words Unlocked & Cards Closed -->
-      <section aria-label="График по дням" class="p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-md">
+      <section aria-label="График по дням" class="stats-chart p-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-md">
         <div class="flex flex-wrap items-center justify-between gap-gutter-md">
           <div>
             <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant block">ГРАФИК ПО ДНЯМ</span>
@@ -289,7 +291,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Compact Daily Log -->
-      <section data-verbo-recent aria-label="Детализация по последним дням" class="flex flex-col divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+      <section data-verbo-recent aria-label="Детализация по последним дням" class="stats-recent flex flex-col divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
         <div class="py-gutter-sm px-gutter-md flex items-center justify-between bg-light-surface-container-low">
           <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">01.12 · СЕГОДНЯ</span>
           <span data-design-text-token="title-md" class="font-display text-title-md text-light-primary">être (A1)</span>
@@ -306,6 +308,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">1 слово · 5/6 карточек</span>
         </div>
       </section>
+      </div>
     </main>
 
   </div>

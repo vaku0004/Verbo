@@ -166,9 +166,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css">
+  <link rel="stylesheet" href="dashboard-layout.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="page-shell page-shell--desktop mx-auto flex flex-col" data-page="plan">
+  <div class="page-shell page-shell--desktop dashboard-shell plan-dashboard mx-auto flex flex-col" data-page="plan">
 
     <!-- Top Studio Header -->
     <header class="flex items-center justify-between gap-gutter-md">
@@ -207,7 +208,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <main class="flex-1 flex flex-col gap-gutter-xl">
       <!-- Clear Plan Header & Pace Summary -->
-      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
+      <section class="dashboard-heading flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
         <div class="flex flex-col gap-gutter-xs max-w-xl">
           <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary uppercase">Маршрут обучения · 1 глагол в день</span>
           <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-primary">План от A1 до C1</h1>
@@ -237,7 +238,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Selected Level Focus Bar -->
-      <section aria-label="Детали выбранного уровня" class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+      <section aria-label="Детали выбранного уровня" class="plan-level-summary p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
         <div class="flex flex-col gap-gutter-sm flex-1">
           <div class="flex flex-wrap items-baseline gap-gutter-md">
             <h2 data-design-text-token="headline-md" id="selected-level-title" class="font-headline text-headline-md text-light-primary">A1 · Базовые глаголы</h2>
