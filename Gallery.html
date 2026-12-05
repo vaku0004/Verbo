@@ -156,6 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
   <script src="catalog.js"></script>
+  <script src="gallery-posters.js"></script>
   <script>window.VerboMobile = false;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
@@ -309,6 +310,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           `;
         }
 
+        window.VerboApplyPoster(card, item);
         grid.appendChild(card);
       });
     }
@@ -327,6 +329,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     });
 
     renderGallery();
+    if (opened) window.VerboDecorateGallery(GALLERY_ITEMS, renderGallery);
   </script>
 
 
