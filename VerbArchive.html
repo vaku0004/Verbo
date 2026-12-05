@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
   <script src="catalog.js"></script>
-  <script src="gallery-posters.js?v=tense-art-2"></script>
+  <script src="gallery-posters.js?v=archive-cover"></script>
   <script>window.VerboMobile = false;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
@@ -254,7 +254,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" id="gallery-meta">6 / 6 ОТКРЫТО</span>
         </div>
 
-        <div id="collection-grid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md items-stretch">
+        <div id="collection-grid" style="--verbo-painting-fit: cover" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md items-stretch">
           <!-- Rendered by JS -->
         </div>
       </section>

@@ -54,7 +54,7 @@
     }
     frame.style.cssText='position:relative;display:block;flex:1 1 0;min-height:100px;min-width:0;width:100%;overflow:hidden;background:transparent;';
     img.classList.remove('absolute','inset-0','w-full','h-full','object-cover');
-    img.style.cssText='position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;object-position:center!important;cursor:zoom-in;';
+    img.style.cssText='position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:var(--verbo-painting-fit,fill)!important;object-position:center!important;cursor:zoom-in;';
     if(footer){footer.style.flexShrink='0';footer.style.position='relative';}
     const card=frame.parentElement;
     if(card){card.style.justifyContent='space-between';card.style.minWidth='0';}
