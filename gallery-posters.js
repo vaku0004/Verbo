@@ -1,9 +1,9 @@
-/* Public-domain French poster rewards; local illustrations remain as fallback. */
+/* Public-domain French painting rewards; local illustrations remain as fallback. */
 (() => {
   const plain = value => { const d = new DOMParser().parseFromString(value || '', 'text/html'); return d.body.textContent.trim(); };
   const get = async url => { const r = await fetch(url, {signal: AbortSignal.timeout(10000)}); if (!r.ok) throw Error(r.status); return r.json(); };
   async function commons() {
-    const p = new URLSearchParams({action:'query',generator:'search',gsrsearch:'filetype:bitmap incategory:"Posters of France"',gsrnamespace:'6',gsrlimit:'50',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'500',format:'json',origin:'*'});
+    const p = new URLSearchParams({action:'query',generator:'search',gsrsearch:'filetype:bitmap deepcat:"Paintings by French painters"',gsrnamespace:'6',gsrlimit:'50',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'500',format:'json',origin:'*'});
     const d = await get('https://commons.wikimedia.org/w/api.php?' + p);
     return Object.values(d.query?.pages || {}).flatMap(page => {
       const i = page.imageinfo?.[0], m = i?.extmetadata || {};
@@ -12,9 +12,9 @@
     });
   }
   async function chicago() {
-    const p = new URLSearchParams({q:'French poster',limit:'50',fields:'id,title,artist_display,image_id,is_public_domain,artwork_type_title,place_of_origin'});
+    const p = new URLSearchParams({q:'Claude Monet',limit:'50',fields:'id,title,artist_display,image_id,is_public_domain,artwork_type_title,place_of_origin'});
     const d = await get('https://api.artic.edu/api/v1/artworks/search?' + p);
-    return (d.data || []).filter(a=>a.is_public_domain && a.image_id && /poster/i.test(a.artwork_type_title || a.title) && /France|French/i.test(a.place_of_origin || a.artist_display || '')).map(a=>({image:'https://www.artic.edu/iiif/2/'+a.image_id+'/full/500,/0/default.jpg',title:a.title,artist:a.artist_display,source:'Art Institute of Chicago',url:'https://www.artic.edu/artworks/'+a.id,license:'CC0'}));
+    return (d.data || []).filter(a=>a.is_public_domain && a.image_id && /^painting$/i.test(a.artwork_type_title || '') && /France|French|Monet/i.test([a.place_of_origin,a.artist_display].join(' '))).map(a=>({image:'https://www.artic.edu/iiif/2/'+a.image_id+'/full/500,/0/default.jpg',title:a.title,artist:a.artist_display,source:'Art Institute of Chicago',url:'https://www.artic.edu/artworks/'+a.id,license:'CC0'}));
   }
   window.VerboPosterPool = (async () => {
     const results = await Promise.allSettled([commons(),chicago()]);
