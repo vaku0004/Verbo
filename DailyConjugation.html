@@ -174,7 +174,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="progress.js"></script>
   <script src="conjugation.js"></script>
   <script src="interface.js?v=lesson-layout" defer></script>
-  <link rel="stylesheet" href="lesson-layout.css?v=desktop-spacing">
+  <link rel="stylesheet" href="lesson-layout.css?v=tablet">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="lesson-shell lesson-shell--desktop flex flex-col mx-auto">
@@ -237,12 +237,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_right</span>
       </button>
         <!-- Left vertical studio timestamp -->
-        <div class="hidden lg:flex items-center gap-gutter-xs absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 origin-center">
+        <div class="lesson-hero-marker hidden lg:flex items-center gap-gutter-xs absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 origin-center">
           <span data-verbo-lesson-date data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
         </div>
 
         <!-- Right minimal mode list -->
-        <div class="hidden lg:flex items-center gap-gutter-sm absolute right-0 bottom-gutter-md">
+        <div class="lesson-hero-marker hidden lg:flex items-center gap-gutter-sm absolute right-0 bottom-gutter-md">
           <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">IND / COND / SUBJ</span>
         </div>
 
