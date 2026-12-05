@@ -168,3 +168,16 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Let the landing gallery fit alongside the intro in short desktop windows. */
+.page-shell--desktop[data-page="landing"] > main {
+  gap: clamp(0.875rem, 2.5vh, 1.5rem);
+}
+
+.page-shell--desktop[data-page="landing"] main > section:first-child {
+  padding-block: clamp(0.75rem, 2.75vh, 2.25rem);
+}
+
+.page-shell--desktop[data-page="landing"] #gallery-track > a {
+  min-height: clamp(13rem, 39vh, 20rem);
+}
