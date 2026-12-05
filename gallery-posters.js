@@ -8,14 +8,14 @@
     return Object.values(d.query?.pages || {}).flatMap(page => {
       const i = page.imageinfo?.[0], m = i?.extmetadata || {};
       if (!i?.thumburl || !/^(Public domain|CC0|PDM)$/i.test(m.LicenseShortName?.value || '')) return [];
-      return [{image:i.thumburl,title:plain(m.ObjectName?.value || page.title.replace(/^File:/,'')),artist:plain(m.Artist?.value),source:'Wikimedia Commons',url:i.descriptionurl,license:'Public domain'}];
+      return [{image:i.thumburl,full:i.url,title:plain(m.ObjectName?.value || page.title.replace(/^File:/,'')),artist:plain(m.Artist?.value),source:'Wikimedia Commons',url:i.descriptionurl,license:'Public domain'}];
     });
   }
   async function chicago() {
     const p = new URLSearchParams({q:'Claude Monet',limit:'50',fields:'id,title,artist_display,image_id,is_public_domain,artwork_type_title,place_of_origin'});
     const d = await get('https://api.artic.edu/api/v1/artworks/search?' + p);
     const iiif = d.config?.iiif_url || 'https://www.artic.edu/iiif/2';
-    return (d.data || []).filter(a=>a.is_public_domain && a.image_id && /^painting$/i.test(a.artwork_type_title || '') && /France|French|Monet/i.test([a.place_of_origin,a.artist_display].join(' '))).map(a=>({image:iiif+'/'+a.image_id+'/full/843,/0/default.jpg',title:a.title,artist:a.artist_display,source:'Art Institute of Chicago',url:'https://www.artic.edu/artworks/'+a.id,license:'CC0'}));
+    return (d.data || []).filter(a=>a.is_public_domain && a.image_id && /^painting$/i.test(a.artwork_type_title || '') && /France|French|Monet/i.test([a.place_of_origin,a.artist_display].join(' '))).map(a=>({image:iiif+'/'+a.image_id+'/full/843,/0/default.jpg',full:iiif+'/'+a.image_id+'/full/full/0/default.jpg',title:a.title,artist:a.artist_display,source:'Art Institute of Chicago',url:'https://www.artic.edu/artworks/'+a.id,license:'CC0'}));
   }
   window.VerboPosterPool = (async () => {
     const results = await Promise.allSettled([commons(),chicago()]);
@@ -41,8 +41,45 @@
     try {localStorage.setItem(key,JSON.stringify(assigned));} catch {}
     return chosen;
   };
+  // Fit the entire painting in its image area; open a native modal for a larger view.
+  window.VerboFitPainting = (img, footer, painting) => {
+    if (!img) return;
+    const host=img.parentElement;
+    if (!host) return;
+    img.style.position='relative';
+    img.style.inset='auto';
+    img.style.width='100%';
+    img.style.height='100%';
+    img.style.maxHeight='none';
+    img.style.minHeight='0';
+    img.style.objectFit='contain';
+    img.style.flex='1 1 0';
+    img.style.display='block';
+    img.style.cursor='zoom-in';
+    if(footer) footer.style.flexShrink='0';
+    img.tabIndex=0; img.setAttribute('role','button'); img.setAttribute('aria-label','Увеличить картину');
+    function open(e) {
+      e.preventDefault();e.stopPropagation();
+      const dialog=document.createElement('dialog');
+      dialog.style.cssText='border:0;border-radius:12px;padding:0;width:min(96vw,1200px);max-width:96vw;max-height:94dvh;background:#faf8f4;color:#292722;overflow:auto;box-shadow:0 20px 70px #0005';
+      const body=document.createElement('div');body.style.cssText='display:flex;flex-direction:column;gap:12px;padding:16px;align-items:center';
+      const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Закрыть');close.style.cssText='align-self:flex-end;font-size:30px;line-height:1;padding:6px 12px;cursor:pointer';
+      const large=document.createElement('img');large.alt=img.alt;large.style.cssText='display:block;width:auto;height:auto;max-width:100%;max-height:72dvh;object-fit:contain';
+      let original=painting?.full;
+      if(!original && painting?.source==='Art Institute of Chicago') original=painting.image.replace('/full/843,/','/full/full/');
+      if(!original && painting?.source==='Wikimedia Commons') {try{const u=new URL(painting.image);if(u.pathname.includes('/thumb/')){u.pathname=u.pathname.replace('/thumb/','').split('/').slice(0,-1).join('/');original=u.href;}}catch{}}
+      large.onerror=()=>{large.onerror=null;large.src=img.currentSrc||img.src;};
+      large.src=original||img.currentSrc||img.src;
+      const caption=document.createElement('div');caption.style.cssText='text-align:center;max-width:100%;overflow-wrap:anywhere;font-size:14px';caption.textContent=painting?[painting.title,painting.artist].filter(Boolean).join(' — '):img.alt;
+      if(painting?.url){const a=document.createElement('a');a.href=painting.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=painting.source+' · '+painting.license;a.style.cssText='display:block;text-decoration:underline;margin-top:6px';caption.append(a);}
+      body.append(close,large,caption);dialog.append(body);document.body.append(dialog);
+      close.onclick=()=>dialog.close();dialog.addEventListener('click',ev=>{if(ev.target===dialog)dialog.close();});dialog.addEventListener('close',()=>{dialog.remove();if(img.isConnected)img.focus({preventScroll:true});},{once:true});dialog.showModal();close.focus();
+    }
+    img.onclick=open;img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){open(e);}};
+  };
   window.VerboBindPainting = (img,word,creditHost) => {
     const fallback = img.getAttribute('src');
+    window.VerboFitPainting(img,creditHost,null);
     const apply = p => {
       if(!p || !img.isConnected) return;
       const a = document.createElement('a');
@@ -52,6 +89,7 @@
       img.addEventListener('error',()=>{img.src=fallback;a.remove();},{once:true});
       img.src=p.image;img.alt=p.title;img.title=a.title;
       if(creditHost) creditHost.appendChild(a);
+      window.VerboFitPainting(img,creditHost,p);
     };
     const existing=window.VerboPaintingFor(word);
     if(existing) queueMicrotask(()=>apply(existing));
@@ -63,12 +101,13 @@
     render();
   };
   window.VerboApplyPoster = (card,item) => {
-    if(!item.poster) return;
     const p=item.poster, img=card.querySelector('img');
     if(!img) return;
+    window.VerboFitPainting(img,card.lastElementChild,p);
+    if(!p) return;
     img.addEventListener('error',()=>{img.src=item.image;card.querySelector('[data-poster-credit]')?.remove();},{once:true});
     img.src=p.image; img.alt=p.title; img.loading='lazy';
-    img.style.objectFit='contain'; img.style.position='relative'; img.style.height='auto'; img.style.maxHeight='320px'; img.style.flex='1 1 auto'; img.style.minHeight='0';
+
     const a=document.createElement('a'); a.dataset.posterCredit=''; a.href=p.url; a.target='_blank'; a.rel='noopener noreferrer'; a.className='font-label text-label-sm underline'; a.textContent=p.source+' · '+p.license; a.title=[p.title,p.artist].filter(Boolean).join(' — '); card.lastElementChild.append(a);
   };
 })();
