@@ -165,9 +165,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="progress.js"></script>
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
+  <link rel="stylesheet" href="page-layout.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col justify-between max-w-screen-xl mx-auto px-page-margin py-gutter-lg gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="page-shell page-shell--desktop mx-auto flex flex-col" data-page="stats">
 
     <!-- Top Studio Header -->
     <header class="flex items-center justify-between gap-gutter-md">
@@ -279,7 +280,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <div class="flex flex-col gap-gutter-xs">
+        <div class="page-chart-plot flex flex-col gap-gutter-xs">
           <svg id="daily-line-chart" viewBox="0 0 800 220" class="w-full h-56 overflow-visible" aria-label="Линейный график открытых слов и закрытых карточек"></svg>
           <div id="chart-x-labels" class="grid gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant text-center">
             <!-- Rendered by JS -->
@@ -379,9 +380,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ${wordsDots}
       `;
 
-      xLabelsEl.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
-      xLabelsEl.innerHTML = data.days.map(d => `
-        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${d.label}</span>
+      xLabelsEl.innerHTML = data.days.map((d, i) => `
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" style="left: ${((startX + i * stepX) / W) * 100}%">${d.label}</span>
       `).join('');
     }
 

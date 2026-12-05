@@ -165,9 +165,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="progress.js"></script>
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
+  <link rel="stylesheet" href="page-layout.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[884px] flex flex-col justify-between max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="page-shell page-shell--mobile mx-auto flex flex-col" data-page="stats">
 
     <!-- Sticky Mobile Header -->
     <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
@@ -228,7 +229,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Карточки (чёрный) / Слова (терракота)</span>
         </div>
 
-        <div class="flex flex-col gap-gutter-xs">
+        <div class="page-chart-plot flex flex-col gap-gutter-xs">
           <svg id="daily-line-chart" viewBox="0 0 340 160" class="w-full h-40 overflow-visible" aria-label="Линейный график по дням"></svg>
           <div id="chart-x-labels" class="grid gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant text-center">
             <!-- Rendered by JS -->
@@ -345,9 +346,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ${wordsDots}
       `;
 
-      xLabelsEl.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
-      xLabelsEl.innerHTML = data.days.map(d => `
-        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${d.label}</span>
+      xLabelsEl.innerHTML = data.days.map((d, i) => `
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" style="left: ${((startX + i * stepX) / W) * 100}%">${d.label}</span>
       `).join('');
     }
 

@@ -165,9 +165,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="progress.js"></script>
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
+  <link rel="stylesheet" href="page-layout.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col justify-between max-w-screen-xl mx-auto px-page-margin py-gutter-lg gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="page-shell page-shell--desktop mx-auto flex flex-col" data-page="profile">
 
     <!-- Minimal Top Studio Header -->
     <header class="flex items-center justify-between gap-gutter-md">
@@ -210,7 +211,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <h1 data-design-text-token="display-md" data-i18n="pageTitle" class="font-display text-display-md text-light-primary">Профиль и язык</h1>
       </div>
 
-      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+      <div class="page-profile-columns grid grid-cols-12 items-start">
 
         <!-- Left Column: Account Identity & Stats -->
         <section class="col-span-5 p-gutter-xl rounded-tl-arch rounded-tr-sm rounded-b-sm border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-lg">
