@@ -165,9 +165,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="progress.js"></script>
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
+  <link rel="stylesheet" href="lesson-layout.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[884px] flex flex-col justify-between max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="lesson-shell lesson-shell--mobile flex flex-col mx-auto">
 
     <!-- Sticky Mobile Header (Matching HomeMobile shell) -->
     <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
@@ -192,8 +193,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <!-- Main Mobile Content -->
-    <main class="flex-1 flex flex-col gap-gutter-xl px-gutter-lg py-gutter-xl">
-      <section class="relative flex flex-col items-center text-center gap-gutter-sm px-10">
+    <main class="flex-1 flex flex-col">
+      <section class="lesson-hero relative flex flex-col items-center text-center">
         <!-- Mid-height Left/Right Verb Switcher Arrows -->
         <button type="button" id="prev-verb-btn" aria-label="Предыдущий глагол" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change absolute left-0 top-1/2 -translate-y-1/2 z-10">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
@@ -205,8 +206,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <span data-design-text-token="mono-sm" id="verb-group-label" class="font-mono text-mono-sm text-light-secondary uppercase">Глагол дня · III группа</span>
         <h1 data-design-text-token="display-lg-mobile" id="verb-title" class="font-display text-display-lg-mobile text-light-primary">être</h1>
-        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-          впишите все 6 местоимений в карточке времени, чтобы открыть иллюстрацию на обороте.
+        <p data-design-text-token="body-md" class="lesson-rules font-body text-body-md text-light-on-surface-variant text-pretty">
+          Впишите шесть форм в каждой карточке. Верный ответ с первой попытки откроет иллюстрацию. После ошибки карточку можно повторить.
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-xs">
@@ -231,7 +232,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- 6 Tense Cards Stack -->
       <section aria-label="Шесть основных времён">
-        <div id="tense-grid" class="grid grid-cols-1 gap-gutter-md items-stretch">
+        <div id="tense-grid" class="grid items-stretch">
           <!-- Rendered by JS -->
         </div>
       </section>

@@ -20,12 +20,11 @@
     el.textContent = 'Серия: ' + Verbo.streak();
   });
 
-  if (route === 'home' || route === 'lesson') {
+  if (route === 'home' && window.VerboMobile) {
     const rules = document.createElement('p');
     rules.className = 'max-w-lg px-gutter-md font-body text-body-md text-light-on-surface-variant';
     rules.textContent = 'Первая верная проверка карточки открывает иллюстрацию. После ошибки можно повторить карточку и засчитать её в прогресс.';
-    if (route === 'lesson') document.querySelector('#tense-grid')?.before(rules);
-    if (route === 'home' && window.VerboMobile) document.querySelector('[data-verbo-today-summary]')?.after(rules);
+    document.querySelector('[data-verbo-today-summary]')?.after(rules);
   }
 
   const recent = document.querySelector('[data-verbo-recent]');
