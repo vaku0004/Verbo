@@ -165,12 +165,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="progress.js"></script>
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
+  <link rel="stylesheet" href="page-layout.css?v=gallery-margins">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[884px] flex flex-col justify-between max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="gallery-shell--mobile min-h-[884px] flex flex-col justify-between mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- Sticky Mobile Header -->
-    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant py-gutter-md flex items-center justify-between gap-gutter-sm">
       <div class="flex items-center gap-gutter-sm">
         <a href="HomeMobile.html" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary" aria-label="На главную">
           <span data-design-text-token="title-md" class="font-display text-title-md">V</span>
@@ -189,7 +190,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <!-- Main Mobile Content -->
-    <main class="flex-1 flex flex-col gap-gutter-xl px-gutter-lg py-gutter-xl">
+    <main class="flex-1 flex flex-col gap-gutter-xl py-gutter-xl">
       <section class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
         <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary uppercase">Коллекция открыток</span>
         <h1 data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-light-primary">Галерея иллюстраций</h1>

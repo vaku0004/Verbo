@@ -19,9 +19,14 @@
   overflow-wrap: anywhere;
 }
 
-.page-shell--desktop {
+.page-shell--desktop,
+.gallery-shell--desktop {
   max-width: 100rem;
-  padding: clamp(0.75rem, 2.5vh, 1.5rem) clamp(1rem, 3vw, 3rem);
+  padding-inline: clamp(1rem, 3vw, 3rem);
+}
+
+.page-shell--desktop {
+  padding-block: clamp(0.75rem, 2.5vh, 1.5rem);
   gap: clamp(1rem, 2.6vh, 1.5rem);
 }
 
@@ -35,13 +40,17 @@
   gap: clamp(1.25rem, 3.6vh, 2.5rem);
 }
 
-.page-shell--mobile {
+.page-shell--mobile,
+.gallery-shell--mobile {
   max-width: 48rem;
+}
+
+.page-shell--mobile {
   justify-content: flex-start;
 }
 
-.page-shell--mobile > header,
-.page-shell--mobile > main {
+:is(.page-shell--mobile, .gallery-shell--mobile) > header,
+:is(.page-shell--mobile, .gallery-shell--mobile) > main {
   padding-inline: clamp(0.75rem, 4vw, 1.5rem);
 }
 
