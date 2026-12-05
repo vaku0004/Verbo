@@ -173,6 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
   <script src="catalog.js"></script>
+  <script src="gallery-posters.js"></script>
   <script>window.VerboMobile = false;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
@@ -283,6 +284,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       `;
       track.appendChild(card);
     });
+    window.VerboPosterPool.then(pool => {
+      if (!pool.length) return;
+      const credits = new Map();
+      track.querySelectorAll('img').forEach((img, index) => {
+        const poster = pool[(index % GALLERY_PRINTS.length) % pool.length];
+        const fallback = img.getAttribute('src');
+        img.addEventListener('error', () => { img.src = fallback; }, {once:true});
+        img.src = poster.image;
+        img.alt = poster.title;
+        img.title = [poster.title, poster.artist, poster.source].filter(Boolean).join(' — ');
+        credits.set(poster.url, poster);
+      });
+      const caption = document.createElement('div');
+      caption.className = 'font-label text-label-sm text-light-on-surface-variant flex flex-wrap gap-gutter-xs';
+      caption.append('Источники иллюстраций: ');
+      for (const poster of credits.values()) {
+        const link = document.createElement('a');
+        link.href = poster.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'underline';
+        link.textContent = poster.title + ' (' + poster.source + ', ' + poster.license + ')';
+        caption.append(link);
+      }
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.className = 'font-label text-label-sm text-light-on-surface-variant cursor-pointer';
+      summary.textContent = 'Источники плакатов';
+      details.append(summary, caption);
+      track.parentElement.after(details);
+    }).catch(() => {});
+
   </script>
 
 
