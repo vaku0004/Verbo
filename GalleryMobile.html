@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
   <script src="catalog.js"></script>
-  <script src="gallery-posters.js?v=verb-art-1"></script>
+  <script src="gallery-posters.js?v=tense-art-2"></script>
   <script>window.VerboMobile = true;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
@@ -259,7 +259,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const words = [...new Set([Verbo.todaysVerb(), ...Verbo.archive().map(item => item.verb)])];
     const silhouettes = Object.keys(SILHOUETTES);
     const GALLERY_ITEMS = words.flatMap(verb => Verbo.tenseIds.map((id, i) => ({
-      verb, tense: Verbo.names[i], level: Verbo.entry(verb).level, image: window.VerboArt[words.indexOf(verb) % window.VerboArt.length],
+      verb, tenseId: id, tense: Verbo.names[i], level: Verbo.entry(verb).level, image: window.VerboArt[i],
       unlocked: Boolean(Verbo.cards(verb)[id]?.unlocked), silhouette: silhouettes[i % silhouettes.length]
     })));
     const opened = GALLERY_ITEMS.filter(item => item.unlocked).length;
