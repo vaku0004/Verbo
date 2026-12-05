@@ -23,10 +23,43 @@
     const pool=[]; for(let i=0;i<Math.max(...lists.map(l=>l.length));i++) for(const l of lists) if(l[i]) pool.push(l[i]);
     return pool;
   })();
+  // One artwork per verb, independent of tense, filter and archive order.
+  const key = 'verbo-paintings-v1';
+  let assigned = {};
+  try { assigned = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch {}
+  const hash = word => [...word.normalize('NFC')].reduce((n,c)=>Math.imul(n ^ c.codePointAt(0),16777619)>>>0,2166136261);
+  window.VerboPaintingFor = (word,pool=[]) => {
+    word = String(word).normalize('NFC');
+    if (Object.prototype.hasOwnProperty.call(assigned,word)) return assigned[word];
+    if (!pool.length) return null;
+    const sorted = [...pool].sort((a,b)=>a.url.localeCompare(b.url));
+    const used = new Set(Object.values(assigned).map(a=>a.url));
+    const start = hash(word)%sorted.length;
+    let chosen = sorted[start];
+    for(let i=0;i<sorted.length;i++){const a=sorted[(start+i)%sorted.length];if(!used.has(a.url)){chosen=a;break;}}
+    assigned[word]=chosen;
+    try {localStorage.setItem(key,JSON.stringify(assigned));} catch {}
+    return chosen;
+  };
+  window.VerboBindPainting = (img,word,creditHost) => {
+    const fallback = img.getAttribute('src');
+    const apply = p => {
+      if(!p || !img.isConnected) return;
+      const a = document.createElement('a');
+      a.href=p.url; a.target='_blank'; a.rel='noopener noreferrer';
+      a.className='font-label text-label-sm underline'; a.textContent=p.source+' · '+p.license;
+      a.title=[p.title,p.artist].filter(Boolean).join(' — ');
+      img.addEventListener('error',()=>{img.src=fallback;a.remove();},{once:true});
+      img.src=p.image;img.alt=p.title;img.title=a.title;
+      if(creditHost) creditHost.appendChild(a);
+    };
+    const existing=window.VerboPaintingFor(word);
+    if(existing) queueMicrotask(()=>apply(existing));
+    else window.VerboPosterPool.then(pool=>apply(window.VerboPaintingFor(word,pool))).catch(()=>{});
+  };
   window.VerboDecorateGallery = async (items, render) => {
     const pool = await window.VerboPosterPool;
-    if(!pool.length) return;
-    items.forEach((item,index)=>{ if(item.unlocked){item.poster=pool[index%pool.length];} });
+    items.forEach(item=>{ if(item.unlocked){item.poster=window.VerboPaintingFor(item.verb,pool);} });
     render();
   };
   window.VerboApplyPoster = (card,item) => {
