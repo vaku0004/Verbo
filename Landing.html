@@ -173,7 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
   <script src="catalog.js"></script>
-  <script src="gallery-posters.js?v=tense-art-2"></script>
+  <script src="gallery-posters.js?v=artwork-cover"></script>
   <script>window.VerboMobile = false;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
@@ -183,7 +183,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="progress.js"></script>
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
-  <link rel="stylesheet" href="page-layout.css?v=landing-height">
+  <link rel="stylesheet" href="page-layout.css?v=artwork-cover">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="page-shell page-shell--desktop mx-auto flex flex-col" data-page="landing">
@@ -256,8 +256,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const items = [...GALLERY_PRINTS, ...GALLERY_PRINTS];
 
     items.forEach((item) => {
-      const card = document.createElement('a');
-      card.href = 'DailyConjugation.html';
+      const card = document.createElement('article');
       const frameTone = item.unlocked
         ? 'bg-light-primary-container border border-light-primary-container'
         : 'bg-light-surface-container-low border border-light-outline-variant';
@@ -277,12 +276,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       card.className = `group relative shrink-0 w-52 overflow-hidden rounded-tl-arch rounded-tr-sm rounded-b-sm min-h-80 flex flex-col justify-end transition-transform duration-surface-enter ease-out hover:-translate-y-2 ${frameTone}`;
       card.innerHTML = `
         <img src="${item.image}" alt="${item.verb} — ${item.tense}" class="absolute inset-0 w-full h-full object-cover ${imgTone} transition-[transform,opacity,filter] duration-surface-enter ease-out group-hover:scale-105" />
-        <div class="relative z-10 p-gutter-md ${footerTone} flex flex-col gap-gutter-xs">
+        <a href="DailyConjugation.html" class="relative z-10 p-gutter-md ${footerTone} flex flex-col gap-gutter-xs">
           <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ${metaTone}">${item.unlocked ? 'ОТКРЫТО' : 'СОБРАТЬ'} · ${item.tense.toUpperCase()}</span>
           <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg ${titleTone}">${item.verb}</h2>
-        </div>
+        </a>
       `;
       track.appendChild(card);
+      window.VerboFitPainting(card.querySelector('img'), card.lastElementChild, null);
     });
     window.VerboPosterPool.then(pool => {
       if (!pool.length) return;
@@ -294,6 +294,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         img.src = poster.image;
         img.alt = poster.title;
         img.title = [poster.title, poster.artist, poster.source].filter(Boolean).join(' — ');
+        window.VerboFitPainting(img, img.closest('article').lastElementChild, poster);
         credits.set(poster.url, poster);
       });
       const caption = document.createElement('div');

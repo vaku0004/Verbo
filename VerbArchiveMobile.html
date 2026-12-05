@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
   <script src="catalog.js"></script>
-  <script src="gallery-posters.js?v=archive-cover"></script>
+  <script src="gallery-posters.js?v=artwork-cover"></script>
   <script>window.VerboMobile = true;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
@@ -227,7 +227,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-light-on-surface" id="gallery-heading">Коллекция · avoir</h2>
           <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" id="gallery-meta">6 / 6</span>
         </div>
-        <div id="collection-grid" style="--verbo-painting-fit: cover" class="grid grid-cols-2 gap-gutter-sm items-stretch">
+        <div id="collection-grid" class="grid grid-cols-2 gap-gutter-sm items-stretch">
           <!-- Rendered by JS -->
         </div>
       </section>

@@ -178,6 +178,6 @@
   padding-block: clamp(0.75rem, 2.75vh, 2.25rem);
 }
 
-.page-shell--desktop[data-page="landing"] #gallery-track > a {
+.page-shell--desktop[data-page="landing"] #gallery-track > article {
   min-height: clamp(13rem, 39vh, 20rem);
 }
