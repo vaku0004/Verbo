@@ -1,4 +1,4 @@
-name: Static artwork pilot
+name: Static artwork collection
 on:
   workflow_dispatch:
   push:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   pilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -24,13 +24,19 @@ jobs:
           run-id: 47604327354
           github-token: ${{ github.token }}
           path: prior-audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: static-art-pilot
+          run-id: 47681965392
+          github-token: ${{ github.token }}
+          path: prior-pilot
       - run: python3 -m pip install Pillow
-      - name: Download and optimize pilot
-        run: python3 tools/build_art_pilot.py prior-audit/art-collection.candidate.json --per-level 4
-      - name: Upload pilot for review
+      - name: Download and optimize verified collection
+        run: python3 tools/build_art_pilot.py prior-audit/art-collection.candidate.json --all --reuse prior-pilot --output art-collection-build
+      - name: Upload collection for review
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: static-art-pilot
-          path: art-pilot/
+          name: static-art-collection
+          path: art-collection-build/
           if-no-files-found: error
