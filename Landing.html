@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     @keyframes gallery-marquee {
       0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      100% { transform: translateX(-25%); }
     }
     .gallery-track {
       display: flex;
@@ -181,7 +181,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .guest-museum-title { font-size:22px; line-height:1.15; white-space:nowrap; }
     .guest-museum-card[data-level="C1"] .guest-museum-title { font-size:20px; }
     .guest-museum-footer > span { white-space:nowrap; }
-    .gallery-track { padding-right:16px; }
+    .gallery-viewport { overflow-x:hidden!important; }
+    #gallery-track { display:flex; flex-wrap:nowrap; width:max-content; max-width:none; gap:16px!important; padding-right:16px; box-sizing:content-box; }
+    #gallery-track > article { flex-shrink:0; }
+    @media (prefers-reduced-motion: reduce) { .gallery-viewport { overflow-x:auto!important; } }
     @media (prefers-reduced-motion: reduce) { #gallery-track { animation:none; } #gallery-track > :nth-child(n+6) { display:none; } #gallery-track { width:max-content; }  }
   </style>
   <script src="catalog.js?v=300-v1"></script>
@@ -279,7 +282,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return {...cover,image:iiif+'/'+p.image_id+'/full/843,/0/default.jpg',url:'https://www.artic.edu/artworks/'+cover.id,source:'Art Institute of Chicago',license:'CC0'};
     }
     const cards = new Map();
-    for(const item of [...levels,...levels]){
+    for(const [index,item] of [...levels,...levels,...levels,...levels].entries()){
       const card=document.createElement('article');
       card.className='guest-museum-card group relative shrink-0 overflow-hidden rounded-tl-arch rounded-tr-sm rounded-b-sm flex flex-col bg-light-primary-container text-light-on-primary';
       card.innerHTML=`<div class="guest-museum-art"><span class="guest-museum-placeholder" aria-hidden="true">V</span><img hidden alt="" /></div>
@@ -288,6 +291,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 class="font-display guest-museum-title">${item.style}</h2>
         </a>`;
       card.dataset.level=item.level;
+      if(index>=levels.length){card.setAttribute('aria-hidden','true');card.querySelector('a').tabIndex=-1;}
       track.append(card);
       if(!cards.has(item.level))cards.set(item.level,[]);
       cards.get(item.level).push(card);
