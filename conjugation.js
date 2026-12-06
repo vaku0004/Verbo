@@ -151,7 +151,7 @@ window.Conjugation = (() => {
   const presentSpecial = {
     être:['s','s','t','mes','tes','nt'],
     avoir:['i','s','∅','ons','ez','nt'],
-    aller:['s','s','∅','ons','ez','nt'],
+    aller:['ais','as','a','ons','ez','ont'],
     faire:['s','s','t','ons','tes','nt'],
     pouvoir:['x','x','t','ons','ez','ent'],
     vouloir:['x','x','t','ons','ez','ent'],
@@ -179,7 +179,7 @@ window.Conjugation = (() => {
   const presentNotes={
     être:'Формы полностью нерегулярны; вспоминайте их по лицам.',
     avoir:'Три разные основы; особые формы je, il и ils.',
-    aller:'Основы v-, all- и vont; три модели в одном глаголе.',
+    aller:'Нерегулярная основа v- для je, tu, il/elle и ils/elles; all- для nous и vous. Подсказки показывают часть формы после этих основ.',
     faire:'Особые формы vous и ils.',
     dire:'Особая форма vous.',
     pouvoir:'В единственном числе окончания -x, -x, -t.',
