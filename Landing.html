@@ -262,7 +262,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     // Permanent editorial covers: never depend on lesson rewards or a random pool.
     const fixedCovers={
       A1:{id:5848,title:'Landscape with Saint John on Patmos',artist:'Nicolas Poussin'},
-      A2:{title:'Evening: Landscape with an Aqueduct',artist:'Théodore Géricault',image:'https://collectionapi.metmuseum.org/api/collection/v1/iiif/436455/796274/main-image',url:'https://www.metmuseum.org/art/collection/search/436455',source:'The Metropolitan Museum of Art',license:'Public domain'},
+      A2:{title:'Basket of Flowers',artist:'Eugène Delacroix',image:'https://collectionapi.metmuseum.org/api/collection/v1/iiif/436175/1784018/main-image',url:'https://www.metmuseum.org/art/collection/search/436175',source:'The Metropolitan Museum of Art',license:'Public domain'},
       B1:{id:153993,title:'Cliffs on the Sea Coast: Small Beach, Sunrise',artist:'Gustave Courbet'},
       B2:{id:100191,title:'Stack of Wheat (Thaw, Sunset)',artist:'Claude Monet'},
       C1:{id:14556,title:'Auvers, Panoramic View',artist:'Paul Cézanne'}
@@ -303,7 +303,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       for(const card of cards.get(item.level)){
         const img=card.querySelector('img');
         img.addEventListener('load',()=>{img.hidden=false;card.querySelector('.guest-museum-placeholder').hidden=true;},{once:true});
-        img.addEventListener('error',()=>{img.hidden=true;card.querySelector('.guest-museum-placeholder').hidden=false;},{once:true});
+        img.addEventListener('error',()=>{img.hidden=true;const placeholder=card.querySelector('.guest-museum-placeholder');placeholder.hidden=false;placeholder.style.display='grid';placeholder.style.placeItems='center';placeholder.textContent=item.style;placeholder.style.fontSize='20px';},{once:true});
         img.alt=poster.title+' — '+poster.artist;
         img.src=poster.image;
         img.title=poster.title+' — '+poster.artist;
