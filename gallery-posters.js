@@ -24,7 +24,7 @@
     return pool;
   })();
   // Stable assignments: four verbs per artist, seven slots per verb.
-  const museums = [["A1","Импрессионизм",["Claude Monet","Pierre-Auguste Renoir","Edgar Degas","Alfred Sisley","Berthe Morisot"]],["A2","Постимпрессионизм",["Paul Cézanne","Paul Gauguin","Georges Seurat","Paul Signac","Pierre Bonnard"]],["B1","Реализм и пейзаж",["Gustave Courbet","Jean-François Millet","Jean-Baptiste-Camille Corot","Rosa Bonheur","Charles-François Daubigny"]],["B2","Романтизм",["Eugène Delacroix","Théodore Géricault","Théodore Chassériau","Paul Delaroche","Alexandre-Gabriel Decamps"]],["C1","Классицизм",["Nicolas Poussin","Claude Lorrain","Jacques-Louis David","Jean-Auguste-Dominique Ingres","Charles Le Brun"]]];
+  const museums = [["A1","Classicisme · XVII–début XIXe siècle",["Nicolas Poussin","Claude Lorrain","Jacques-Louis David","Jean-Auguste-Dominique Ingres","Charles Le Brun"]],["A2","Romantisme · 1800–1850",["Eugène Delacroix","Théodore Géricault","Théodore Chassériau","Paul Delaroche","Alexandre-Gabriel Decamps"]],["B1","Réalisme · 1840–1880",["Gustave Courbet","Jean-François Millet","Jean-Baptiste-Camille Corot","Rosa Bonheur","Charles-François Daubigny"]],["B2","Impressionnisme · 1860–1890",["Claude Monet","Pierre-Auguste Renoir","Edgar Degas","Alfred Sisley","Berthe Morisot"]],["C1","Post-impressionnisme · 1886–1905",["Paul Cézanne","Paul Gauguin","Georges Seurat","Paul Signac","Pierre Bonnard"]]];
   const tenseIds=['present','passe','imparfait','futur','conditionnel','subjonctif','bonus'];
   const normalize = s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const assignments=new Map();
