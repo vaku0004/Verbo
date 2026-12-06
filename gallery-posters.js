@@ -23,23 +23,66 @@
     const pool=[]; for(let i=0;i<Math.max(...lists.map(l=>l.length));i++) for(const l of lists) if(l[i]) pool.push(l[i]);
     return pool;
   })();
-  // One artwork per verb and tense, independent of filter and archive order.
-  const key = 'verbo-paintings-v2';
-  let assigned = {};
-  try { assigned = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch {}
-  const hash = word => [...word.normalize('NFC')].reduce((n,c)=>Math.imul(n ^ c.codePointAt(0),16777619)>>>0,2166136261);
-  window.VerboPaintingFor = (word,pool=[]) => {
-    word = String(word).normalize('NFC');
-    if (Object.prototype.hasOwnProperty.call(assigned,word)) return assigned[word];
-    if (!pool.length) return null;
-    const sorted = [...pool].sort((a,b)=>a.url.localeCompare(b.url));
-    const used = new Set(Object.values(assigned).map(a=>a.url));
-    const start = hash(word)%sorted.length;
-    let chosen = sorted[start];
-    for(let i=0;i<sorted.length;i++){const a=sorted[(start+i)%sorted.length];if(!used.has(a.url)){chosen=a;break;}}
-    assigned[word]=chosen;
-    try {localStorage.setItem(key,JSON.stringify(assigned));} catch {}
-    return chosen;
+  // Stable assignments: four verbs per artist, seven slots per verb.
+  const museums = [["A1","Импрессионизм",["Claude Monet","Pierre-Auguste Renoir","Edgar Degas","Alfred Sisley","Berthe Morisot"]],["A2","Постимпрессионизм",["Paul Cézanne","Paul Gauguin","Georges Seurat","Paul Signac","Pierre Bonnard"]],["B1","Реализм и пейзаж",["Gustave Courbet","Jean-François Millet","Jean-Baptiste-Camille Corot","Rosa Bonheur","Charles-François Daubigny"]],["B2","Романтизм",["Eugène Delacroix","Théodore Géricault","Théodore Chassériau","Paul Delaroche","Alexandre-Gabriel Decamps"]],["C1","Классицизм",["Nicolas Poussin","Claude Lorrain","Jacques-Louis David","Jean-Auguste-Dominique Ingres","Charles Le Brun"]]];
+  const tenseIds=['present','passe','imparfait','futur','conditionnel','subjonctif','bonus'];
+  const normalize = s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const assignments=new Map();
+  for(const [level,movement,artists] of museums){
+    (window.VerboCatalog||[]).filter(v=>v.level===level).forEach((v,i)=>{
+      if(i>=artists.length*4)return;
+      assignments.set(v.word,{artist:artists[Math.floor(i/4)],level,movement,offset:(i%4)*7});
+    });
+  }
+  window.VerboMuseumFor=word=>assignments.get(word);
+  window.VerboMuseums=museums;
+  let fixed={};
+  const catalogReady=get('./art-collection.json').then(data=>{fixed=data.works||{};return fixed;}).catch(()=>({}));
+  // A fixed catalog takes priority; absent entries remain pending, never assigned to another artist.
+  const cache=new Map();
+  const safeTitle=t=>!/(\bnude\b|\bnaked\b|\bnu\b|\bnue\b|\bbaigneuse|\bbather|\btoilette|\bmassacre|\bexecution|\bmartyr|\bdead body)/i.test(t||'');
+  async function artistPool(artist){
+    const p=new URLSearchParams({q:artist,limit:'100',fields:'id,title,artist_title,artist_display,image_id,is_public_domain,artwork_type_title,date_display'});
+    const d=await get('https://api.artic.edu/api/v1/artworks/search?'+p);
+    const iiif=d.config?.iiif_url||'https://www.artic.edu/iiif/2';
+    return (d.data||[]).filter(a=>a.is_public_domain&&a.image_id&&normalize(a.artist_title)===normalize(artist)&&a.artwork_type_title==='Painting'&&safeTitle(a.title)).map(a=>({image:iiif+'/'+a.image_id+'/full/843,/0/default.jpg',full:iiif+'/'+a.image_id+'/full/full/0/default.jpg',title:a.title,artist,year:a.date_display,source:'Art Institute of Chicago',url:'https://www.artic.edu/artworks/'+a.id,license:'CC0'}));
+  }
+  async function artistCommons(artist){
+    const p=new URLSearchParams({action:'query',generator:'search',gsrsearch:'filetype:bitmap deepcat:"Paintings by '+artist+'"',gsrnamespace:'6',gsrlimit:'50',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'800',format:'json',origin:'*'});
+    const d=await get('https://commons.wikimedia.org/w/api.php?'+p);
+    return Object.values(d.query?.pages||{}).flatMap(page=>{
+      const i=page.imageinfo?.[0],m=i?.extmetadata||{},creator=plain(m.Artist?.value),title=plain(m.ObjectName?.value||page.title.replace(/^File:/,''));
+      if(!i?.thumburl||! /^(Public domain|CC0|PDM)$/i.test(m.LicenseShortName?.value||'')||!normalize(creator).includes(normalize(artist))||!safeTitle(title))return [];
+      return [{image:i.thumburl,full:i.url,title,artist,year:plain(m.DateTimeOriginal?.value),source:'Wikimedia Commons',url:i.descriptionurl,license:'Public domain'}];
+    });
+  }
+  async function getArtist(artist){
+    if(cache.has(artist))return cache.get(artist);
+    const promise=(async()=>{
+      const key='verbo-artist-v1:'+artist;
+      try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(saved)&&saved.length>=28)return saved;}catch{}
+      const results=await Promise.allSettled([artistPool(artist),artistCommons(artist)]);
+      const seen=new Set(),works=[];
+      for(const result of results)if(result.status==='fulfilled')for(const p of result.value.sort((a,b)=>a.url.localeCompare(b.url))){
+        const k=normalize(p.title);
+        if(!k||seen.has(k))continue;seen.add(k);works.push(p);
+      }
+      if(works.length>=28){try{localStorage.setItem(key,JSON.stringify(works.slice(0,28)));}catch{}}
+      return works.length>=28?works.slice(0,28):[];
+    })();
+    cache.set(artist,promise);return promise;
+  }
+  window.VerboPaintingFor=(key)=>{
+    const [word,id]=String(key).split('|'),m=assignments.get(word),i=tenseIds.indexOf(id);
+    return m&&i>=0?fixed[m.artist]?.[m.offset+i]||null:null;
+  };
+  window.VerboResolvePainting=async key=>{
+    await catalogReady;
+    const existing=window.VerboPaintingFor(key);if(existing)return existing;
+    const [word,id]=String(key).split('|'),m=assignments.get(word),i=tenseIds.indexOf(id);
+    if(!m||i<0)return null;
+    const works=await getArtist(m.artist);
+    return works[m.offset+i]||null;
   };
   // Fill the card image area and show the uncropped painting in a native dialog.
   window.VerboFitPainting = (img, footer, painting) => {
@@ -71,7 +114,7 @@
       if(!original && painting?.source==='Wikimedia Commons') {try{const u=new URL(painting.image);if(u.pathname.includes('/thumb/')){u.pathname=u.pathname.replace('/thumb/','').split('/').slice(0,-1).join('/');original=u.href;}}catch{}}
       large.onerror=()=>{large.onerror=null;large.src=img.currentSrc||img.src;};
       large.src=original||img.currentSrc||img.src;
-      const caption=document.createElement('div');caption.style.cssText='text-align:center;max-width:100%;overflow-wrap:anywhere;font-size:14px';caption.textContent=painting?[painting.title,painting.artist].filter(Boolean).join(' — '):img.alt;
+      const caption=document.createElement('div');caption.style.cssText='text-align:center;max-width:100%;overflow-wrap:anywhere;font-size:14px';caption.textContent=painting?[painting.title,painting.artist,painting.year].filter(Boolean).join(' — '):img.alt;
       if(painting?.url){const a=document.createElement('a');a.href=painting.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=painting.source+' · '+painting.license;a.style.cssText='display:block;text-decoration:underline;margin-top:6px';caption.append(a);}
       body.append(close,large,caption);dialog.append(body);document.body.append(dialog);
       close.onclick=()=>dialog.close();dialog.addEventListener('click',ev=>{if(ev.target===dialog)dialog.close();});dialog.addEventListener('close',()=>{dialog.remove();if(img.isConnected)img.focus({preventScroll:true});},{once:true});dialog.showModal();close.focus();
@@ -94,11 +137,10 @@
     };
     const existing=window.VerboPaintingFor(word);
     if(existing) queueMicrotask(()=>apply(existing));
-    else window.VerboPosterPool.then(pool=>apply(window.VerboPaintingFor(word,pool))).catch(()=>{});
+    else window.VerboResolvePainting(word).then(apply).catch(()=>{});
   };
   window.VerboDecorateGallery = async (items, render) => {
-    const pool = await window.VerboPosterPool;
-    items.forEach(item=>{ if(item.unlocked){item.poster=window.VerboPaintingFor(item.verb+'|'+item.tenseId,pool);} });
+    await Promise.allSettled(items.filter(item=>item.unlocked).map(async item=>{item.poster=await window.VerboResolvePainting(item.verb+'|'+item.tenseId);}));
     render();
   };
   window.VerboApplyPoster = (card,item) => {
