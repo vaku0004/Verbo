@@ -5,7 +5,8 @@ window.Verbo = (() => {
   const groupNames = ['I', 'II', 'III'];
   const key = 'verbo:progress:v1';
   const settingsKey = 'verbo:settings:v1';
-  const index = new Map(catalog.map(verb => [verb.word, verb]));
+  const allCatalog = [...catalog, ...(window.VerboLegacyCatalog||[])];
+  const index = new Map(allCatalog.map(verb => [verb.word, verb]));
   const normalizedWord = word => word?.trim().toLowerCase().normalize('NFC').replace(/'/g, '’');
   const entry = word => index.get(normalizedWord(word));
   const read = (storageKey, fallback) => {
@@ -165,6 +166,6 @@ window.Verbo = (() => {
         href: link('lesson', word) };
     });
   }
-  return { archive, cards, catalog, day, entry, groupNames, link, names, record, requestedWord, roadmapCards, restoreForms, expireErrors, reviewWords,
+  return { archive, cards, catalog, allCatalog, day, entry, groupNames, link, names, record, requestedWord, roadmapCards, restoreForms, expireErrors, reviewWords,
     setSetting, settings, startDaily, stats, status, streak, todaysVerb, tenseIds };
 })();

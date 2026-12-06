@@ -29,7 +29,9 @@
   const normalize = s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const assignments=new Map();
   for(const [level,movement,artists] of museums){
-    (window.VerboCatalog||[]).filter(v=>v.level===level).forEach((v,i)=>{assignments.set(v.word,{level,movement,artists,offset:i*7});});
+    const original=(window.VerboOriginalArtCatalog||[]).filter(v=>v.level===level);
+    original.forEach((v,i)=>{assignments.set(v.word,{level,movement,artists,offset:i*7});});
+    (window.VerboCatalog||[]).filter(v=>v.level===level&&!assignments.has(v.word)&&!(window.VerboOriginalArtCatalog||[]).some(x=>x.word===v.word)).forEach((v,i)=>{assignments.set(v.word,{level,movement,artists,offset:(original.length+i)*7});});
   }
   window.VerboMuseumFor=word=>assignments.get(word);
   window.VerboMuseums=museums;
