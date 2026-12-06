@@ -6,15 +6,18 @@
   if (signOut) {
     try {
       const profile = JSON.parse(localStorage.getItem(profileKey) || 'null');
-      if (typeof profile?.name !== 'string' || !profile.name) return;
-      document.querySelector('[data-verbo-nickname]').textContent = profile.name;
+      const local = window.VerboRememberedProfile?.local();
+      if (typeof profile?.name === 'string' && profile.name) {
+        const label=document.querySelector('[data-verbo-nickname]');
+        if(label) label.textContent=profile.name;
+      } else if (!local) return;
       signOut.hidden = false;
       signOut.addEventListener('click', () => {
+        window.VerboRememberedProfile?.clear();
         localStorage.removeItem(profileKey);
-        document.querySelector('[data-verbo-nickname]').textContent = Verbo.settings().nickname || 'Локальный профиль';
-        signOut.hidden = true;
+        location.replace(Verbo.link('landing'));
       });
-    } catch { /* Local profile is available without Google identity. */ }
+    } catch { /* Storage unavailable. */ }
     return;
   }
 
