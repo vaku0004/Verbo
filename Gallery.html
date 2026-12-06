@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
   <script src="catalog.js"></script>
-  <script src="gallery-posters.js?v=artwork-cover"></script>
+  <script src="gallery-posters.js?v=museums-v1"></script>
   <script>window.VerboMobile = false;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
@@ -252,9 +252,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     const words = [...new Set([Verbo.todaysVerb(), ...Verbo.archive().map(item => item.verb)])];
     const silhouettes = Object.keys(SILHOUETTES);
-    const GALLERY_ITEMS = words.flatMap(verb => Verbo.tenseIds.map((id, i) => ({
-      verb, tenseId: id, tense: Verbo.names[i], level: Verbo.entry(verb).level, image: window.VerboArt[i],
-      unlocked: Boolean(Verbo.cards(verb)[id]?.unlocked), silhouette: silhouettes[i % silhouettes.length]
+    const GALLERY_ITEMS = words.flatMap(verb => [...Verbo.tenseIds,'bonus'].map((id, i) => ({
+      verb, tenseId: id, tense: id==='bonus'?'Бонусная картина':Verbo.names[i], level: Verbo.entry(verb).level, image: window.VerboArt[i%6], artist: window.VerboMuseumFor(verb)?.artist || '', bonus:id==='bonus',
+      unlocked: id==='bonus'?Verbo.tenseIds.every(t=>Verbo.cards(verb)[t]?.unlocked):Boolean(Verbo.cards(verb)[id]?.unlocked), silhouette: silhouettes[i % silhouettes.length]
     })));
     const opened = GALLERY_ITEMS.filter(item => item.unlocked).length;
     document.querySelectorAll('[data-verbo-art-count]').forEach(el => { el.textContent = opened + ' / ' + GALLERY_ITEMS.length + ' ОТКРЫТО'; });
@@ -280,7 +280,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         grid.textContent = 'Здесь пока нет иллюстраций.';
         return;
       }
+      let previous='';
+      filtered.sort((a,b)=>a.level.localeCompare(b.level)||a.artist.localeCompare(b.artist)||words.indexOf(a.verb)-words.indexOf(b.verb));
       filtered.forEach((item) => {
+        const key=item.level+'|'+item.artist;
+        if(key!==previous){
+          previous=key; const heading=document.createElement('div'); heading.style.cssText='grid-column:1/-1;padding:12px 0 4px';
+          const title=document.createElement('h2');title.className='font-display text-headline-lg';title.textContent=item.artist;
+          const meta=document.createElement('p');meta.className='font-label text-label-sm';const museum=window.VerboMuseumFor(item.verb);meta.textContent=item.level+' · '+(museum?.movement||'');
+          const artistVerbs=Verbo.catalog.filter(v=>window.VerboMuseumFor(v.word)?.artist===item.artist);const completed=artistVerbs.filter(v=>Verbo.tenseIds.every(t=>Verbo.cards(v.word)[t]?.unlocked)).length;
+          const progress=document.createElement('p');progress.className='font-label text-label-sm';progress.textContent=completed+' / '+artistVerbs.length+' глаголов полностью открыто';heading.append(title,meta,progress);grid.append(heading);
+        }
         const card = document.createElement('article');
         card.setAttribute('data-component-id', item.unlocked ? 'card-action' : 'card-outlined');
         card.setAttribute('data-component-type', 'card');
@@ -291,9 +301,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           card.innerHTML = `
             <img src="${item.image}" alt="${item.verb} — ${item.tense}" class="absolute inset-0 w-full h-full object-cover" />
             <div class="relative z-10 p-gutter-md bg-light-primary-container flex flex-col gap-gutter-xs">
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-surface-container-highest">${item.level} · ОТКРЫТО</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-surface-container-highest">${item.bonus?'БОНУС · ОТКРЫТО':item.level+' · ОТКРЫТО'}</span>
               <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-light-on-primary">${item.verb}</h2>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-surface-container-highest">${item.tense}</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-surface-container-highest">${item.bonus&&!item.unlocked?'Откройте все 6 картин':item.tense}</span>
             </div>
           `;
         } else {
@@ -303,14 +313,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               ${SILHOUETTES[item.silhouette]}
             </div>
             <div class="p-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-xs">
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">${item.level} · СИЛУЭТ</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">${item.bonus?'БОНУС · 6/6':item.level+' · СИЛУЭТ'}</span>
               <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-light-on-surface">${item.verb}</h2>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">${item.tense}</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">${item.bonus&&!item.unlocked?'Откройте все 6 картин':item.tense}</span>
             </div>
           `;
         }
 
-        window.VerboApplyPoster(card, item);
+        if(item.unlocked) window.VerboApplyPoster(card, item);
         grid.appendChild(card);
       });
     }
