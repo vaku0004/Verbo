@@ -23,16 +23,13 @@
     const pool=[]; for(let i=0;i<Math.max(...lists.map(l=>l.length));i++) for(const l of lists) if(l[i]) pool.push(l[i]);
     return pool;
   })();
-  // Stable assignments: four verbs per artist, seven slots per verb.
+  // Levels define the art movement; individual artists are not tied to verbs.
   const museums = [["A1","Classicisme · XVII–début XIXe siècle",["Nicolas Poussin","Claude Lorrain","Jacques-Louis David","Jean-Auguste-Dominique Ingres","Charles Le Brun"]],["A2","Romantisme · 1800–1850",["Eugène Delacroix","Théodore Géricault","Théodore Chassériau","Paul Delaroche","Alexandre-Gabriel Decamps"]],["B1","Réalisme · 1840–1880",["Gustave Courbet","Jean-François Millet","Jean-Baptiste-Camille Corot","Rosa Bonheur","Charles-François Daubigny"]],["B2","Impressionnisme · 1860–1890",["Claude Monet","Pierre-Auguste Renoir","Edgar Degas","Alfred Sisley","Berthe Morisot"]],["C1","Post-impressionnisme · 1886–1905",["Paul Cézanne","Paul Gauguin","Georges Seurat","Paul Signac","Pierre Bonnard"]]];
   const tenseIds=['present','passe','imparfait','futur','conditionnel','subjonctif','bonus'];
   const normalize = s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const assignments=new Map();
   for(const [level,movement,artists] of museums){
-    (window.VerboCatalog||[]).filter(v=>v.level===level).forEach((v,i)=>{
-      if(i>=artists.length*4)return;
-      assignments.set(v.word,{artist:artists[Math.floor(i/4)],level,movement,offset:(i%4)*7});
-    });
+    (window.VerboCatalog||[]).filter(v=>v.level===level).forEach((v,i)=>{assignments.set(v.word,{level,movement,artists,offset:i*7});});
   }
   window.VerboMuseumFor=word=>assignments.get(word);
   window.VerboMuseums=museums;
@@ -59,29 +56,46 @@
   async function getArtist(artist){
     if(cache.has(artist))return cache.get(artist);
     const promise=(async()=>{
-      const key='verbo-artist-v1:'+artist;
-      try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(saved)&&saved.length>=28)return saved;}catch{}
+      const key='verbo-artist-v2:'+artist;
+      try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(saved)&&saved.length)return saved;}catch{}
       const results=await Promise.allSettled([artistPool(artist),artistCommons(artist)]);
       const seen=new Set(),works=[];
       for(const result of results)if(result.status==='fulfilled')for(const p of result.value.sort((a,b)=>a.url.localeCompare(b.url))){
         const k=normalize(p.title);
         if(!k||seen.has(k))continue;seen.add(k);works.push(p);
       }
-      if(works.length>=28){try{localStorage.setItem(key,JSON.stringify(works.slice(0,28)));}catch{}}
-      return works.length>=28?works.slice(0,28):[];
+      if(works.length){try{localStorage.setItem(key,JSON.stringify(works));}catch{}}
+      return works;
     })();
     cache.set(artist,promise);return promise;
   }
-  window.VerboPaintingFor=(key)=>{
+  const levelCache=new Map();
+  async function getLevel(m){
+    if(levelCache.has(m.level))return levelCache.get(m.level);
+    const promise=(async()=>{
+      const key='verbo-level-art-v1:'+m.level;
+      try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(saved)&&saved.length)return saved;}catch{}
+      const results=await Promise.allSettled(m.artists.map(getArtist));
+      const lists=results.map(r=>r.status==='fulfilled'?r.value:[]);
+      const works=[],seen=new Set();
+      for(let i=0;i<Math.max(0,...lists.map(l=>l.length));i++)for(const list of lists){
+        const p=list[i];if(!p)continue;const k=normalize(p.artist)+'|'+normalize(p.title);if(seen.has(k))continue;seen.add(k);works.push(p);
+      }
+      if(works.length){try{localStorage.setItem(key,JSON.stringify(works));}catch{}}
+      return works;
+    })();
+    levelCache.set(m.level,promise);return promise;
+  }
+  window.VerboPaintingFor=key=>{
     const [word,id]=String(key).split('|'),m=assignments.get(word),i=tenseIds.indexOf(id);
-    return m&&i>=0?fixed[m.artist]?.[m.offset+i]||null:null;
+    return m&&i>=0?fixed[m.level]?.[m.offset+i]||null:null;
   };
   window.VerboResolvePainting=async key=>{
     await catalogReady;
     const existing=window.VerboPaintingFor(key);if(existing)return existing;
     const [word,id]=String(key).split('|'),m=assignments.get(word),i=tenseIds.indexOf(id);
     if(!m||i<0)return null;
-    const works=await getArtist(m.artist);
+    const works=await getLevel(m);
     return works[m.offset+i]||null;
   };
   // Fill the card image area and show the uncropped painting in a native dialog.
