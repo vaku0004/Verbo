@@ -169,8 +169,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
   </style>
-  <script src="catalog.js"></script>
-  <script src="gallery-posters.js?v=artwork-cover"></script>
+  <script src="catalog.js?v=200"></script>
+  <script src="gallery-posters.js?v=movement-v2"></script>
   <script>window.VerboMobile = true;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
@@ -178,7 +178,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
   <script src="progress.js"></script>
-  <script src="conjugation.js"></script>
+  <script src="conjugation.js?v=200"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css?v=artwork-cover">
 </head>
