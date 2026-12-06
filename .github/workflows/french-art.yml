@@ -1,0 +1,29 @@
+name: French school collection audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/french-art.yml'
+      - 'tools/audit_french_art.py'
+      - 'art-french-levels.json'
+permissions:
+  contents: read
+concurrency:
+  group: french-art-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install Pillow
+      - name: Collect and validate French school candidates
+        run: python3 tools/audit_french_art.py --check-images --reserve 0.20 --output french-art-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: french-art-audit
+          path: french-art-output/
+          if-no-files-found: warn
