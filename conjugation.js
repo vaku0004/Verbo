@@ -1,6 +1,45 @@
 /* Six conjugation sets used by the original Stitch cards. */
 window.Conjugation = (() => {
   const irregular = {
+    "boire": ["bois bois boit buvons buvez boivent","boir","bu"],
+    "comprendre": ["comprends comprends comprend comprenons comprenez comprennent","comprendr","compris"],
+    "apprendre": ["apprends apprends apprend apprenons apprenez apprennent","apprendr","appris"],
+    "attendre": ["attends attends attend attendons attendez attendent","attendr","attendu"],
+    "répondre": ["réponds réponds répond répondons répondez répondent","répondr","répondu"],
+    "vendre": ["vends vends vend vendons vendez vendent","vendr","vendu"],
+    "perdre": ["perds perds perd perdons perdez perdent","perdr","perdu"],
+    "rendre": ["rends rends rend rendons rendez rendent","rendr","rendu"],
+    "dormir": ["dors dors dort dormons dormez dorment","dormir","dormi"],
+    "descendre": ["descends descends descend descendons descendez descendent","descendr","descendu"],
+    "courir": ["cours cours court courons courez courent","courr","couru"],
+    "tenir": ["tiens tiens tient tenons tenez tiennent","tiendr","tenu"],
+    "obtenir": ["obtiens obtiens obtient obtenons obtenez obtiennent","obtiendr","obtenu"],
+    "découvrir": ["découvre découvres découvre découvrons découvrez découvrent","découvrir","découvert"],
+    "offrir": ["offre offres offre offrons offrez offrent","offrir","offert"],
+    "souffrir": ["souffre souffres souffre souffrons souffrez souffrent","souffrir","souffert"],
+    "servir": ["sers sers sert servons servez servent","servir","servi"],
+    "sentir": ["sens sens sent sentons sentez sentent","sentir","senti"],
+    "permettre": ["permets permets permet permettons permettez permettent","permettr","permis"],
+    "promettre": ["promets promets promet promettons promettez promettent","promettr","promis"],
+    "décrire": ["décris décris décrit décrivons décrivez décrivent","décrir","décrit"],
+    "reconnaître": ["reconnais reconnais reconnaît reconnaissons reconnaissez reconnaissent","reconnaîtr","reconnu"],
+    "remettre": ["remets remets remet remettons remettez remettent","remettr","remis"],
+    "admettre": ["admets admets admet admettons admettez admettent","admettr","admis"],
+    "maintenir": ["maintiens maintiens maintient maintenons maintenez maintiennent","maintiendr","maintenu"],
+    "soutenir": ["soutiens soutiens soutient soutenons soutenez soutiennent","soutiendr","soutenu"],
+    "intervenir": ["interviens interviens intervient intervenons intervenez interviennent","interviendr","intervenu"],
+    "prévenir": ["préviens préviens prévient prévenons prévenez préviennent","préviendr","prévenu"],
+    "dépendre": ["dépends dépends dépend dépendons dépendez dépendent","dépendr","dépendu"],
+    "défendre": ["défends défends défend défendons défendez défendent","défendr","défendu"],
+    "circonscrire": ["circonscris circonscris circonscrit circonscrivons circonscrivez circonscrivent","circonscrir","circonscrit"],
+    "induire": ["induis induis induit induisons induisez induisent","induir","induit"],
+    "déduire": ["déduis déduis déduit déduisons déduisez déduisent","déduir","déduit"],
+    "acheter": ["achète achètes achète achetons achetez achètent","achèter","acheté"],
+    "appeler": ["appelle appelles appelle appelons appelez appellent","appeller","appelé"],
+    "jeter": ["jette jettes jette jetons jetez jettent","jetter","jeté"],
+    "essayer": ["essaie essaies essaie essayons essayez essaient","essaier","essayé"],
+    "payer": ["paie paies paie payons payez paient","paier","payé"],
+    "protéger": ["protège protèges protège protégeons protégez protègent","protéger","protégé"],
     être: ['suis es est sommes êtes sont', 'ser', 'été', 'sois sois soit soyons soyez soient'],
     avoir: ['ai as a avons avez ont', 'aur', 'eu', 'aie aies ait ayons ayez aient'],
     aller: ['vais vas va allons allez vont', 'ir', 'allé', 'aille ailles aille allions alliez aillent'],
@@ -74,7 +113,7 @@ window.Conjugation = (() => {
     const imperfect = imperfectEndings.map(ending => (ending.startsWith('i') ? stemBeforeI : stem) + ending);
     const singular = present[5].slice(0, -3);
     const subjunctive = subj || [singular + 'e', singular + 'es', singular + 'e', stemBeforeI + 'ions', stemBeforeI + 'iez', singular + 'ent'];
-    const auxiliary = reflexive || ['aller', 'venir', 'partir', 'sortir'].includes(infinitive) ? 'être' : 'avoir';
+    const auxiliary = reflexive || ['aller','venir','partir','sortir','arriver','rester','entrer','retourner','passer','monter','descendre','tomber','intervenir'].includes(infinitive) ? 'être' : 'avoir';
     const compound = irregular[auxiliary][0].split(' ').map((a, i) => a + ' ' + participle + (auxiliary === 'être' && i >= 3 ? 's' : ''));
     const all = [present, compound, imperfect, attach(future, ['ai', 'as', 'a', 'ons', 'ez', 'ont']), attach(future, imperfectEndings), subjunctive];
     return all.map((answers, tense) => answers.map((answer, i) => {
@@ -84,13 +123,18 @@ window.Conjugation = (() => {
         accepted.push(aux + ' ' + participle + (i >= 3 ? 'es' : 'e'));
         if (i === 4) accepted.push(aux + ' ' + participle, aux + ' ' + participle + 'e');
       }
-      if (tense === 1 && infinitive === 'sortir') {
-        accepted.push(irregular.avoir[0].split(' ')[i] + ' sorti');
+      if (tense === 1 && ['sortir','retourner','passer','monter','descendre'].includes(infinitive)) {
+        accepted.push(irregular.avoir[0].split(' ')[i] + ' ' + participle);
       }
       if (tense === 0 && infinitive === 'pouvoir' && i === 0) accepted.push('puis');
       if ((tense === 3 || tense === 4) && /^(préférer|espérer)$/.test(infinitive)) {
         accepted.push(answer.replace(/é([^é]*)$/, 'è$1'));
       }
+      if (['essayer','payer'].includes(infinitive)) {
+        if (tense===0||tense===5) accepted.push(answer.replace(/ai(?=e)/,'ay'));
+        if (tense===3||tense===4) accepted.push(answer.replace(/aier/,'ayer'));
+      }
+      if ((tense===3||tense===4)&&infinitive==='protéger') accepted.push(answer.replace('téger','tèger'));
       const prefix = candidate => {
         if (!reflexive) return candidate;
         const reflex = ['me', 'te', 'se', 'nous', 'vous', 'se'][i];
@@ -112,7 +156,7 @@ window.Conjugation = (() => {
       return { rule: 'Глагол III группы может менять основу в зависимости от местоимения.', endings: 'У глаголов III группы нет единого набора окончаний.' };
     }
     if (tense === 1) {
-      const auxiliary = reflexive || ['aller', 'venir', 'partir', 'sortir'].includes(infinitive) ? 'être' : 'avoir';
+      const auxiliary = reflexive || ['aller','venir','partir','sortir','arriver','rester','entrer','retourner','passer','monter','descendre','tomber','intervenir'].includes(infinitive) ? 'être' : 'avoir';
       const suffix = group === 'I' ? '-é' : group === 'II' ? '-i' : '';
       const rule = 'Спрягите вспомогательный глагол ' + auxiliary + ' в Présent и добавьте participe passé.';
       let detail = suffix ? 'Окончание причастия: ' + suffix + '.' : 'Окончание причастия зависит от глагола.';
