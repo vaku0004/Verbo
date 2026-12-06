@@ -123,6 +123,14 @@
     const works=await getLevel(m);
     return works[m.offset+i]||null;
   };
+  // Landing covers are independent of reward slots and their legacy offsets.
+  window.VerboResolveMuseumCover=async level=>{
+    await catalogReady;
+    const museum=museums.find(m=>m[0]===level);if(!museum)return null;
+    const [_,movement,artists]=museum;
+    const candidates=await getLevel({level,movement,artists});
+    return candidates[0]||null;
+  };
   // Fill the card image area and show the uncropped painting in a native dialog.
   window.VerboFitPainting = (img, footer, painting) => {
     if (!img) return;

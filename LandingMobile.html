@@ -181,7 +181,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     @media (prefers-reduced-motion: reduce) { #gallery-track { animation:none; } #gallery-track > :nth-child(n+6) { display:none; } #gallery-track { width:max-content; }  }
   </style>
   <script src="catalog.js?v=300-v1"></script>
-  <script src="gallery-posters.js?v=300-v1"></script>
+  <script src="gallery-posters.js?v=independent-covers-v1"></script>
   <script>window.VerboMobile = true;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
@@ -288,8 +288,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     summary.textContent='Источники картин';
     details.append(summary,credits);
     Promise.allSettled(levels.map(async item=>{
-      if(!item.word)return;
-      const poster=await window.VerboResolvePainting(item.word+'|present');
+      const poster=await window.VerboResolveMuseumCover(item.level);
       if(!poster)return;
       for(const card of cards.get(item.level)){
         const img=card.querySelector('img');
