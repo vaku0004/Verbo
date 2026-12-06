@@ -119,7 +119,13 @@
     function open(e) {
       e.preventDefault();e.stopPropagation();
       const dialog=document.createElement('dialog');
-      dialog.style.cssText='border:0;border-radius:12px;padding:0;width:min(96vw,1200px);max-width:96vw;max-height:94dvh;background:#faf8f4;color:#292722;overflow:auto;box-shadow:0 20px 70px #0005';
+      dialog.style.cssText='border:0;border-radius:12px;padding:0;width:min(96vw,1200px);max-width:96vw;max-height:94dvh;background:#000;color:#fff;overflow:auto;box-shadow:0 20px 70px #0005';
+      dialog.className='verbo-full-art-dialog';
+      if(!document.getElementById('verbo-full-art-theme')){
+        const style=document.createElement('style');style.id='verbo-full-art-theme';
+        style.textContent='.verbo-full-art-dialog::backdrop{background:#000e;} .verbo-full-art-dialog button,.verbo-full-art-dialog a{color:#fff;}';
+        document.head.append(style);
+      }
       const body=document.createElement('div');body.style.cssText='display:flex;flex-direction:column;gap:12px;padding:16px;align-items:center';
       const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Закрыть');close.style.cssText='align-self:flex-end;font-size:30px;line-height:1;padding:6px 12px;cursor:pointer';
       const large=document.createElement('img');large.alt=img.alt;large.style.cssText='display:block;width:auto;height:auto;max-width:100%;max-height:72dvh;object-fit:contain';
