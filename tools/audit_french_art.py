@@ -101,8 +101,84 @@ def nga_bulk(artists):
         baseimg=im['iiifurl'].rstrip('/')
         result[artist].append(dict(image=baseimg+'/full/!1000,1000/0/default.jpg',full=baseimg+'/full/full/0/default.jpg',title=a['title'],artist=artist,medium=a['medium'],artworkType='Painting',year=a.get('displaydate'),source='National Gallery of Art',url='https://www.nga.gov/artworks/'+oid,license='Public domain',identity='nga:'+oid))
     return result
+
+def cleveland(artist,errors):
+    out=[]
+    for skip in range(0,1000,100):
+        try:
+            d=get('https://openaccess-api.clevelandart.org/api/artworks/',{'artists':artist,'type':'Painting','cc0':1,'has_image':1,'limit':100,'skip':skip})
+        except Exception as e:errors.append('Cleveland: '+str(e));break
+        for a in d.get('data',[]):
+            creators=a.get('creators') or []
+            matches=[c for c in creators if norm(re.split(r'\s+\(',c.get('description') or '')[0])==norm(artist) and not c.get('qualifier') and norm(c.get('role')) in ('artist','painter')]
+            image=(a.get('images') or {}).get('web') or {}
+            if len(creators)!=1 or not matches or a.get('share_license_status')!='CC0' or not image.get('url') or not allowed_painting(a.get('type'),a.get('technique'),a.get('title')):continue
+            out.append(dict(image=image['url'],full=image['url'],title=a['title'],artist=artist,medium=a['technique'],artworkType='Painting',year=a.get('creation_date'),source='Cleveland Museum of Art',url=a['url'],license='CC0',identity='cma:'+str(a['id'])))
+        if skip+100>=d.get('info',{}).get('total',0):break
+        time.sleep(.5)
+    return out
+
+def wikidata_bulk(artists,errors):
+    """Exact artist entity, painting type and material, plus independent Commons file rights."""
+    result=collections.defaultdict(list)
+    ids={}
+    for artist in artists:
+        try:
+            d=get('https://www.wikidata.org/w/api.php',{'action':'wbsearchentities','search':artist,'language':'en','type':'item','limit':8,'format':'json'})
+            matches=[x for x in d.get('search',[]) if norm(x.get('label'))==norm(artist) and re.search(r'\b(painter|artist)\b',x.get('description',''),re.I) and re.fullmatch(r'Q[0-9]+',x.get('id',''))]
+            if len(matches)==1:ids[matches[0]['id']]=artist
+        except Exception as e:
+            errors.setdefault('Wikidata artist lookup',[]).append(str(e))
+            if isinstance(e,urllib.error.HTTPError) and e.code in (403,429):break
+        time.sleep(.25)
+    for qid,artist in ids.items():
+        query="""SELECT DISTINCT ?work ?workLabel ?image ?materialLabel ?date WHERE {
+        ?work wdt:P170 wd:%s; wdt:P31 wd:Q3305213; wdt:P18 ?image; wdt:P186 ?material.
+        OPTIONAL {?work wdt:P571 ?date.}
+        SERVICE wikibase:label { bd:serviceParam wikibase:language "en,fr". }
+        } LIMIT 1800""" % qid
+        try:
+            d=get('https://query.wikidata.org/sparql',{'query':query,'format':'json'})
+        except Exception as e:
+            errors.setdefault('Wikidata paintings',[]).append(artist+': '+str(e))
+            if isinstance(e,urllib.error.HTTPError) and e.code in (403,429):break
+            continue
+        grouped={}
+        for row in d.get('results',{}).get('bindings',[]):
+            v=lambda k:row.get(k,{}).get('value','')
+            identity=v('work').rsplit('/',1)[-1]
+            filename=urllib.parse.unquote(v('image').rsplit('/',1)[-1]).replace('_',' ')
+            if not re.fullmatch(r'Q[0-9]+',identity) or not filename or not safe(v('workLabel')) or EXCLUDED_ART.search(norm(filename)):continue
+            p=grouped.setdefault((identity,filename),{'title':v('workLabel'),'year':v('date')[:10],'materials':set()})
+            p['materials'].add(v('materialLabel'))
+        byfile={}
+        for (identity,filename),p in grouped.items():
+            medium='; '.join(sorted(p['materials']))
+            if not allowed_painting('Painting',medium,p['title'],filename):continue
+            byfile[filename]=dict(identity=identity,title=p['title'],year=p['year'],medium=medium)
+        filenames=list(byfile)
+        for start in range(0,len(filenames),30):
+            batch=filenames[start:start+30]
+            try:
+                d=get('https://commons.wikimedia.org/w/api.php',{'action':'query','titles':'|'.join('File:'+n for n in batch),'prop':'imageinfo','iiprop':'url|size|sha1|extmetadata','iiurlwidth':1000,'format':'json'})
+            except Exception as e:
+                errors.setdefault('Wikidata Commons rights',[]).append(artist+': '+str(e));break
+            for page in d.get('query',{}).get('pages',{}).values():
+                name=page.get('title','').removeprefix('File:')
+                p=byfile.get(name)
+                if not p:continue
+                i=(page.get('imageinfo') or [{}])[0];m=i.get('extmetadata',{})
+                value=lambda k:plain(m.get(k,{}).get('value',''))
+                license=value('LicenseShortName')
+                if norm(license) not in ('public domain','cc0','pdm') or not i.get('thumburl') or not i.get('descriptionurl') or i.get('width',0)<750 or i.get('height',0)<350:continue
+                if EXCLUDED_ART.search(norm(value('ObjectName')+' '+name)):continue
+                result[artist].append(dict(image=i['thumburl'],full=i.get('url'),title=p['title'],artist=artist,medium=p['medium'],artworkType='Painting',year=p['year'],source='Wikimedia Commons / Wikidata',url=i['descriptionurl'],license=license,identity='wikidata:'+p['identity'],sha1=i.get('sha1'),wikidata='https://www.wikidata.org/wiki/'+p['identity']))
+            time.sleep(.6)
+        time.sleep(1)
+    return result
+
 def collect(artist):
-    errors=[];works=chicago(artist,errors)+commons(artist,errors)+met(artist,errors)
+    errors=[];works=cleveland(artist,errors)
     return artist,works,errors
 def check_image(p):
     """Actual GET, full decoding, dimensions, exact pixel digest; distinguish network errors."""
@@ -132,7 +208,7 @@ def check_image(p):
                 if isinstance(e,ValueError):break
     return dict(ok=False,error=last)
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--check-images',action='store_true');ap.add_argument('--output',default='art-audit-output');ap.add_argument('--reserve',type=float,default=0.20);args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--check-images',action='store_true');ap.add_argument('--output',default='art-audit-output');ap.add_argument('--reserve',type=float,default=0.20);ap.add_argument('--prior',type=pathlib.Path);args=ap.parse_args()
     out=ROOT/args.output;out.mkdir(parents=True,exist_ok=True)
     artists=list(dict.fromkeys(a for _,_,names in LEVELS for a in names))
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(collect,artists))
@@ -140,6 +216,14 @@ def main():
     try:
         for a,items in nga_bulk(artists).items():works[a].extend(items)
     except Exception as e:errors['National Gallery of Art bulk']=[str(e)]
+    try:
+        for a,items in wikidata_bulk(artists,errors).items():works[a].extend(items)
+    except Exception as e:errors['Wikidata bulk']=[str(e)]
+    if args.prior:
+        prior=json.loads(args.prior.read_text())
+        for p in list(prior.get('byKey',{}).values())+[p for items in prior.get('reserve',{}).values() for p in items]:
+            if p.get('artist') in works and p.get('pixel_digest') and allowed_painting(p.get('artworkType'),p.get('medium'),p.get('title')):
+                works[p['artist']].append(p)
     seen_pixels=set();image_errors=collections.Counter();rejected_images=[];source_counts=collections.Counter(p['source'] for pool in works.values() for p in pool)
     seen_id=set();seen_title=set();seen_hash=set();assignments={};reserve_works={};report={};duplicates=0;broken=0
     for level,movement,names in LEVELS:
@@ -156,7 +240,7 @@ def main():
             k=norm(p['artist'])+'|'+norm(p['title']);h=p.get('sha1')
             if p['identity'] in seen_id or k in seen_title or (h and h in seen_hash):duplicates+=1;continue
             if args.check_images:
-                verdict=check_image(p)
+                verdict=({'ok':True,'image':p['image'],'verified_width':p['verified_width'],'verified_height':p['verified_height'],'pixel_digest':p['pixel_digest']} if p.get('pixel_digest') and p.get('verified_width') and p.get('verified_height') else check_image(p))
                 if not verdict['ok']:
                     broken+=1;image_errors[p['source']+' | '+verdict['error']]+=1
                     rejected_images.append(dict(identity=p['identity'],source=p['source'],image=p['image'],error=verdict['error']))

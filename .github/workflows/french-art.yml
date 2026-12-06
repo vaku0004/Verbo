@@ -9,6 +9,7 @@ on:
       - 'art-french-levels.json'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: french-art-audit
   cancel-in-progress: false
@@ -18,9 +19,16 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: french-art-audit
+          run-id: 47683350328
+          github-token: ${{ github.token }}
+          path: prior-french
       - run: python3 -m pip install Pillow
+      - run: python3 -m py_compile tools/audit_french_art.py
       - name: Collect and validate French school candidates
-        run: python3 tools/audit_french_art.py --check-images --reserve 0.20 --output french-art-output
+        run: python3 tools/audit_french_art.py --check-images --reserve 0.20 --output french-art-output --prior prior-french/art-collection.candidate.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
