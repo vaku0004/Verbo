@@ -267,6 +267,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       level, style:movement.split(' · ')[0], count:window.VerboCatalog.filter(v=>v.level===level).length,
       word:window.VerboCatalog.find(v=>v.level===level)?.word
     }));
+    // Permanent editorial covers: never depend on lesson rewards or a random pool.
+    const fixedCovers={
+      A1:{id:5848,title:'Landscape with Saint John on Patmos',artist:'Nicolas Poussin'},
+      A2:{title:'Evening: Landscape with an Aqueduct',artist:'Théodore Géricault',image:'https://collectionapi.metmuseum.org/api/collection/v1/iiif/436455/796274/main-image',url:'https://www.metmuseum.org/art/collection/search/436455',source:'The Metropolitan Museum of Art',license:'Public domain'},
+      B1:{id:153993,title:'Cliffs on the Sea Coast: Small Beach, Sunrise',artist:'Gustave Courbet'},
+      B2:{id:100191,title:'Stack of Wheat (Thaw, Sunset)',artist:'Claude Monet'},
+      C1:{id:14556,title:'Auvers, Panoramic View',artist:'Paul Cézanne'}
+    };
+    async function fixedCover(level){
+      const cover=fixedCovers[level];if(!cover)return null;
+      if(cover.image)return cover;
+      const response=await fetch('https://api.artic.edu/api/v1/artworks/'+cover.id+'?fields=id,title,artist_title,image_id,is_public_domain,artwork_type_title,medium_display',{signal:AbortSignal.timeout(15000)});
+      if(!response.ok)return null;
+      const d=await response.json(),p=d.data;
+      if(!p?.is_public_domain||!p.image_id||p.artwork_type_title!=='Painting')return null;
+      const iiif=d.config?.iiif_url||'https://www.artic.edu/iiif/2';
+      return {...cover,image:iiif+'/'+p.image_id+'/full/843,/0/default.jpg',url:'https://www.artic.edu/artworks/'+cover.id,source:'Art Institute of Chicago',license:'CC0'};
+    }
     const cards = new Map();
     for(const item of [...levels,...levels]){
       const card=document.createElement('article');
@@ -288,7 +306,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     summary.textContent='Источники картин';
     details.append(summary,credits);
     Promise.allSettled(levels.map(async item=>{
-      const poster=await window.VerboResolveMuseumCover(item.level);
+      const poster=await fixedCover(item.level);
       if(!poster)return;
       for(const card of cards.get(item.level)){
         const img=card.querySelector('img');
