@@ -277,7 +277,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       card.innerHTML = `
         <img src="${item.image}" alt="${item.verb} — ${item.tense}" class="absolute inset-0 w-full h-full object-cover ${imgTone} transition-[transform,opacity,filter] duration-surface-enter ease-out group-hover:scale-105" />
         <a href="DailyConjugation.html" class="relative z-10 p-gutter-md ${footerTone} flex flex-col gap-gutter-xs">
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ${metaTone}">${item.unlocked ? 'ОТКРЫТО' : 'СОБРАТЬ'} · ${item.tense.toUpperCase()}</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ${metaTone}">${item.tense.toUpperCase()}</span>
           <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg ${titleTone}">${item.verb}</h2>
         </a>
       `;
