@@ -173,8 +173,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .guest-museum-art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
     .guest-museum-art img[hidden], .guest-museum-placeholder[hidden] { display:none!important; }
     .guest-museum-placeholder { font:64px 'STIX Two Text',serif; color:#bbb5b1; }
-    .guest-museum-footer { padding:12px; min-height:76px; }
-    .guest-museum-title { font-size:18px; line-height:1.15; overflow-wrap:normal; }
+    .guest-museum-footer { padding:12px; height:76px; min-height:76px; flex:0 0 76px; box-sizing:border-box; justify-content:flex-start; }
+    .guest-museum-title { font-size:18px; line-height:1.15; white-space:nowrap; }
+    .guest-museum-card[data-level="C1"] .guest-museum-title { font-size:14px; }
+    .guest-museum-footer > span { white-space:nowrap; }
     .gallery-track { padding-right:16px; }
     @media (prefers-reduced-motion: reduce) { #gallery-track { animation:none; } #gallery-track > :nth-child(n+6) { display:none; } #gallery-track { width:max-content; }  }
   </style>
@@ -274,6 +276,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-mono text-mono-sm text-light-surface-container-highest">${item.level} · ${item.count} ГЛАГОЛОВ</span>
           <h2 class="font-display guest-museum-title">${item.style}</h2>
         </a>`;
+      card.dataset.level=item.level;
       track.append(card);
       if(!cards.has(item.level))cards.set(item.level,[]);
       cards.get(item.level).push(card);
