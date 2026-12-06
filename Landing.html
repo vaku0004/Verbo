@@ -171,6 +171,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         animation: none;
       }
     }
+    .guest-museum-card { width:248px; min-height:320px; }
+    .guest-museum-art { flex:1 1 0; min-height:180px; position:relative; background:#e5e2e1; overflow:hidden; display:grid; place-items:center; }
+    .guest-museum-art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .guest-museum-art img[hidden], .guest-museum-placeholder[hidden] { display:none!important; }
+    .guest-museum-placeholder { font:64px 'STIX Two Text',serif; color:#bbb5b1; }
+    .guest-museum-footer { padding:16px; min-height:76px; }
+    .guest-museum-title { font-size:22px; line-height:1.15; overflow-wrap:normal; }
+    .gallery-track { padding-right:16px; }
+    @media (prefers-reduced-motion: reduce) { #gallery-track { animation:none; } #gallery-track > :nth-child(n+6) { display:none; } #gallery-track { width:max-content; }  }
   </style>
   <script src="catalog.js?v=200"></script>
   <script src="gallery-posters.js?v=movement-v2"></script>
@@ -226,13 +235,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Animated Collectible Artwork Gallery -->
       <section aria-label="Коллекция иллюстраций" class="w-full flex flex-col gap-gutter-sm">
         <div class="flex items-center justify-between gap-gutter-md">
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">КОЛЛЕКЦИЯ · 6 ОТКРЫТОК ЗА ГЛАГОЛ</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">КОЛЛЕКЦИЯ · 5 ХУДОЖЕСТВЕННЫХ НАПРАВЛЕНИЙ</span>
           <a href="Gallery.html" class="font-label text-label-sm text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">
             <span data-design-text-token="label-sm">Вся галерея →</span>
           </a>
         </div>
 
-        <div class="gallery-viewport w-full overflow-hidden py-gutter-sm">
+        <div class="gallery-viewport w-full overflow-x-auto py-gutter-sm">
           <div id="gallery-track" class="gallery-track gap-gutter-md items-stretch">
             <!-- Rendered by JS -->
           </div>
@@ -243,80 +252,47 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    const GALLERY_PRINTS = [
-      { verb: 'avoir', tense: 'Présent', image: 'illustration-1.jpg', unlocked: true },
-      { verb: 'être', tense: 'Passé composé', image: 'illustration-2.jpg', unlocked: true },
-      { verb: 'parler', tense: 'Imparfait', image: 'illustration-3.jpg', unlocked: true },
-      { verb: 'finir', tense: 'Futur simple', image: 'illustration-4.jpg', unlocked: false },
-      { verb: 'prendre', tense: 'Conditionnel', image: 'illustration-5.jpg', unlocked: true },
-      { verb: 'venir', tense: 'Subjonctif', image: 'illustration-6.jpg', unlocked: false }
-    ];
-
     const track = document.getElementById('gallery-track');
-    const items = [...GALLERY_PRINTS, ...GALLERY_PRINTS];
-
-    items.forEach((item) => {
-      const card = document.createElement('article');
-      const frameTone = item.unlocked
-        ? 'bg-light-primary-container border border-light-primary-container'
-        : 'bg-light-surface-container-low border border-light-outline-variant';
-      const imgTone = item.unlocked
-        ? 'opacity-100'
-        : 'opacity-45 grayscale group-hover:opacity-100 group-hover:grayscale-0';
-      const footerTone = item.unlocked
-        ? 'bg-light-primary-container'
-        : 'bg-light-surface-container-low border-t border-light-outline-variant';
-      const metaTone = item.unlocked
-        ? 'text-light-surface-container-highest'
-        : 'text-light-on-surface-variant';
-      const titleTone = item.unlocked
-        ? 'text-light-on-primary'
-        : 'text-light-on-surface';
-
-      card.className = `group relative shrink-0 w-52 overflow-hidden rounded-tl-arch rounded-tr-sm rounded-b-sm min-h-80 flex flex-col justify-end transition-transform duration-surface-enter ease-out hover:-translate-y-2 ${frameTone}`;
-      card.innerHTML = `
-        <img src="${item.image}" alt="${item.verb} — ${item.tense}" class="absolute inset-0 w-full h-full object-cover ${imgTone} transition-[transform,opacity,filter] duration-surface-enter ease-out group-hover:scale-105" />
-        <a href="DailyConjugation.html" class="relative z-10 p-gutter-md ${footerTone} flex flex-col gap-gutter-xs">
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ${metaTone}">${item.tense.toUpperCase()}</span>
-          <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg ${titleTone}">${item.verb}</h2>
-        </a>
-      `;
-      track.appendChild(card);
-      window.VerboFitPainting(card.querySelector('img'), card.lastElementChild, null);
-    });
-    window.VerboPosterPool.then(pool => {
-      if (!pool.length) return;
-      const credits = new Map();
-      track.querySelectorAll('img').forEach((img, index) => {
-        const poster = pool[(index % GALLERY_PRINTS.length) % pool.length];
-        const fallback = img.getAttribute('src');
-        img.addEventListener('error', () => { img.src = fallback; }, {once:true});
-        img.src = poster.image;
-        img.alt = poster.title;
-        img.title = [poster.title, poster.artist, poster.source].filter(Boolean).join(' — ');
-        window.VerboFitPainting(img, img.closest('article').lastElementChild, poster);
-        credits.set(poster.url, poster);
-      });
-      const caption = document.createElement('div');
-      caption.className = 'font-label text-label-sm text-light-on-surface-variant flex flex-wrap gap-gutter-xs';
-      caption.append('Источники иллюстраций: ');
-      for (const poster of credits.values()) {
-        const link = document.createElement('a');
-        link.href = poster.url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.className = 'underline';
-        link.textContent = poster.title + ' (' + poster.source + ', ' + poster.license + ')';
-        caption.append(link);
+    const levels = window.VerboMuseums.map(([level,movement],i)=>({
+      level, style:movement.split(' · ')[0], count:window.VerboCatalog.filter(v=>v.level===level).length,
+      word:window.VerboCatalog.find(v=>v.level===level)?.word
+    }));
+    const cards = new Map();
+    for(const item of [...levels,...levels]){
+      const card=document.createElement('article');
+      card.className='guest-museum-card group relative shrink-0 overflow-hidden rounded-tl-arch rounded-tr-sm rounded-b-sm flex flex-col bg-light-primary-container text-light-on-primary';
+      card.innerHTML=`<div class="guest-museum-art"><span class="guest-museum-placeholder" aria-hidden="true">V</span><img hidden alt="" /></div>
+        <a href="LevelPlan.html" class="guest-museum-footer relative z-10 flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-surface-container-highest">${item.level} · ${item.count} ГЛАГОЛОВ</span>
+          <h2 class="font-display guest-museum-title">${item.style}</h2>
+        </a>`;
+      track.append(card);
+      if(!cards.has(item.level))cards.set(item.level,[]);
+      cards.get(item.level).push(card);
+    }
+    const credits=document.createElement('div');
+    credits.className='font-label text-label-sm text-light-on-surface-variant';
+    const details=document.createElement('details'), summary=document.createElement('summary');
+    summary.className='font-label text-label-sm text-light-on-surface-variant cursor-pointer';
+    summary.textContent='Источники картин';
+    details.append(summary,credits);
+    Promise.allSettled(levels.map(async item=>{
+      if(!item.word)return;
+      const poster=await window.VerboResolvePainting(item.word+'|present');
+      if(!poster)return;
+      for(const card of cards.get(item.level)){
+        const img=card.querySelector('img');
+        img.addEventListener('load',()=>{img.hidden=false;card.querySelector('.guest-museum-placeholder').hidden=true;},{once:true});
+        img.addEventListener('error',()=>{img.hidden=true;card.querySelector('.guest-museum-placeholder').hidden=false;},{once:true});
+        img.alt=poster.title+' — '+poster.artist;
+        img.src=poster.image;
+        img.title=poster.title+' — '+poster.artist;
       }
-      const details = document.createElement('details');
-      const summary = document.createElement('summary');
-      summary.className = 'font-label text-label-sm text-light-on-surface-variant cursor-pointer';
-      summary.textContent = 'Источники картин';
-      details.append(summary, caption);
-      track.parentElement.after(details);
-    }).catch(() => {});
-
+      const line=document.createElement('div'), link=document.createElement('a');
+      link.href=poster.url;link.target='_blank';link.rel='noopener noreferrer';link.className='underline';
+      link.textContent=item.style+' — '+poster.title+' ('+poster.artist+', '+poster.source+', '+poster.license+')';
+      line.append(link);credits.append(line);
+    })).then(()=>{if(credits.childElementCount)track.parentElement.after(details);});
   </script>
 
 
