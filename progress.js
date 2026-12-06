@@ -32,21 +32,64 @@ window.Verbo = (() => {
     date.setDate(date.getDate() - offset);
     return day(date);
   }
-  function record(word, tenseId, correct) {
+  function record(word, tenseId, correct, checkedRows) {
     const data = progress();
     const verb = data[word] || {};
-    const card = verb[tenseId] || { first: day(), unlocked: correct, attempts: 0 };
+    const today = day();
+    const card = verb[tenseId] || { first: today, unlocked: false, attempts: 0 };
+    let rows = card.rows;
+    let hadErrors = card.hadErrors ?? (card.attempts > 0 && !card.solved);
+    if (checkedRows) {
+      rows = checkedRows.map((row, index) => {
+        const previous = card.rows?.[index];
+        if (previous?.correct || !row) return previous ?? null;
+        return { ...row, day: today };
+      });
+      hadErrors ||= checkedRows.some(row => row && !row.correct);
+      correct = rows.every(row => row?.correct);
+    } else {
+      hadErrors ||= !correct;
+    }
     const result = {
       ...card,
+      ...(rows ? { rows } : {}),
+      hadErrors,
+      unlocked: card.unlocked || (correct && !hadErrors && !card.solved),
       attempts: card.attempts + 1,
-      solved: card.solved || correct,
-      solvedOn: card.solvedOn || (correct ? day() : null),
-      last: day(),
-      days: [...new Set([...(card.days || []), day()])],
+      solved: Boolean(card.solved || correct),
+      solvedOn: card.solvedOn || (correct ? today : null),
+      last: today,
+      days: [...new Set([...(card.days || []), today])],
     };
     memory = { ...data, [word]: { ...verb, [tenseId]: result } };
     write(key, memory);
     return result;
+  }
+  function restoreForms(forms, card, today = day()) {
+    return forms.map((form, index) => {
+      const saved = card?.rows?.[index];
+      if (saved?.correct) return { ...form, value: saved.value, review: saved };
+      if (card?.solved) return { ...form, value: form.answer, review: { correct: true } };
+      if (saved?.day === today) return { ...form, value: saved.value, review: saved };
+      return { ...form, value: '', review: null };
+    });
+  }
+  function expireErrors(forms, today = day()) {
+    let changed = false;
+    forms.forEach(form => {
+      if (form.review && !form.review.correct && form.review.day !== today) {
+        form.value = '';
+        form.review = null;
+        changed = true;
+      }
+    });
+    return changed;
+  }
+  function reviewWords() {
+    const today = day();
+    return Object.entries(progress()).filter(([word, verb]) => entry(word) &&
+      Object.values(verb).some(card => !card.solved && card.rows?.some(row => row && !row.correct && row.day < today))
+    ).map(([word]) => word);
   }
   const cards = word => progress()[word] || {};
   function status(word) {
@@ -122,6 +165,6 @@ window.Verbo = (() => {
         href: link('lesson', word) };
     });
   }
-  return { archive, cards, catalog, day, entry, groupNames, link, names, record, requestedWord, roadmapCards,
+  return { archive, cards, catalog, day, entry, groupNames, link, names, record, requestedWord, roadmapCards, restoreForms, expireErrors, reviewWords,
     setSetting, settings, startDaily, stats, status, streak, todaysVerb, tenseIds };
 })();

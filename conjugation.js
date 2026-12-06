@@ -102,8 +102,39 @@ window.Conjugation = (() => {
     }));
   }
 
+  function hint(word, group, tense) {
+    const reflexive = word.startsWith('s’');
+    const infinitive = reflexive ? word.slice(2) : word;
+    const endings = list => list.map(ending => '-' + ending).join(', ') + '.';
+    if (tense === 0) {
+      if (group === 'I') return { rule: 'Уберите -er и добавьте окончания настоящего времени.', endings: endings(['e', 'es', 'e', 'ons', 'ez', 'ent']) };
+      if (group === 'II') return { rule: 'Уберите -ir и добавьте окончания настоящего времени. Во множественном числе появляется -iss-.', endings: endings(['is', 'is', 'it', 'issons', 'issez', 'issent']) };
+      return { rule: 'Глагол III группы может менять основу в зависимости от местоимения.', endings: 'У глаголов III группы нет единого набора окончаний.' };
+    }
+    if (tense === 1) {
+      const auxiliary = reflexive || ['aller', 'venir', 'partir', 'sortir'].includes(infinitive) ? 'être' : 'avoir';
+      const suffix = group === 'I' ? '-é' : group === 'II' ? '-i' : '';
+      const rule = 'Спрягите вспомогательный глагол ' + auxiliary + ' в Présent и добавьте participe passé.';
+      let detail = suffix ? 'Окончание причастия: ' + suffix + '.' : 'Окончание причастия зависит от глагола.';
+      if (auxiliary === 'être') detail += ' Согласование с подлежащим: -e, -s или -es.';
+      return { rule, endings: detail };
+    }
+    if (tense === 2) {
+      const rule = infinitive === 'être'
+        ? 'Используйте особую основу Imparfait и добавьте окончания.'
+        : 'Возьмите основу формы nous в Présent без -ons и добавьте окончания.';
+      return { rule, endings: endings(imperfectEndings) };
+    }
+    if (tense === 3 || tense === 4) {
+      const rule = 'Возьмите основу будущего времени. Обычно это инфинитив; у глаголов на -re уберите финальную -e. У некоторых глаголов основа особая.';
+      return { rule, endings: endings(tense === 3 ? ['ai', 'as', 'a', 'ons', 'ez', 'ont'] : imperfectEndings) };
+    }
+    if (irregular[infinitive]?.[3]) return { rule: 'После que используйте Subjonctif. У этого глагола особые основы или окончания.', endings: 'Общий набор окончаний для этого глагола не подходит.' };
+    return { rule: 'После que обычно используйте основу формы ils в Présent без -ent. Для nous и vous возьмите основу формы nous без -ons.', endings: endings(['e', 'es', 'e', 'ions', 'iez', 'ent']) };
+  }
+
   const normalize = value => value.normalize('NFC').toLocaleLowerCase('fr').trim()
     .replace(/[’‘]/g, "'").replace(/\s+/g, ' ').replace(/\s*'\s*/g, "'");
   const matches = form => (form.accepted || [form.answer]).some(answer => normalize(answer) === normalize(form.value));
-  return { forms, matches };
+  return { forms, hint, matches };
 })();

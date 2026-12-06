@@ -172,8 +172,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const alternate = window.VerboRoutes["lesson"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
-  <script src="progress.js"></script>
-  <script src="conjugation.js"></script>
+  <script src="progress.js?v=practice-rows"></script>
+  <script src="conjugation.js?v=practice-rows"></script>
   <script src="interface.js?v=lesson-layout" defer></script>
   <link rel="stylesheet" href="lesson-layout.css?v=tablet">
 </head>
@@ -254,7 +254,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant pt-gutter-sm">®</span>
           </div>
           <p data-design-text-token="body-lg" class="lesson-rules font-body text-body-lg text-light-on-surface-variant text-pretty">
-            Впишите шесть форм в каждой карточке. Верный ответ с первой попытки откроет иллюстрацию. После ошибки карточку можно повторить.
+            Проверяйте формы по одной или все сразу. Верные ответы сохраняются, а ошибочные поля очистятся на следующий день. Решите карточку без ошибок, чтобы открыть иллюстрацию.
           </p>
 
           <div class="flex items-center justify-center gap-gutter-sm">
@@ -270,6 +270,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <!-- Expandable Word Translation Panel -->
+        <nav id="lesson-review-links" aria-label="Повторение ошибок" class="font-label text-label-sm" hidden></nav>
         <div id="translation-panel" class="hidden w-full max-w-xl text-left p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-xs">
             <div>
@@ -517,12 +518,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         examples: base?.examples || [],
         tenses: artTemplate.map((tense, index) => {
           const result = Verbo.cards(item.word)[tense.id];
-          return { ...tense, forms: forms[index], solved: Boolean(result?.solved),
+          const hint = Conjugation.hint(item.word, item.group, index);
+          return {
+            ...tense, forms: Verbo.restoreForms(forms[index], result), solved: Boolean(result?.solved),
             unlocked: Boolean(result?.unlocked), flipped: Boolean(result?.unlocked),
             locked: Boolean(result?.solved), showHint: false,
-            hintRule: base?.tenses[index]?.hintRule || 'Введите формы глагола в этом времени.',
-            hintEndings: base?.tenses[index]?.hintEndings || '',
-            ...(result?.solved ? { forms: forms[index].map(form => ({ ...form, value: form.answer })) } : {})
+            hintRule: hint.rule, hintEndings: hint.endings
           };
         })
       };
@@ -634,7 +635,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
+    function renderReviewLinks() {
+      const group = document.getElementById('lesson-review-links');
+      const current = VERBS[verbIndex].word;
+      const due = Verbo.reviewWords().filter(word => word !== current);
+      group.replaceChildren();
+      group.hidden = !due.length;
+      if (!due.length) return;
+      group.append('Повторить ошибки: ');
+      due.forEach((word, index) => {
+        if (index) group.append(' · ');
+        const link = document.createElement('a');
+        link.href = Verbo.link('lesson', word);
+        link.className = 'underline underline-offset-4';
+        link.textContent = word;
+        group.append(link);
+      });
+    }
+
+    window.addEventListener('focus', () => {
+      const changed = getCurrentTenses().map(tense => Verbo.expireErrors(tense.forms)).some(Boolean);
+      if (changed) renderCards();
+      else renderReviewLinks();
+    });
+
     function renderCards() {
+      getCurrentTenses().forEach(tense => Verbo.expireErrors(tense.forms));
+      renderReviewLinks();
       grid.innerHTML = '';
       getCurrentTenses().forEach((tense) => {
         const scene = document.createElement('div');
@@ -704,20 +731,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${tense.hintRule}</p>
               </div>
               <div class="border-t border-light-outline-variant pt-gutter-xs">
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant block mb-gutter-xs">ФОРМА И ОКОНЧАНИЯ</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant block mb-gutter-xs">ОКОНЧАНИЯ</span>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${tense.hintEndings}</p>
               </div>
             `;
             formBody.appendChild(hintBox);
           } else {
-            tense.forms.forEach((item, idx) => {
+            tense.forms.forEach(item => {
               const row = document.createElement('label');
               row.setAttribute('data-component-id', 'input-field-text');
               row.setAttribute('data-component-type', 'input-field');
               row.setAttribute('data-component-variant', 'text');
 
-              const isWrong = tense.locked && !tense.solved && !Conjugation.matches(item);
-              const isRight = tense.locked && Conjugation.matches(item);
+              const isRight = item.review?.correct === true;
+              const isWrong = item.review?.correct === false;
 
               row.className = `flex items-center gap-gutter-xs border-b pb-gutter-xs transition-colors duration-state-change ${
                 isWrong ? 'border-light-error' : isRight ? 'border-success' : 'border-light-outline-variant focus-within:border-light-primary'
@@ -733,15 +760,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               input.value = item.value;
               input.placeholder = '…';
               input.setAttribute('aria-label', tense.name + ' · ' + item.pronoun);
-              input.disabled = tense.locked;
+              input.readOnly = isRight;
+              if (isWrong) input.setAttribute('aria-invalid', 'true');
               input.autocomplete = 'off';
               input.spellcheck = false;
               input.className = `w-full min-w-0 bg-transparent border-0 p-0 font-body text-body-md focus:ring-0 ${
                 isWrong ? 'text-light-error' : isRight ? 'text-success font-semibold' : 'text-light-on-surface placeholder:text-light-on-surface-variant'
               }`;
 
-              input.addEventListener('input', (e) => {
-                tense.forms[idx].value = e.target.value;
+              input.addEventListener('input', () => {
+                item.value = input.value;
+                if (!item.review) return;
+                item.review = null;
+                input.removeAttribute('aria-invalid');
+                input.classList.remove('text-light-error');
+                input.classList.add('text-light-on-surface');
+                row.classList.remove('border-light-error');
+                row.classList.add('border-light-outline-variant', 'focus-within:border-light-primary');
+                pronounSpan.classList.remove('text-light-error');
+                pronounSpan.classList.add('text-light-on-surface-variant');
               });
 
               row.appendChild(pronounSpan);
@@ -775,16 +812,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             btn.className = 'w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
             btn.innerHTML = `<span data-design-text-token="label-lg" class="font-label text-label-lg">Проверить</span>`;
             btn.addEventListener('click', () => {
-              if (tense.forms.some(form => !form.value.trim())) {
-                btn.textContent = 'Заполните все формы';
+              Verbo.expireErrors(tense.forms);
+              const checkedRows = tense.forms.map(form => {
+                if (form.review?.correct || !form.value.trim()) return null;
+                return { value: form.value.trim(), correct: Conjugation.matches(form) };
+              });
+              if (!checkedRows.some(Boolean)) {
+                btn.textContent = 'Введите ответ';
                 return;
               }
-              const allCorrect = tense.forms.every(Conjugation.matches);
-              const result = Verbo.record(VERBS[verbIndex].word, tense.id, allCorrect);
-              tense.locked = true;
+              const result = Verbo.record(VERBS[verbIndex].word, tense.id, false, checkedRows);
+              const restored = Verbo.restoreForms(tense.forms, result);
+              tense.forms = tense.forms.map((form, i) => (checkedRows[i] || restored[i].review?.correct) ? restored[i] : form);
+              tense.locked = result.solved;
               tense.solved = result.solved;
               tense.unlocked = result.unlocked;
-              tense.flipped = result.unlocked && allCorrect;
+              tense.flipped = result.unlocked;
               updateCounter();
               renderCards();
             });
@@ -806,16 +849,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             const span = document.createElement('span');
             span.setAttribute('data-design-text-token', 'label-sm');
             span.className = 'font-label text-label-sm text-light-error';
-            span.textContent = tense.solved ? 'Решено · иллюстрация закрыта' : 'Проверьте красные поля';
+            span.textContent = 'Решено · иллюстрация закрыта';
             footer.appendChild(span);
-            if (!tense.solved) {
-              const retry = document.createElement('button');
-              retry.type = 'button';
-              retry.className = 'rounded-full border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm';
-              retry.textContent = 'Повторить';
-              retry.addEventListener('click', () => { tense.locked = false; renderCards(); });
-              footer.appendChild(retry);
-            }
           }
 
           front.appendChild(header);
