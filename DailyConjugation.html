@@ -173,10 +173,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
   <script src="progress.js?v=practice-rows"></script>
-  <script src="conjugation.js?v=200"></script>
+  <script src="conjugation.js?v=compact-hints-v1"></script>
   <script src="interface.js?v=lesson-layout" defer></script>
   <link rel="stylesheet" href="lesson-layout.css?v=tablet">
-</head>
+<style>
+.verbo-mini-hint{background:#f7f3f2;border:1px solid #e5e2e1;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px;}
+.verbo-hint-chips{display:flex;flex-wrap:wrap;gap:4px;}
+.verbo-hint-chips span{font-family:"Source Code Pro",monospace;font-size:12px;line-height:16px;font-weight:500;border-radius:4px;background:#e5e2e1;color:#1c1b1b;padding:3px 5px;white-space:nowrap;}
+.verbo-mini-hint p{margin:0;line-height:1.3;}
+</style></head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="lesson-shell lesson-shell--desktop flex flex-col mx-auto">
 
@@ -523,7 +528,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             ...tense, forms: Verbo.restoreForms(forms[index], result), solved: Boolean(result?.solved),
             unlocked: Boolean(result?.unlocked), flipped: Boolean(result?.unlocked),
             locked: Boolean(result?.solved), showHint: false,
-            hintRule: hint.rule, hintEndings: hint.endings
+            hintRule: hint.rule, hintEndings: hint.endings, hintChips: hint.chips, hintLabel: hint.label
           };
         })
       };
@@ -724,19 +729,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           if (tense.showHint) {
             const hintBox = document.createElement('div');
-            hintBox.className = 'flex flex-col gap-gutter-sm p-gutter-sm rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-left';
-            hintBox.innerHTML = `
-              <div>
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary block mb-gutter-xs">ПРАВИЛО</span>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${tense.hintRule}</p>
-              </div>
-              <div class="border-t border-light-outline-variant pt-gutter-xs">
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant block mb-gutter-xs">ОКОНЧАНИЯ</span>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${tense.hintEndings}</p>
-              </div>
-            `;
+            hintBox.className = 'verbo-mini-hint';
+            const label=document.createElement('div');
+            label.className='font-mono text-mono-sm text-light-secondary';
+            label.textContent=tense.hintLabel || 'ОКОНЧАНИЯ';
+            const chips=document.createElement('div');
+            chips.className='verbo-hint-chips';
+            for(const ending of (tense.hintChips || [])){
+              const chip=document.createElement('span');
+              chip.textContent=ending; chips.append(chip);
+            }
+            const note=document.createElement('p');
+            note.className='font-label text-label-sm text-light-on-surface-variant';
+            note.textContent=tense.hintRule;
+            hintBox.append(label,chips,note);
             formBody.appendChild(hintBox);
-          } else {
+          }
+          {
             tense.forms.forEach(item => {
               const row = document.createElement('label');
               row.setAttribute('data-component-id', 'input-field-text');
