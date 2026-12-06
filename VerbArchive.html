@@ -180,6 +180,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   /* Archive paintings crop from the bottom, preserving the upper part. */
   [data-page="archive"] [data-verbo-art-frame] img, [data-page="archive"] img.object-cover { object-position: center top !important; }
 </style>
+<style>
+  /* Keep the archive list independently scrollable and the selected artwork below it. */
+  [data-page="archive"] #verb-list {
+    min-width:0; max-width:100%; max-height:clamp(8rem, 27dvh, 19rem);
+    overflow-y:auto; overflow-x:hidden; overscroll-behavior-y:contain;
+    scrollbar-width:thin; scrollbar-color:#a6aaa3 transparent; scrollbar-gutter:stable;
+  }
+  [data-page="archive"] #verb-list > button { flex-shrink:0; min-width:0; }
+  [data-page="archive"] #verb-list > button > div { min-width:0; }
+  [data-page="archive"] #verb-list > button > div:has([data-design-text-token="body-md"]) { flex-wrap:wrap; overflow-wrap:anywhere; }
+  [data-page="archive"] #verb-list > button > div:last-child { flex-shrink:0; }
+  [data-page="archive"] #verb-list:focus-visible { outline:2px solid #657769; outline-offset:3px; }
+  @media (max-width: 63.99rem) {
+    [data-page="archive"] #verb-list > button > div { flex-wrap:wrap; }
+  }
+  </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="page-shell page-shell--desktop mx-auto flex flex-col" data-page="archive">
@@ -255,7 +271,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Past Daily Verbs List -->
       <section aria-label="Список пройденных глаголов" class="flex flex-col gap-gutter-sm">
-        <div id="verb-list" class="flex flex-col divide-y divide-light-outline-variant border-b border-light-outline-variant">
+        <div id="verb-list" tabindex="0" role="region" aria-label="Прокручиваемый список пройденных глаголов" class="flex flex-col divide-y divide-light-outline-variant border-b border-light-outline-variant">
           <!-- Rendered by JS -->
         </div>
       </section>
@@ -311,6 +327,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     });
 
     function renderList() {
+      const previousScroll = verbListEl.scrollTop;
       verbListEl.innerHTML = '';
       const filtered = activeFilter === 'all' ? VERBS : VERBS.filter(v => v.group === activeFilter);
 
@@ -320,6 +337,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         const row = document.createElement('button');
         row.type = 'button';
+        row.setAttribute('aria-pressed', String(isSelected));
         row.className = `w-full text-left py-gutter-md px-gutter-md grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md transition-colors duration-state-change ${
           isSelected ? 'bg-light-surface-container-low' : 'bg-light-surface hover:bg-light-surface-container-low'
         }`;
@@ -358,6 +376,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         verbListEl.appendChild(row);
       });
+      verbListEl.scrollTop = previousScroll;
     }
 
     function renderCollection() {
