@@ -166,6 +166,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css">
+  <script src="google-auth-config.js" defer></script>
+  <script src="google-auth.js" defer></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="page-shell page-shell--desktop mx-auto flex flex-col" data-page="auth">
@@ -205,6 +207,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <!-- Form Fields -->
+        <section aria-label="Вход через Google" hidden>
+          <button type="button" id="verbo-google-signin" class="w-full rounded-full border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-lg bg-light-surface hover:bg-light-surface-container-low disabled:opacity-50">Войти через Google</button>
+          <p id="verbo-google-status" role="status" class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" hidden></p>
+        </section>
+
         <form class="flex flex-col gap-gutter-md" id="local-profile-form">
           <label class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-xs focus-within:border-light-primary transition-colors duration-state-change">
             <span data-design-text-token="label-sm" id="lbl-email" class="font-label text-label-sm text-light-on-surface-variant">Электронная почта</span>

@@ -166,6 +166,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css">
+  <script src="google-auth-config.js" defer></script>
+  <script src="google-auth.js" defer></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="page-shell page-shell--mobile mx-auto flex flex-col" data-page="auth">
@@ -196,6 +198,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <p data-design-text-token="body-md" id="auth-sub" class="font-body text-body-md text-light-on-surface-variant text-pretty">
           Сохраняйте открытые иллюстрации и ежедневную серию на любом устройстве.
         </p>
+      </section>
+
+      <section aria-label="Вход через Google" hidden>
+        <button type="button" id="verbo-google-signin" class="w-full rounded-full border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-lg bg-light-surface hover:bg-light-surface-container-low disabled:opacity-50">Войти через Google</button>
+        <p id="verbo-google-status" role="status" class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" hidden></p>
       </section>
 
       <form class="flex flex-col gap-gutter-lg" id="local-profile-form">
