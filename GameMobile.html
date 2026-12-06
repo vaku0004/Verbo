@@ -155,15 +155,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
   </style>
-  <script src="catalog.js"></script>
+  <script src="catalog.js?v=300-v1"></script>
   <script>window.VerboMobile = true;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
     const alternate = window.VerboRoutes["game"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
-  <script src="progress.js"></script>
-  <script src="conjugation.js?v=verbiste-static-v1"></script>
+  <script src="progress.js?v=300-v1"></script>
+  <script src="conjugation.js?v=300-v1"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css">
 </head>

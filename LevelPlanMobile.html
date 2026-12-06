@@ -155,15 +155,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
   </style>
-  <script src="catalog.js?v=200"></script>
+  <script src="catalog.js?v=300-v1"></script>
   <script>window.VerboMobile = true;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
     const alternate = window.VerboRoutes["plan"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
-  <script src="progress.js"></script>
-  <script src="conjugation.js?v=200"></script>
+  <script src="progress.js?v=300-v1"></script>
+  <script src="conjugation.js?v=300-v1"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css">
 <style>
@@ -189,7 +189,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary">
           <span data-design-text-token="title-md" class="font-display text-title-md">V</span>
         </span>
-        <span data-verbo-plan-done="" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">0 / 200</span>
+        <span data-verbo-plan-done="" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">0 / 300</span>
       </a>
 
       <div class="flex items-center gap-gutter-xs">
@@ -211,7 +211,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary uppercase">Маршрут · 1 глагол в день</span>
         <h1 data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-light-primary">План от A1 до C1</h1>
         <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-          200 ключевых глаголов от A1 до C1. Выберите уровень, чтобы увидеть детали.
+          300 ключевых глаголов от A1 до C1. Выберите уровень, чтобы увидеть детали.
         </p>
       </section>
 

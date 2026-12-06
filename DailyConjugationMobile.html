@@ -155,16 +155,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
   </style>
-  <script src="catalog.js?v=200"></script>
-  <script src="gallery-posters.js?v=movement-v2"></script>
+  <script src="catalog.js?v=300-v1"></script>
+  <script src="gallery-posters.js?v=300-v1"></script>
   <script>window.VerboMobile = true;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
     const alternate = window.VerboRoutes["lesson"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
-  <script src="progress.js?v=practice-rows"></script>
-  <script src="conjugation.js?v=verbiste-static-v1"></script>
+  <script src="progress.js?v=300-v1"></script>
+  <script src="conjugation.js?v=300-v1"></script>
   <script src="interface.js?v=lesson-layout" defer></script>
   <link rel="stylesheet" href="lesson-layout.css">
 <style>
@@ -430,7 +430,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     const examplesByWord = new Map(VERBS.map(verb => [verb.word, verb]));
     const artTemplate = VERBS[0].tenses;
-    VERBS.splice(0, VERBS.length, ...Verbo.catalog.map(item => {
+    VERBS.splice(0, VERBS.length, ...Verbo.allCatalog.map(item => {
       const base = examplesByWord.get(item.word);
       const forms = Conjugation.forms(item.word, item.group);
       return {
