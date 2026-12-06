@@ -167,7 +167,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css?v=gallery-margins">
-</head>
+<style>#gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));} #gallery-grid article{min-height:450px;} @media(min-width:480px) and (max-width:767px){#gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));}} @media(max-width:1100px){#gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));}} @media(max-width:600px){#gallery-grid{grid-template-columns:1fr;}}</style></head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="gallery-shell--desktop min-h-[1024px] flex flex-col justify-between mx-auto py-gutter-lg gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -199,7 +199,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </nav>
 
       <div class="flex items-center gap-gutter-sm shrink-0">
-        <span data-verbo-art-count data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">7 / 12 ОТКРЫТО</span>
+        <span data-verbo-art-count data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">0 ОТКРЫТО</span>
         <a href="Profile.html" aria-label="Личный кабинет" title="Личный кабинет" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
         </a>
@@ -213,26 +213,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary uppercase">Коллекция открыток · A1–C1</span>
           <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-primary">Галерея иллюстраций</h1>
           <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
-            Цветные работы открываются за верное спряжение с первой попытки. Неоткрытые карточки скрыты в виде силуэтов.
+            Здесь собраны картины, которые вы открыли за верные спряжения.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Фильтр галереи">
-          <button type="button" data-filter="all" class="gal-filter px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Все (12)</span>
-          </button>
-          <button type="button" data-filter="unlocked" class="gal-filter px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Открытые (7)</span>
-          </button>
-          <button type="button" data-filter="locked" class="gal-filter px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Силуэты (5)</span>
-          </button>
-        </div>
+        
       </section>
 
       <!-- 6-Column Arch-Cornered Gallery Grid -->
-      <section aria-label="Сетка открытых иллюстраций и силуэтов">
-        <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md items-stretch">
+      <section aria-label="Сетка открытых иллюстраций">
+        <div id="gallery-grid" class="grid gap-gutter-md items-stretch">
           <!-- Rendered by JS -->
         </div>
       </section>
@@ -250,16 +240,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       ribbon: `<svg viewBox="0 0 120 160" class="w-28 h-36 text-light-surface-dim" fill="currentColor" aria-hidden="true"><path d="M24 136 C44 96 36 52 68 28 C84 16 96 42 78 68 C60 94 94 112 96 136 Z"/></svg>`
     };
 
-    const words = [...new Set([Verbo.todaysVerb(), ...Verbo.archive().map(item => item.verb)])];
+    const words = Verbo.catalog.filter(v=>Verbo.tenseIds.some(t=>Verbo.cards(v.word)[t]?.unlocked)).map(v=>v.word);
     const silhouettes = Object.keys(SILHOUETTES);
     const GALLERY_ITEMS = words.flatMap(verb => [...Verbo.tenseIds,'bonus'].map((id, i) => ({
       verb, tenseId: id, tense: id==='bonus'?'Бонусная картина':Verbo.names[i], level: Verbo.entry(verb).level, image: window.VerboArt[i%6], artist: window.VerboMuseumFor(verb)?.artist || '', bonus:id==='bonus',
       unlocked: id==='bonus'?Verbo.tenseIds.every(t=>Verbo.cards(verb)[t]?.unlocked):Boolean(Verbo.cards(verb)[id]?.unlocked), silhouette: silhouettes[i % silhouettes.length]
-    })));
+    }))).filter(item=>item.unlocked);
     const opened = GALLERY_ITEMS.filter(item => item.unlocked).length;
-    document.querySelectorAll('[data-verbo-art-count]').forEach(el => { el.textContent = opened + ' / ' + GALLERY_ITEMS.length + ' ОТКРЫТО'; });
+    document.querySelectorAll('[data-verbo-art-count]').forEach(el => { el.textContent = opened + ' ОТКРЫТО'; });
 
-    let activeFilter = 'all';
+    let activeFilter = 'unlocked';
     const grid = document.getElementById('gallery-grid');
     const filterBtns = document.querySelectorAll('.gal-filter');
 
@@ -277,7 +267,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       if (!filtered.length) {
-        grid.textContent = 'Здесь пока нет иллюстраций.';
+        grid.textContent = 'Пока нет открытых картин. Выполните упражнение, чтобы пополнить коллекцию.';
         return;
       }
       let previous='';
