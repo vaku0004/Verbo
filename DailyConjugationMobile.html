@@ -182,6 +182,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 .verbo-credit-tip{display:none;position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;max-width:145px;padding:7px 9px;background:#fff;color:#1c1b1b;border-radius:6px;box-shadow:0 2px 12px #0003;font:12px/1.35 Commissioner,sans-serif;white-space:normal;overflow-wrap:anywhere;z-index:20;text-align:left;}
 .verbo-credit-link:hover .verbo-credit-tip,.verbo-credit-link:focus-visible .verbo-credit-tip,.verbo-credit-link[data-open="true"] .verbo-credit-tip{display:block;}
 @media(max-width:767px){.verbo-art-footer{padding:10px 12px!important;}.verbo-art-footer h2{font-size:14px;}}
+</style><style>
+.verbo-hint-scene{display:grid;grid-template-columns:minmax(0,1fr);perspective:1200px;min-width:0;height:100%;}
+.verbo-hint-face{grid-area:1/1;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform 480ms cubic-bezier(.2,.8,.2,1),visibility 0s linear 240ms;}
+.verbo-hint-front{transform:rotateY(0deg);visibility:visible;}
+.verbo-hint-back{transform:rotateY(-180deg);visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:16px;border:1px solid #c4c7c7;border-radius:48px 4px 4px 4px;background:#f7f3f2;color:#1c1b1b;}
+.verbo-hint-scene[data-hint-open="true"] .verbo-hint-front{transform:rotateY(180deg);visibility:hidden;pointer-events:none;}
+.verbo-hint-scene[data-hint-open="true"] .verbo-hint-back{transform:rotateY(0deg);visibility:visible;}
+.verbo-hint-back .verbo-hint-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.verbo-hint-back .verbo-hint-chips span{text-align:center;font-size:14px;padding:8px 3px;white-space:normal;overflow-wrap:anywhere;}
+.verbo-hint-back .verbo-hint-chips[data-formula="true"]{grid-template-columns:1fr;}
+.verbo-hint-back .verbo-mini-hint{border:0;padding:0;background:transparent;gap:12px;}
+@media(prefers-reduced-motion:reduce){.verbo-hint-face{transition:none;}}
 </style></head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="lesson-shell lesson-shell--mobile flex flex-col mx-auto">
@@ -565,8 +577,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             : 'inline-flex items-center justify-center w-6 h-6 rounded-full border border-light-outline-variant text-light-on-surface-variant';
           cardHintBtn.innerHTML = `<span data-design-text-token="mono-sm" class="font-mono text-mono-sm">?</span>`;
           cardHintBtn.addEventListener('click', () => {
-            tense.showHint = !tense.showHint;
-            renderCards();
+            setHintOpen(true);
           });
           rightControls.appendChild(cardHintBtn);
           header.appendChild(rightControls);
@@ -574,24 +585,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const formBody = document.createElement('div');
           formBody.className = 'flex flex-col gap-gutter-sm';
 
-          if (tense.showHint) {
-            const hintBox = document.createElement('div');
-            hintBox.className = 'verbo-mini-hint';
-            const label=document.createElement('div');
-            label.className='font-mono text-mono-sm text-light-secondary';
-            label.textContent=tense.hintLabel || 'ОКОНЧАНИЯ';
-            const chips=document.createElement('div');
-            chips.className='verbo-hint-chips';
-            for(const ending of (tense.hintChips || [])){
-              const chip=document.createElement('span');
-              chip.textContent=ending; chips.append(chip);
-            }
-            const note=document.createElement('p');
-            note.className='font-label text-label-sm text-light-on-surface-variant';
-            note.textContent=tense.hintRule;
-            hintBox.append(label,chips,note);
-            formBody.appendChild(hintBox);
-          }
           {
             tense.forms.forEach(item => {
               const row = document.createElement('label');
@@ -645,20 +638,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const footer = document.createElement('footer');
           footer.className = 'pt-gutter-xs';
 
-          if (tense.showHint) {
-            const closeHintBtn = document.createElement('button');
-            closeHintBtn.setAttribute('data-component-id', 'button-secondary');
-            closeHintBtn.setAttribute('data-component-type', 'button');
-            closeHintBtn.setAttribute('data-component-variant', 'secondary');
-            closeHintBtn.type = 'button';
-            closeHintBtn.className = 'w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface';
-            closeHintBtn.innerHTML = `<span data-design-text-token="label-lg" class="font-label text-label-lg">К формам</span>`;
-            closeHintBtn.addEventListener('click', () => {
-              tense.showHint = false;
-              renderCards();
-            });
-            footer.appendChild(closeHintBtn);
-          } else if (!tense.locked) {
+          if (!tense.locked) {
             const btn = document.createElement('button');
             btn.setAttribute('data-component-id', 'button-primary');
             btn.setAttribute('data-component-type', 'button');
@@ -711,7 +691,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           front.appendChild(header);
           front.appendChild(formBody);
           front.appendChild(footer);
-          grid.appendChild(front);
+          const hintScene=document.createElement('div');
+          hintScene.className='verbo-hint-scene';
+          front.classList.add('verbo-hint-face','verbo-hint-front');
+          const hintBack=document.createElement('article');
+          hintBack.className='verbo-hint-face verbo-hint-back';
+          const hintHeader=document.createElement('header');
+          hintHeader.className='flex items-start justify-between gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm';
+          const hintTitle=document.createElement('div');
+          const hintMeta=document.createElement('span');
+          hintMeta.className='font-mono text-mono-sm text-light-secondary';
+          hintMeta.textContent=tense.index+' · ПОДСКАЗКА';
+          const hintName=document.createElement('h2');
+          hintName.className='font-headline text-headline-md';
+          hintName.textContent=tense.name;
+          hintTitle.append(hintMeta,hintName);
+          const hintClose=document.createElement('button');
+          hintClose.type='button';
+          hintClose.className='inline-flex items-center justify-center w-6 h-6 rounded-full border border-light-outline-variant';
+          hintClose.textContent='×';hintClose.setAttribute('aria-label','Закрыть подсказку');
+          hintHeader.append(hintTitle,hintClose);
+          const hintBody=document.createElement('div');
+          hintBody.className='verbo-mini-hint';
+          const hintLabel=document.createElement('span');
+          hintLabel.className='font-mono text-mono-sm text-light-secondary';
+          hintLabel.textContent=tense.hintLabel||'ОКОНЧАНИЯ';
+          const chips=document.createElement('div');
+          chips.className='verbo-hint-chips';
+          chips.dataset.formula=String(tense.hintLabel==='ФОРМУЛА');
+          for(const ending of (tense.hintChips||[])){
+            const chip=document.createElement('span');chip.textContent=ending;chips.append(chip);
+          }
+          const note=document.createElement('p');
+          note.className='font-body text-body-md text-light-on-surface-variant';
+          note.textContent=tense.hintRule;
+          hintBody.append(hintLabel,chips,note);
+          const returnBtn=document.createElement('button');
+          returnBtn.type='button';returnBtn.className='w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg';
+          returnBtn.textContent='К формам';
+          hintBack.append(hintHeader,hintBody,returnBtn);
+          function setHintOpen(open,focus=true){
+            tense.showHint=open;hintScene.dataset.hintOpen=String(open);
+            front.inert=open;hintBack.inert=!open;
+            front.setAttribute('aria-hidden',String(open));hintBack.setAttribute('aria-hidden',String(!open));
+            cardHintBtn.setAttribute('aria-expanded',String(open));
+            if(focus)requestAnimationFrame(()=>{(open?returnBtn:cardHintBtn).focus({preventScroll:true});});
+          }
+          hintClose.addEventListener('click',()=>setHintOpen(false));
+          returnBtn.addEventListener('click',()=>setHintOpen(false));
+          hintBack.addEventListener('keydown',e=>{if(e.key==='Escape')setHintOpen(false);});
+          hintScene.append(front,hintBack);
+          setHintOpen(Boolean(tense.showHint),false);
+          grid.appendChild(hintScene);
+
         } else {
           const back = document.createElement('article');
           back.setAttribute('data-component-id', 'card-action');
