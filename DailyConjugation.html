@@ -164,8 +164,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
     }
   </style>
-  <script src="catalog.js"></script>
-  <script src="gallery-posters.js?v=artwork-cover"></script>
+  <script src="catalog.js?v=200"></script>
+  <script src="gallery-posters.js?v=movement-v2"></script>
   <script>window.VerboMobile = false;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
@@ -173,7 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
   <script src="progress.js?v=practice-rows"></script>
-  <script src="conjugation.js?v=practice-rows"></script>
+  <script src="conjugation.js?v=200"></script>
   <script src="interface.js?v=lesson-layout" defer></script>
   <link rel="stylesheet" href="lesson-layout.css?v=tablet">
 </head>
