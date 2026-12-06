@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
   <script src="catalog.js"></script>
-  <script src="gallery-posters.js?v=museums-v1"></script>
+  <script src="gallery-posters.js?v=movement-v2"></script>
   <script>window.VerboMobile = true;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
@@ -287,14 +287,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return;
       }
       let previous='';
-      filtered.sort((a,b)=>a.level.localeCompare(b.level)||a.artist.localeCompare(b.artist)||words.indexOf(a.verb)-words.indexOf(b.verb));
+      filtered.sort((a,b)=>a.level.localeCompare(b.level)||words.indexOf(a.verb)-words.indexOf(b.verb));
       filtered.forEach((item) => {
-        const key=item.level+'|'+item.artist;
+        const key=item.level;
         if(key!==previous){
           previous=key; const heading=document.createElement('div'); heading.style.cssText='grid-column:1/-1;padding:12px 0 4px';
-          const title=document.createElement('h2');title.className='font-display text-headline-lg';title.textContent=item.artist;
-          const meta=document.createElement('p');meta.className='font-label text-label-sm';const museum=window.VerboMuseumFor(item.verb);meta.textContent=item.level+' · '+(museum?.movement||'');
-          const artistVerbs=Verbo.catalog.filter(v=>window.VerboMuseumFor(v.word)?.artist===item.artist);const completed=artistVerbs.filter(v=>Verbo.tenseIds.every(t=>Verbo.cards(v.word)[t]?.unlocked)).length;
+          const title=document.createElement('h2');title.className='font-display text-headline-lg';title.textContent=window.VerboMuseumFor(item.verb)?.movement||item.level;
+          const meta=document.createElement('p');meta.className='font-label text-label-sm';const museum=window.VerboMuseumFor(item.verb);meta.textContent='Уровень '+item.level;
+          const artistVerbs=Verbo.catalog.filter(v=>v.level===item.level);const completed=artistVerbs.filter(v=>Verbo.tenseIds.every(t=>Verbo.cards(v.word)[t]?.unlocked)).length;
           const progress=document.createElement('p');progress.className='font-label text-label-sm';progress.textContent=completed+' / '+artistVerbs.length+' глаголов полностью открыто';heading.append(title,meta,progress);grid.append(heading);
         }
         const card = document.createElement('article');
