@@ -1,0 +1,3 @@
+# Verbiste-derived conjugation data
+
+The static dictionary in conjugation.js is adapted from Verbiste French conjugation templates and verb list, copyright (C) 2003–2016 Pierre Sarrazin. Data licensed GPL-2.0-or-later; see VERBISTE-COPYING. Source: https://github.com/gauthier-th/conjugation-fr (verbs-fr.json, conjugation-fr.json; original XML files also available there). The subset covers Verbo's catalog, expands template suffixes, adds compound tense agreement, and retains common accepted spelling variants. This notice concerns the derived data, not a declaration changing the license of unrelated Verbo files.
