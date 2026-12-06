@@ -94,7 +94,7 @@ window.Conjugation = (() => {
     const stem = word.slice(0, -2);
     const second = group === 'II';
     if (second) return [attach(stem, ['is', 'is', 'it', 'issons', 'issez', 'issent']), word, stem + 'i'];
-    const stressed = /^(préfér|espér)$/.test(stem) ? stem.replace(/é([^é]*)$/, 'è$1') : stem;
+    const stressed = /^(préfér|espér|allégu)$/.test(stem) ? stem.replace(/é([^é]*)$/, 'è$1') : stem;
     const nous = stem.endsWith('g') ? stem + 'e' : stem.replace(/c$/, 'ç');
     return [[stressed + 'e', stressed + 'es', stressed + 'e', nous + 'ons', stem + 'ez', stressed + 'ent'], word, stem + 'é'];
   }
@@ -146,35 +146,98 @@ window.Conjugation = (() => {
     }));
   }
 
+  // Endings are morphological suffixes, not complete answers. Null suffix means
+  // a wholly irregular form; the prompt deliberately withholds the answer.
+  const presentSpecial = {
+    être:['s','s','t','mes','tes','nt'],
+    avoir:['i','s','∅','ons','ez','nt'],
+    aller:['s','s','∅','ons','ez','nt'],
+    faire:['s','s','t','ons','tes','nt'],
+    pouvoir:['x','x','t','ons','ez','ent'],
+    vouloir:['x','x','t','ons','ez','ent'],
+    valoir:['x','x','t','ons','ez','ent'],
+    savoir:['s','s','t','ons','ez','ent'],
+    dire:['s','s','t','ons','tes','ent'],
+    vaincre:['s','s','∅','ons','ez','ent'],
+    convaincre:['s','s','∅','ons','ez','ent'],
+    prendre:['s','s','∅','ons','ez','ent'],
+    apprendre:['s','s','∅','ons','ez','ent'],
+    comprendre:['s','s','∅','ons','ez','ent'],
+    mettre:['s','s','∅','ons','ez','ent'],
+    permettre:['s','s','∅','ons','ez','ent'],
+    promettre:['s','s','∅','ons','ez','ent'],
+    remettre:['s','s','∅','ons','ez','ent'],
+    admettre:['s','s','∅','ons','ez','ent'],
+    coudre:['s','s','∅','ons','ez','ent'],
+    moudre:['s','s','∅','ons','ez','ent'],
+    rompre:['s','s','t','ons','ez','ent'],
+    ouvrir:['e','es','e','ons','ez','ent'],
+    découvrir:['e','es','e','ons','ez','ent'],
+    offrir:['e','es','e','ons','ez','ent'],
+    souffrir:['e','es','e','ons','ez','ent']
+  };
+  const presentNotes={
+    être:'Формы полностью нерегулярны; вспоминайте их по лицам.',
+    avoir:'Три разные основы; особые формы je, il и ils.',
+    aller:'Основы v-, all- и vont; три модели в одном глаголе.',
+    faire:'Особые формы vous и ils.',
+    dire:'Особая форма vous.',
+    pouvoir:'В единственном числе окончания -x, -x, -t.',
+    vouloir:'В единственном числе окончания -x, -x, -t.',
+    valoir:'В единственном числе окончания -x, -x, -t.',
+    ouvrir:'III группа, но окончания как у -er.',
+    découvrir:'III группа, но окончания как у -er.',
+    offrir:'III группа, но окончания как у -er.',
+    souffrir:'III группа, но окончания как у -er.',
+    prendre:'Смена основы: prend- / pren- / prenn-.',
+    apprendre:'Модель prendre: -prend- / -pren- / -prenn-.',
+    comprendre:'Модель prendre: -prend- / -pren- / -prenn-.',
+    acheter:'e → è в ударной основе.',
+    appeler:'Удвоение l в ударной основе.',
+    jeter:'Удвоение t в ударной основе.',
+    payer:'Допустимы i и y в ударной основе.',
+    essayer:'Допустимы i и y в ударной основе.',
+    envoyer:'y → i в ударной основе.',
+    préférer:'é → è в ударной основе.',
+    espérer:'é → è в ударной основе.',
+    protéger:'é → è; перед -ons сохраняется e после g.',
+    alléguer:'é → è в ударной основе.'
+  };
+  const e1=['e','es','e','ons','ez','ent'];
+  const e2=['is','is','it','issons','issez','issent'];
+  const sub=['e','es','e','ions','iez','ent'];
+  const fut=['ai','as','a','ons','ez','ont'];
+  const imperfect=['ais','ais','ait','ions','iez','aient'];
+  const dual=['sortir','retourner','passer','monter','descendre'];
   function hint(word, group, tense) {
-    const reflexive = word.startsWith('s’');
-    const infinitive = reflexive ? word.slice(2) : word;
-    const endings = list => list.map(ending => '-' + ending).join(', ') + '.';
-    if (tense === 0) {
-      if (group === 'I') return { rule: 'Уберите -er и добавьте окончания настоящего времени.', endings: endings(['e', 'es', 'e', 'ons', 'ez', 'ent']) };
-      if (group === 'II') return { rule: 'Уберите -ir и добавьте окончания настоящего времени. Во множественном числе появляется -iss-.', endings: endings(['is', 'is', 'it', 'issons', 'issez', 'issent']) };
-      return { rule: 'Глагол III группы может менять основу в зависимости от местоимения.', endings: 'У глаголов III группы нет единого набора окончаний.' };
+    const reflexive=/^(s’|se )/.test(word);
+    const infinitive=word.replace(/^(s’|se )/,'');
+    const data=irregular[infinitive];
+    const base=data?data[0].split(' '):regular(infinitive,group)[0];
+    const future=data?data[1]:infinitive;
+    const participle=data?data[2]:regular(infinitive,group)[2];
+    const r=(rule, chips, label='ОКОНЧАНИЯ')=>({rule, chips, label, endings:chips.join(' · ')});
+    const prefix=reflexive?'Возвратное местоимение + ': '';
+    const spelling=/(ger)$/.test(infinitive)?'Перед -ons сохраняйте e после g.':/cer$/.test(infinitive)?'Перед -ons: c → ç.':'';
+    if(tense===0){
+      let endings=presentSpecial[infinitive]||(group==='I'?e1:group==='II'?e2:['s','s',base[2].endsWith('t')?'t':base[2].endsWith('d')?'∅':'t','ons','ez','ent']);
+      const note=presentNotes[infinitive]||(group==='I'?spelling||'Основа инфинитива без -er.':group==='II'?'Во множественном числе -iss-.':'Сравните основы единственного и множественного числа.');
+      return r(prefix+note,endings.map(x=>x==='∅'?x:'-'+x));
     }
-    if (tense === 1) {
-      const auxiliary = reflexive || ['aller','venir','partir','sortir','arriver','rester','entrer','retourner','passer','monter','descendre','tomber','intervenir'].includes(infinitive) ? 'être' : 'avoir';
-      const suffix = group === 'I' ? '-é' : group === 'II' ? '-i' : '';
-      const rule = 'Спрягите вспомогательный глагол ' + auxiliary + ' в Présent и добавьте participe passé.';
-      let detail = suffix ? 'Окончание причастия: ' + suffix + '.' : 'Окончание причастия зависит от глагола.';
-      if (auxiliary === 'être') detail += ' Согласование с подлежащим: -e, -s или -es.';
-      return { rule, endings: detail };
+    if(tense===1){
+      const aux=reflexive||['aller','venir','partir','sortir','arriver','rester','entrer','retourner','passer','monter','descendre','tomber','intervenir'].includes(infinitive)?'être':'avoir';
+      const choices=dual.includes(infinitive)?'être / avoir':aux;
+      const suffix=group==='I'?'é':group==='II'?'i':(participle.match(/(?:u|is|it|ert|s|t|é|i)$/)||[''])[0];
+      return r(prefix+choices+' au présent + participe passé'+(aux==='être'?' · согласование рода и числа':''),[choices,suffix?'-'+suffix:'participe'],'ФОРМУЛА');
     }
-    if (tense === 2) {
-      const rule = infinitive === 'être'
-        ? 'Используйте особую основу Imparfait и добавьте окончания.'
-        : 'Возьмите основу формы nous в Présent без -ons и добавьте окончания.';
-      return { rule, endings: endings(imperfectEndings) };
+    if(tense===2)return r(prefix+(infinitive==='être'?'Особая основа ét-.':'Основа nous в Présent без -ons.'+(/ger$|cer$/.test(infinitive)?' Перед -ions / -iez обычное g / c.':'')),imperfect.map(x=>'-'+x));
+    if(tense===3||tense===4){
+      const regularStem=infinitive.endsWith('re')?infinitive.slice(0,-1):infinitive;
+      return r(prefix+(future!==regularStem?'Особая основа '+future+'-.':infinitive.endsWith('re')?'Инфинитив без конечного -e.':'Основа инфинитива.'),(tense===3?fut:imperfect).map(x=>'-'+x));
     }
-    if (tense === 3 || tense === 4) {
-      const rule = 'Возьмите основу будущего времени. Обычно это инфинитив; у глаголов на -re уберите финальную -e. У некоторых глаголов основа особая.';
-      return { rule, endings: endings(tense === 3 ? ['ai', 'as', 'a', 'ons', 'ez', 'ont'] : imperfectEndings) };
-    }
-    if (irregular[infinitive]?.[3]) return { rule: 'После que используйте Subjonctif. У этого глагола особые основы или окончания.', endings: 'Общий набор окончаний для этого глагола не подходит.' };
-    return { rule: 'После que обычно используйте основу формы ils в Présent без -ent. Для nous и vous возьмите основу формы nous без -ons.', endings: endings(['e', 'es', 'e', 'ions', 'iez', 'ent']) };
+    const specialSub={être:['s','s','t','ons','ez','ent'],avoir:['e','es','t','ons','ez','ent']};
+    const notes={être:'Особые основы soi- / soy-.',avoir:'Особые основы ai- / ay-.',aller:'Основы aill- / all-.',faire:'Особая основа fass-.',pouvoir:'Особая основа puiss-.',vouloir:'Основы veuill- / voul-.',savoir:'Особая основа sach-.',valoir:'Основы vaill- / val-.'};
+    return r(prefix+(notes[infinitive]||'Основа ils без -ent; для nous / vous — основа nous без -ons.'), (specialSub[infinitive]||sub).map(x=>'-'+x));
   }
 
   const normalize = value => value.normalize('NFC').toLocaleLowerCase('fr').trim()
