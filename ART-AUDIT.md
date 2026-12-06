@@ -1,0 +1,9 @@
+# Art collection audit
+
+Run from the repository with Python 3.10+:
+
+```sh
+python3 tools/audit_art.py --check-images
+```
+
+Produces `art-audit-output/art-audit.json` and `art-audit-output/art-collection.candidate.json`. The report counts actual returned candidates, assigned slots, missing slots, duplicate candidates and source errors. Without `--check-images`, image-link availability is unverified. The script does not replace the live collection or erase progress. Candidate assignments are keyed by verb and tense, but must be reviewed for visual duplicates, content, style and existing reward migration before activation. Metadata filtering alone is not a visual inspection. A failed source is recorded rather than interpreted as proof of absence.
