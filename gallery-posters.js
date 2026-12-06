@@ -2,20 +2,41 @@
 (() => {
   const plain = value => { const d = new DOMParser().parseFromString(value || '', 'text/html'); return d.body.textContent.trim(); };
   const get = async url => { const r = await fetch(url, {signal: AbortSignal.timeout(10000)}); if (!r.ok) throw Error(r.status); return r.json(); };
+  // Reject unknown media; a search category alone is not proof of painting.
+  const artNorm = s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const excludedArt = /\b(tapestr(?:y|ies)|gobelins?|gobelin|tapisserie|textile|woven|weaving|embroidery|needlework|carpet|rug|sculpture|statue|statuette|bronze|ceramic|porcelain|faience|pottery|engraving|etching|lithograph|woodcut|printmaking|gravure|estampe|photograph|photography|photo|drawing|dessin|sketch|esquisse|pencil|graphite|charcoal|fusain|crayon|furniture|decorative arts|frame|framed|detail|fragment|crop|cropped|reverse|verso|reproduction|replica|copy after)\b/i;
+  const paintingMedia = /\b(oil|huile|watercolou?r|aquarelle|tempera|gouache|pastel|acrylic|acrylique|encaustic|fresco|fresque|distemper|detrempe|egg tempera)\b/i;
+  const allowedPainting = (type,medium,title,file='') => {
+    const m=artNorm(medium), t=artNorm(type);
+    return t==='painting' && paintingMedia.test(m) && !excludedArt.test(artNorm([type,medium,title,file].join(' '))) && safeArtTitle(title);
+  };
+  const safeArtTitle = title=>!/\b(nude|naked|nu|nue|baigneuse|bather|toilette|massacre|execution|martyr|dead body|suicide|rape|battle|bataille|murder|crucifixion)\b/i.test(artNorm(title));
+  const commonsPainting = (page,m,title) => {
+    const value=k=>plain(m[k]?.value);
+    const medium=value('Medium')||value('Technique');
+    const type=value('ObjectType');
+    const categories=value('Categories');
+    // Explicit object type, or a painting technique in artwork metadata.
+    const paintingType=/^(painting|peinture|tableau|watercolor|watercolour|aquarelle|pastel|gouache|tempera)$/i.test(type.trim()) || (!type && paintingMedia.test(artNorm(medium)));
+    if(!paintingType || !allowedPainting('Painting',medium,title,page.title))return null;
+    if(excludedArt.test(artNorm(categories.replace(/Paintings by [^|]+/gi,''))))return null;
+    return medium;
+  };
   async function commons() {
     const p = new URLSearchParams({action:'query',generator:'search',gsrsearch:'filetype:bitmap deepcat:"Paintings by Claude Monet"',gsrnamespace:'6',gsrlimit:'50',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'500',format:'json',origin:'*'});
     const d = await get('https://commons.wikimedia.org/w/api.php?' + p);
     return Object.values(d.query?.pages || {}).flatMap(page => {
       const i = page.imageinfo?.[0], m = i?.extmetadata || {};
-      if (!i?.thumburl || !/^(Public domain|CC0|PDM)$/i.test(m.LicenseShortName?.value || '')) return [];
-      return [{image:i.thumburl,full:i.url,title:plain(m.ObjectName?.value || page.title.replace(/^File:/,'')),artist:plain(m.Artist?.value),source:'Wikimedia Commons',url:i.descriptionurl,license:'Public domain'}];
+      const title=plain(m.ObjectName?.value || page.title.replace(/^File:/,'')),medium=commonsPainting(page,m,title);
+      if (!i?.thumburl || !medium || !/^(Public domain|CC0|PDM)$/i.test(m.LicenseShortName?.value || '')) return [];
+      return [{image:i.thumburl,full:i.url,title,medium,artworkType:'Painting',artist:plain(m.Artist?.value),source:'Wikimedia Commons',url:i.descriptionurl,license:'Public domain'}];
     });
   }
   async function chicago() {
-    const p = new URLSearchParams({q:'Claude Monet',limit:'50',fields:'id,title,artist_display,image_id,is_public_domain,artwork_type_title,place_of_origin'});
+    const p = new URLSearchParams({q:'Claude Monet',limit:'50',fields:'id,title,artist_display,image_id,is_public_domain,artwork_type_title,medium_display,place_of_origin'});
     const d = await get('https://api.artic.edu/api/v1/artworks/search?' + p);
     const iiif = d.config?.iiif_url || 'https://www.artic.edu/iiif/2';
-    return (d.data || []).filter(a=>a.is_public_domain && a.image_id && /^painting$/i.test(a.artwork_type_title || '') && /France|French|Monet/i.test([a.place_of_origin,a.artist_display].join(' '))).map(a=>({image:iiif+'/'+a.image_id+'/full/843,/0/default.jpg',full:iiif+'/'+a.image_id+'/full/full/0/default.jpg',title:a.title,artist:a.artist_display,source:'Art Institute of Chicago',url:'https://www.artic.edu/artworks/'+a.id,license:'CC0'}));
+    return (d.data || []).filter(a=>a.is_public_domain && a.image_id && allowedPainting(a.artwork_type_title,a.medium_display,a.title) && /France|French|Monet/i.test([a.place_of_origin,a.artist_display].join(' '))).map(a=>({image:iiif+'/'+a.image_id+'/full/843,/0/default.jpg',full:iiif+'/'+a.image_id+'/full/full/0/default.jpg',title:a.title,medium:a.medium_display,artworkType:'Painting',artist:a.artist_display,source:'Art Institute of Chicago',url:'https://www.artic.edu/artworks/'+a.id,license:'CC0'}));
   }
   window.VerboPosterPool = (async () => {
     const results = await Promise.allSettled([commons(),chicago()]);
@@ -35,31 +56,32 @@
   }
   window.VerboMuseumFor=word=>assignments.get(word);
   window.VerboMuseums=museums;
-  let fixed={};
-  const catalogReady=get('./art-collection.json').then(data=>{fixed=data.works||{};return fixed;}).catch(()=>({}));
+  let fixed={},fixedByKey={};
+  const catalogReady=get('./art-collection.json').then(data=>{fixed=data.works||{};fixedByKey=data.byKey||{};return fixed;}).catch(()=>({}));
   // A fixed catalog takes priority; absent entries remain pending, never assigned to another artist.
   const cache=new Map();
   const safeTitle=t=>!/(\bnude\b|\bnaked\b|\bnu\b|\bnue\b|\bbaigneuse|\bbather|\btoilette|\bmassacre|\bexecution|\bmartyr|\bdead body)/i.test(t||'');
   async function artistPool(artist){
-    const p=new URLSearchParams({q:artist,limit:'100',fields:'id,title,artist_title,artist_display,image_id,is_public_domain,artwork_type_title,date_display'});
+    const p=new URLSearchParams({q:artist,limit:'100',fields:'id,title,artist_title,artist_display,image_id,is_public_domain,artwork_type_title,medium_display,date_display'});
     const d=await get('https://api.artic.edu/api/v1/artworks/search?'+p);
     const iiif=d.config?.iiif_url||'https://www.artic.edu/iiif/2';
-    return (d.data||[]).filter(a=>a.is_public_domain&&a.image_id&&normalize(a.artist_title)===normalize(artist)&&a.artwork_type_title==='Painting'&&safeTitle(a.title)).map(a=>({image:iiif+'/'+a.image_id+'/full/843,/0/default.jpg',full:iiif+'/'+a.image_id+'/full/full/0/default.jpg',title:a.title,artist,year:a.date_display,source:'Art Institute of Chicago',url:'https://www.artic.edu/artworks/'+a.id,license:'CC0'}));
+    return (d.data||[]).filter(a=>a.is_public_domain&&a.image_id&&normalize(a.artist_title)===normalize(artist)&&allowedPainting(a.artwork_type_title,a.medium_display,a.title)).map(a=>({image:iiif+'/'+a.image_id+'/full/843,/0/default.jpg',full:iiif+'/'+a.image_id+'/full/full/0/default.jpg',title:a.title,medium:a.medium_display,artworkType:'Painting',artist,year:a.date_display,source:'Art Institute of Chicago',url:'https://www.artic.edu/artworks/'+a.id,license:'CC0'}));
   }
   async function artistCommons(artist){
     const p=new URLSearchParams({action:'query',generator:'search',gsrsearch:'filetype:bitmap deepcat:"Paintings by '+artist+'"',gsrnamespace:'6',gsrlimit:'50',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'800',format:'json',origin:'*'});
     const d=await get('https://commons.wikimedia.org/w/api.php?'+p);
     return Object.values(d.query?.pages||{}).flatMap(page=>{
       const i=page.imageinfo?.[0],m=i?.extmetadata||{},creator=plain(m.Artist?.value),title=plain(m.ObjectName?.value||page.title.replace(/^File:/,''));
-      if(!i?.thumburl||! /^(Public domain|CC0|PDM)$/i.test(m.LicenseShortName?.value||'')||!normalize(creator).includes(normalize(artist))||!safeTitle(title))return [];
-      return [{image:i.thumburl,full:i.url,title,artist,year:plain(m.DateTimeOriginal?.value),source:'Wikimedia Commons',url:i.descriptionurl,license:'Public domain'}];
+      const medium=commonsPainting(page,m,title);
+      if(!medium||!i?.thumburl||! /^(Public domain|CC0|PDM)$/i.test(m.LicenseShortName?.value||'')||!normalize(creator).includes(normalize(artist))||!safeTitle(title))return [];
+      return [{image:i.thumburl,full:i.url,title,medium,artworkType:'Painting',artist,year:plain(m.DateTimeOriginal?.value),source:'Wikimedia Commons',url:i.descriptionurl,license:'Public domain'}];
     });
   }
   async function getArtist(artist){
     if(cache.has(artist))return cache.get(artist);
     const promise=(async()=>{
-      const key='verbo-artist-v2:'+artist;
-      try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(saved)&&saved.length)return saved;}catch{}
+      const key='verbo-artist-paintings-v3:'+artist;
+      try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(saved)&&saved.length)return saved.filter(p=>allowedPainting(p.artworkType,p.medium,p.title));}catch{}
       const results=await Promise.allSettled([artistPool(artist),artistCommons(artist)]);
       const seen=new Set(),works=[];
       for(const result of results)if(result.status==='fulfilled')for(const p of result.value.sort((a,b)=>a.url.localeCompare(b.url))){
@@ -75,8 +97,8 @@
   async function getLevel(m){
     if(levelCache.has(m.level))return levelCache.get(m.level);
     const promise=(async()=>{
-      const key='verbo-level-art-v1:'+m.level;
-      try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(saved)&&saved.length)return saved;}catch{}
+      const key='verbo-level-paintings-v3:'+m.level;
+      try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(saved)&&saved.length)return saved.filter(p=>allowedPainting(p.artworkType,p.medium,p.title));}catch{}
       const results=await Promise.allSettled(m.artists.map(getArtist));
       const lists=results.map(r=>r.status==='fulfilled'?r.value:[]);
       const works=[],seen=new Set();
@@ -90,7 +112,8 @@
   }
   window.VerboPaintingFor=key=>{
     const [word,id]=String(key).split('|'),m=assignments.get(word),i=tenseIds.indexOf(id);
-    return m&&i>=0?fixed[m.level]?.[m.offset+i]||null:null;
+    const p=fixedByKey[key]||(m&&i>=0?fixed[m.level]?.[m.offset+i]:null);
+    return p&&allowedPainting(p.artworkType,p.medium,p.title)?p:null;
   };
   window.VerboResolvePainting=async key=>{
     await catalogReady;

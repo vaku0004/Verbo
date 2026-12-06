@@ -11,6 +11,17 @@ def norm(s):
 def plain(s): return html.unescape(re.sub(r'<[^>]+>',' ',str(s or ''))).strip()
 def safe(s):
     return not re.search(r'\b(nude|naked|nu|nue|baigneuse|bather|toilette|massacre|execution|martyr|dead body|suicide|viol|rape|battle|bataille|murder|crucifixion)\b',norm(s),re.I)
+EXCLUDED_ART = re.compile(r'\b(tapestr(?:y|ies)|gobelins?|gobelin|tapisserie|textile|woven|weaving|embroidery|needlework|carpet|rug|sculpture|statue|statuette|bronze|ceramic|porcelain|faience|pottery|engraving|etching|lithograph|woodcut|printmaking|gravure|estampe|photograph|photography|photo|drawing|dessin|sketch|esquisse|pencil|graphite|charcoal|fusain|crayon|furniture|decorative arts|frame|framed|detail|fragment|crop|cropped|reverse|verso|reproduction|replica|copy after)\b',re.I)
+PAINTING_MEDIA = re.compile(r'\b(oil|huile|watercolou?r|aquarelle|tempera|gouache|pastel|acrylic|acrylique|encaustic|fresco|fresque|distemper|detrempe|egg tempera)\b',re.I)
+def allowed_painting(kind, medium, title, filename=''):
+    return norm(kind)=='painting' and bool(PAINTING_MEDIA.search(norm(medium))) and not EXCLUDED_ART.search(norm(' '.join(str(x or '') for x in (kind,medium,title,filename)))) and safe(title)
+def commons_painting(value,title,filename):
+    medium=value('Medium') or value('Technique')
+    kind=value('ObjectType')
+    if not (norm(kind) in ('painting','peinture','tableau','watercolor','watercolour','aquarelle','pastel','gouache','tempera') or (not kind and PAINTING_MEDIA.search(norm(medium)))):return None
+    if not allowed_painting('Painting',medium,title,filename):return None
+    if EXCLUDED_ART.search(norm(re.sub(r'Paintings by [^|]+','',value('Categories'),flags=re.I))):return None
+    return medium
 def get(url,params):
     req=urllib.request.Request(url+'?'+urllib.parse.urlencode(params),headers={'User-Agent':UA,'Accept':'application/json'})
     for attempt in range(3):
@@ -23,12 +34,12 @@ def chicago(artist,errors):
     out=[]
     for page in range(1,11):
         try:
-            d=get('https://api.artic.edu/api/v1/artworks/search',{'q':artist,'limit':100,'page':page,'fields':'id,title,artist_title,artist_display,image_id,is_public_domain,artwork_type_title,date_display,date_start,date_end'})
+            d=get('https://api.artic.edu/api/v1/artworks/search',{'q':artist,'limit':100,'page':page,'fields':'id,title,artist_title,artist_display,image_id,is_public_domain,artwork_type_title,medium_display,date_display,date_start,date_end'})
         except Exception as e:errors.append(str(e));break
         for a in d.get('data',[]):
-            if not(a.get('is_public_domain') and a.get('image_id') and norm(a.get('artist_title'))==norm(artist) and a.get('artwork_type_title')=='Painting' and safe(a.get('title'))):continue
+            if not(a.get('is_public_domain') and a.get('image_id') and norm(a.get('artist_title'))==norm(artist) and allowed_painting(a.get('artwork_type_title'),a.get('medium_display'),a.get('title'))):continue
             image=d.get('config',{}).get('iiif_url','https://www.artic.edu/iiif/2')+'/'+a['image_id']
-            out.append(dict(image=image+'/full/843,/0/default.jpg',full=image+'/full/full/0/default.jpg',title=a['title'],artist=artist,year=a.get('date_display'),source='Art Institute of Chicago',url='https://www.artic.edu/artworks/'+str(a['id']),license='CC0',identity='aic:'+str(a['id'])))
+            out.append(dict(image=image+'/full/843,/0/default.jpg',full=image+'/full/full/0/default.jpg',title=a['title'],medium=a.get('medium_display'),artworkType='Painting',artist=artist,year=a.get('date_display'),source='Art Institute of Chicago',url='https://www.artic.edu/artworks/'+str(a['id']),license='CC0',identity='aic:'+str(a['id'])))
         if page>=d.get('pagination',{}).get('total_pages',1):break
     return out
 def commons(artist,errors):
@@ -41,8 +52,9 @@ def commons(artist,errors):
             i=(p.get('imageinfo') or [{}])[0];m=i.get('extmetadata',{})
             value=lambda k:plain(m.get(k,{}).get('value',''))
             title=value('ObjectName') or p.get('title','').removeprefix('File:')
-            if not(i.get('thumburl') and i.get('width',0)>=800 and i.get('height',0)>=500 and norm(artist) in norm(value('Artist')) and value('LicenseShortName') in ('Public domain','CC0','PDM') and safe(title)):continue
-            out.append(dict(image=i['thumburl'],full=i['url'],title=title,artist=artist,year=value('DateTimeOriginal'),source='Wikimedia Commons',url=i['descriptionurl'],license=value('LicenseShortName'),identity='commons:'+str(p['pageid']),sha1=i.get('sha1'),width=i['width'],height=i['height']))
+            medium=commons_painting(value,title,p.get('title',''))
+            if not(medium and i.get('thumburl') and i.get('width',0)>=800 and i.get('height',0)>=500 and norm(artist) in norm(value('Artist')) and value('LicenseShortName') in ('Public domain','CC0','PDM') and safe(title)):continue
+            out.append(dict(image=i['thumburl'],full=i['url'],title=title,medium=medium,artworkType='Painting',artist=artist,year=value('DateTimeOriginal'),source='Wikimedia Commons',url=i['descriptionurl'],license=value('LicenseShortName'),identity='commons:'+str(p['pageid']),sha1=i.get('sha1'),width=i['width'],height=i['height']))
         cont=d.get('continue',{})
         if not cont:break
         time.sleep(.2)
