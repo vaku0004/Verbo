@@ -11,3 +11,7 @@ Produces `art-audit-output/art-audit.json` and `art-audit-output/art-collection.
 ## Painting-only policy
 
 Only records with explicit painting technique (oil, watercolor, tempera, gouache, pastel, acrylic, encaustic or fresco) pass. Unknown media, tapestries, sculptures, prints, drawings, photographs, framed views, fragments and other excluded metadata are rejected. Commons requires artwork medium metadata, not merely a search category. These conservative rules can exclude valid paintings with incomplete metadata; visual inspection is still needed.
+
+## GitHub Actions
+
+The Museum collection audit workflow runs on its initial push (if enabled), or manually from Actions → Museum collection audit → Run workflow. It queries AIC, Commons and The Met and targets 20% extra per level. Results are in the job summary and downloadable museum-audit artifact. It never commits candidates to production. The expanded artist list is provisional and requires review of individual paintings and dates. Sources with errors and pagination limits are reported. Rijksmuseum and NGA are not yet integrated.

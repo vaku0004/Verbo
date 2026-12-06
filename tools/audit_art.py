@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build a candidate fixed Verbo art catalog and audit; never overwrites live data."""
-import argparse, concurrent.futures, html, json, pathlib, re, time, unicodedata, urllib.request, urllib.parse
+import math, argparse, concurrent.futures, html, json, pathlib, re, time, unicodedata, urllib.request, urllib.parse
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 LEVELS=json.loads((ROOT/'art-audit-levels.json').read_text())
 CATALOG=json.loads(re.search(r'window\.VerboCatalog = (\[[\s\S]*?\]);',(ROOT/'catalog.js').read_text()).group(1))
@@ -59,8 +59,20 @@ def commons(artist,errors):
         if not cont:break
         time.sleep(.2)
     return out
+def met(artist,errors):
+    out=[]
+    try:
+        d=get('https://collectionapi.metmuseum.org/public/collection/v1/search',{'q':artist,'artistOrCulture':'true','hasImages':'true','isHighlight':'false'})
+    except Exception as e:errors.append('Met search: '+str(e));return out
+    for oid in (d.get('objectIDs') or [])[:300]:
+        try:
+            a=get('https://collectionapi.metmuseum.org/public/collection/v1/objects/'+str(oid),{})
+        except Exception as e:errors.append('Met object '+str(oid)+': '+str(e));continue
+        if not (a.get('isPublicDomain') and a.get('primaryImageSmall') and norm(a.get('artistDisplayName'))==norm(artist) and allowed_painting(a.get('objectName'),a.get('medium'),a.get('title'))):continue
+        out.append(dict(image=a['primaryImageSmall'],full=a.get('primaryImage') or a['primaryImageSmall'],title=a['title'],medium=a['medium'],artworkType='Painting',artist=artist,year=a.get('objectDate'),source='The Metropolitan Museum of Art',url=a['objectURL'],license='CC0',identity='met:'+str(oid)))
+    return out
 def collect(artist):
-    errors=[];works=chicago(artist,errors)+commons(artist,errors)
+    errors=[];works=chicago(artist,errors)+commons(artist,errors)+met(artist,errors)
     return artist,works,errors
 def check_image(p):
     try:
@@ -69,12 +81,12 @@ def check_image(p):
             return r.status==200 and r.headers.get('Content-Type','').startswith('image/')
     except Exception:return False
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--check-images',action='store_true');ap.add_argument('--output',default='art-audit-output');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--check-images',action='store_true');ap.add_argument('--output',default='art-audit-output');ap.add_argument('--reserve',type=float,default=0.20);args=ap.parse_args()
     out=ROOT/args.output;out.mkdir(parents=True,exist_ok=True)
     artists=list(dict.fromkeys(a for _,_,names in LEVELS for a in names))
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(collect,artists))
     works={a:w for a,w,e in results}; errors={a:e for a,w,e in results if e}
-    seen_id=set();seen_title=set();seen_hash=set();assignments={};report={};duplicates=0;broken=0
+    seen_id=set();seen_title=set();seen_hash=set();assignments={};reserve_works={};report={};duplicates=0;broken=0
     for level,movement,names in LEVELS:
         slots=[v['word']+'|'+t for v in CATALOG if v['level']==level for t in IDS]
         candidates=[]
@@ -84,6 +96,7 @@ def main():
             for p in pools:
                 if i<len(p):candidates.append(p[i])
         accepted=[]
+        target=math.ceil(len(slots)*(1+args.reserve))
         for p in candidates:
             k=norm(p['artist'])+'|'+norm(p['title']);h=p.get('sha1')
             if p['identity'] in seen_id or k in seen_title or (h and h in seen_hash):duplicates+=1;continue
@@ -91,11 +104,12 @@ def main():
             seen_id.add(p['identity']);seen_title.add(k)
             if h:seen_hash.add(h)
             accepted.append(dict(p,level=level,movement=movement))
-            if len(accepted)==len(slots):break
-        assignments.update(zip(slots,accepted))
-        report[level]={'required':len(slots),'assigned':len(accepted),'missing':len(slots)-len(accepted),'candidates':len(candidates)}
-    result={'levels':report,'required':len(CATALOG)*len(IDS),'assigned':len(assignments),'missing':len(CATALOG)*len(IDS)-len(assignments),'duplicate_candidates_rejected':duplicates,'unavailable_image_candidates_rejected':broken if args.check_images else None,'image_links_checked':args.check_images,'source_errors':errors,'limitations':['Artist classification is a proxy, not individual art-historical review.','Normalized artist/title, source IDs and available Commons SHA1 detect exact and some metadata duplicates; visual duplicates across differently titled or cropped images require additional review.','Title screening is preliminary, not visual content review.','Chicago original image dimensions are not verified by this script.','Candidate mappings may differ from existing locally cached rewards; do not deploy without migration review.']}
-    (out/'art-collection.candidate.json').write_text(json.dumps({'schema':2,'byKey':assignments},ensure_ascii=False,indent=2))
+            if len(accepted)>=target:break
+        assignments.update(zip(slots,accepted[:len(slots)]))
+        reserve_works[level]=accepted[len(slots):]
+        report[level]={'required':len(slots),'target_with_reserve':target,'assigned':min(len(slots),len(accepted)),'missing':max(0,len(slots)-len(accepted)),'reserve_found':len(reserve_works[level]),'reserve_shortfall':max(0,target-len(accepted)),'candidates':len(candidates)}
+    result={'levels':report,'required':len(CATALOG)*len(IDS),'assigned':len(assignments),'missing':len(CATALOG)*len(IDS)-len(assignments),'reserve_target':sum(x['target_with_reserve']-x['required'] for x in report.values()),'reserve_found':sum(map(len,reserve_works.values())),'duplicate_candidates_rejected':duplicates,'unavailable_image_candidates_rejected':broken if args.check_images else None,'image_links_checked':args.check_images,'source_errors':errors,'limitations':['Artist classification is a proxy, not individual art-historical review.','Normalized artist/title, source IDs and available Commons SHA1 detect exact and some metadata duplicates; visual duplicates across differently titled or cropped images require additional review.','Title screening is preliminary, not visual content review.','Chicago and Met original image dimensions are not verified by this script.','Expanded artist list is provisional; individual dates and movements require review.','API pagination caps mean shortfalls are lower bounds on collected inventory, not proof of total scarcity.','Candidate mappings may differ from existing locally cached rewards; do not deploy without migration review.']}
+    (out/'art-collection.candidate.json').write_text(json.dumps({'schema':2,'byKey':assignments,'reserve':reserve_works},ensure_ascii=False,indent=2))
     (out/'art-audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()

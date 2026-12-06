@@ -1,0 +1,43 @@
+name: Museum collection audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/art-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: museum-collection-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect and check paintings
+        run: python3 tools/audit_art.py --check-images --reserve 0.20
+      - name: Write audit summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          p=pathlib.Path('art-audit-output/art-audit.json')
+          if not p.exists():
+              print('Audit report unavailable. See job logs.')
+              raise SystemExit(0)
+          r=json.loads(p.read_text())
+          print('|Level|Required|Assigned|Missing|Reserve|Reserve shortfall|')
+          print('|---|---:|---:|---:|---:|---:|')
+          for level,x in r['levels'].items():
+              print('|'+level+'|'+'|'.join(str(x[k]) for k in ('required','assigned','missing','reserve_found','reserve_shortfall'))+'|')
+          print('Source errors: '+str(len(r['source_errors'])))
+          print('Candidate only; visual review required. Live collection unchanged.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: museum-audit
+          path: art-audit-output/
+          if-no-files-found: warn
