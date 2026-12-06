@@ -1,28 +1,10 @@
 {
-  "status": "not_run",
-  "required": 2100,
-  "verified": null,
-  "levels": {
-    "A1": {
-      "required": 420,
-      "verified": null
-    },
-    "A2": {
-      "required": 490,
-      "verified": null
-    },
-    "B1": {
-      "required": 490,
-      "verified": null
-    },
-    "B2": {
-      "required": 420,
-      "verified": null
-    },
-    "C1": {
-      "required": 280,
-      "verified": null
-    }
+  "status": "awaiting_v2_run",
+  "previous": {
+    "assigned": 0,
+    "candidates": 213,
+    "reason": "HEAD check rejected all; Met v1 search retired"
   },
-  "reason": "No live museum API results obtained in the current execution environment."
+  "required": 2100,
+  "reserve": 420
 }

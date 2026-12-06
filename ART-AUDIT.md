@@ -15,3 +15,7 @@ Only records with explicit painting technique (oil, watercolor, tempera, gouache
 ## GitHub Actions
 
 The Museum collection audit workflow runs on its initial push (if enabled), or manually from Actions → Museum collection audit → Run workflow. It queries AIC, Commons and The Met and targets 20% extra per level. Results are in the job summary and downloadable museum-audit artifact. It never commits candidates to production. The expanded artist list is provisional and requires review of individual paintings and dates. Sources with errors and pagination limits are reported. Rijksmuseum and NGA are not yet integrated.
+
+## Audit v2
+
+Uses Met v1.1 search with pagination, NGA bulk open-access primary-image CSV data, and GET + Pillow decoding instead of HEAD. Reports actual decoded image dimensions, pixel digests, source counts, and failure reasons. An incomplete collection exits with status 2; report and candidate artifacts still upload. Exact normalized pixel hashes do not prove absence of near duplicates. NGA attribution matching and strict media rules remain conservative; no automatic activation.

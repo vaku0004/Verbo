@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/art-audit.yml'
+      - 'tools/audit_art.py'
+      - 'art-audit-levels.json'
 permissions:
   contents: read
 concurrency:
@@ -16,6 +18,8 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+      - name: Install image decoder
+        run: python3 -m pip install Pillow
       - name: Collect and check paintings
         run: python3 tools/audit_art.py --check-images --reserve 0.20
       - name: Write audit summary
@@ -32,6 +36,9 @@ jobs:
           print('|---|---:|---:|---:|---:|---:|')
           for level,x in r['levels'].items():
               print('|'+level+'|'+'|'.join(str(x[k]) for k in ('required','assigned','missing','reserve_found','reserve_shortfall'))+'|')
+          print('Result: '+r.get('status','unknown'))
+          print('Sources: '+str(r.get('source_candidate_counts',{})))
+          print('Image errors: '+str(r.get('image_error_counts',{})))
           print('Source errors: '+str(len(r['source_errors'])))
           print('Candidate only; visual review required. Live collection unchanged.')
           PY
