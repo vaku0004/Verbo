@@ -5,6 +5,7 @@ window.Verbo = (() => {
   const groupNames = ['I', 'II', 'III'];
   const levels = ['A1', 'A2', 'B1', 'B2', 'C1'];
   const unlockPercent = 80;
+  const retryDelay = 24 * 60 * 60 * 1000;
   const groupOrder = level => level === 'A1' ? ['III', 'I', 'II'] : groupNames;
   const curriculum = levels.flatMap(level => groupOrder(level).flatMap(group =>
     catalog.filter(verb => verb.level === level && verb.group === group)));
@@ -38,6 +39,15 @@ window.Verbo = (() => {
     date.setDate(date.getDate() - offset);
     return day(date);
   }
+  function rowRetryAt(row) {
+    if (row?.correct !== false) return 0;
+    if (Number.isFinite(row.retryAt)) return row.retryAt;
+
+    // Older errors only stored a calendar date.
+    const nextDay = new Date(row.day + 'T00:00:00');
+    nextDay.setDate(nextDay.getDate() + 1);
+    return nextDay.getTime() || 0;
+  }
   function record(word, tenseId, correct, checkedRows) {
     const data = progress();
     const verb = data[word] || {};
@@ -48,12 +58,18 @@ window.Verbo = (() => {
     let rows = card.rows;
     let hadErrors = card.hadErrors ?? (card.attempts > 0 && !card.solved);
     if (checkedRows) {
-      rows = checkedRows.map((row, index) => {
+      const now = Date.now();
+      const accepted = checkedRows.map((row, index) => {
         const previous = card.rows?.[index];
-        if (previous?.correct || !row) return previous ?? null;
-        return { ...row, day: today };
+        return row && !previous?.correct && rowRetryAt(previous) <= now ? row : null;
       });
-      hadErrors ||= checkedRows.some(row => row && !row.correct);
+      if (!accepted.some(Boolean)) return saved;
+
+      rows = accepted.map((row, index) => {
+        if (!row) return card.rows?.[index] ?? null;
+        return { ...row, day: today, ...(row.correct ? {} : { retryAt: now + retryDelay }) };
+      });
+      hadErrors ||= accepted.some(row => row && !row.correct);
       correct = rows.every(row => row?.correct);
     } else {
       hadErrors ||= !correct;
@@ -95,19 +111,19 @@ window.Verbo = (() => {
     write(key, memory);
     return updated;
   }
-  function restoreForms(forms, card, today = day()) {
+  function restoreForms(forms, card, now = Date.now()) {
     return forms.map((form, index) => {
       const saved = card?.rows?.[index];
       if (saved?.correct) return { ...form, value: saved.value, review: saved };
       if (card?.solved) return { ...form, value: form.answer, review: { correct: true } };
-      if (saved?.day === today) return { ...form, value: saved.value, review: saved };
+      if (rowRetryAt(saved) > now) return { ...form, value: saved.value, review: saved };
       return { ...form, value: '', review: null };
     });
   }
-  function expireErrors(forms, today = day()) {
+  function expireErrors(forms, now = Date.now()) {
     let changed = false;
     forms.forEach(form => {
-      if (form.review && !form.review.correct && form.review.day !== today) {
+      if (form.review?.correct === false && rowRetryAt(form.review) <= now) {
         form.value = '';
         form.review = null;
         changed = true;
@@ -116,9 +132,12 @@ window.Verbo = (() => {
     return changed;
   }
   function reviewWords() {
-    const today = day();
+    const now = Date.now();
     return Object.entries(progress()).filter(([word, verb]) => entry(word) &&
-      Object.values(verb).some(card => !card.solved && card.rows?.some(row => row && !row.correct && row.day < today))
+      Object.values(verb).some(card => {
+        const practice = card.retry || card;
+        return !practice.solved && practice.rows?.some(row => row?.correct === false && rowRetryAt(row) <= now);
+      })
     ).map(([word]) => word);
   }
   const cards = word => progress()[word] || {};
@@ -233,7 +252,7 @@ window.Verbo = (() => {
         href: link('lesson', word) };
     });
   }
-  return { archive, cards, catalog, allCatalog, day, entry, groupNames, link, names, record, requestedWord, roadmapCards, restoreForms, expireErrors, reviewWords,
+  return { archive, cards, catalog, allCatalog, day, entry, groupNames, link, names, record, requestedWord, roadmapCards, restoreForms, expireErrors, rowRetryAt, reviewWords,
     setSetting, settings, startDaily, stats, status, streak, todaysVerb, tenseIds,
     levels, unlockPercent, groupOrder, levelProgress, unlockedLevels, canPractice, practiceVerbs, nextVerb, retryCard };
 })();

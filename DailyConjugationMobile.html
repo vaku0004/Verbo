@@ -163,11 +163,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const alternate = window.VerboRoutes["lesson"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
-  <script src="progress.js?v=level-gates-v1"></script>
+  <script src="progress.js?v=row-cooldown-v1"></script>
+  <script src="lesson-input.js?v=1"></script>
   <script src="conjugation.js?v=300-v1"></script>
   <script src="interface.js?v=lesson-layout" defer></script>
   <link rel="stylesheet" href="lesson-layout.css?v=shared-sizing-v4">
-<link rel="stylesheet" href="cards.css?v=shared-sizing-v5">
+<link rel="stylesheet" href="cards.css?v=lesson-input-v6">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="lesson-shell lesson-shell--mobile flex flex-col mx-auto">
@@ -531,14 +532,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
 
-    window.addEventListener('focus', () => {
-      const changed = getCurrentTenses().map(tense => Verbo.expireErrors(tense.forms)).some(Boolean);
-      if (changed) renderCards();
-      else renderReviewLinks();
-    });
+    const updateCooldowns = VerboLessonInput.watchCooldowns(getCurrentTenses, renderCards, renderReviewLinks);
 
     function renderCards() {
-      getCurrentTenses().forEach(tense => Verbo.expireErrors(tense.forms));
+      updateCooldowns();
       renderReviewLinks();
       grid.innerHTML = '';
       getCurrentTenses().forEach((tense) => {
@@ -583,55 +580,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const formBody = document.createElement('div');
           formBody.className = 'flex flex-col gap-gutter-sm';
 
-          {
-            tense.forms.forEach(item => {
-              const row = document.createElement('label');
-              row.setAttribute('data-component-id', 'input-field-text');
-              row.setAttribute('data-component-type', 'input-field');
-              row.setAttribute('data-component-variant', 'text');
-
-              const isRight = item.review?.correct === true;
-              const isWrong = item.review?.correct === false;
-
-              row.className = `flex items-center gap-gutter-sm border-b pb-gutter-xs ${
-                isWrong ? 'border-light-error' : isRight ? 'border-success' : 'border-light-outline-variant focus-within:border-light-primary'
-              }`;
-
-              const pronounSpan = document.createElement('span');
-              pronounSpan.setAttribute('data-design-text-token', 'label-sm');
-              pronounSpan.className = `font-label text-label-sm shrink-0 w-24 ${isWrong ? 'text-light-error' : 'text-light-on-surface-variant'}`;
-              pronounSpan.textContent = item.pronoun;
-
-              const input = document.createElement('input');
-              input.type = 'text';
-              input.value = item.value;
-              input.placeholder = '…';
-              input.setAttribute('aria-label', tense.name + ' · ' + item.pronoun);
-              input.readOnly = isRight;
-              if (isWrong) input.setAttribute('aria-invalid', 'true');
-              input.autocomplete = 'off';
-              input.spellcheck = false;
-              input.className = `w-full min-w-0 bg-transparent border-0 p-0 font-body text-body-md focus:ring-0 ${
-                isWrong ? 'text-light-error' : isRight ? 'text-success font-semibold' : 'text-light-on-surface placeholder:text-light-on-surface-variant'
-              }`;
-              input.addEventListener('input', () => {
-                item.value = input.value;
-                if (!item.review) return;
-                item.review = null;
-                input.removeAttribute('aria-invalid');
-                input.classList.remove('text-light-error');
-                input.classList.add('text-light-on-surface');
-                row.classList.remove('border-light-error');
-                row.classList.add('border-light-outline-variant', 'focus-within:border-light-primary');
-                pronounSpan.classList.remove('text-light-error');
-                pronounSpan.classList.add('text-light-on-surface-variant');
-              });
-
-              row.appendChild(pronounSpan);
-              row.appendChild(input);
-              formBody.appendChild(row);
-            });
-          }
+          tense.forms.forEach((item, index) => {
+            formBody.appendChild(VerboLessonInput.renderFormRow(item, tense, index));
+          });
 
           const footer = document.createElement('footer');
           footer.className = 'pt-gutter-xs';
@@ -643,11 +594,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             btn.setAttribute('data-component-variant', 'primary');
             btn.type = 'button';
             btn.className = 'w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary';
-            btn.innerHTML = `<span data-design-text-token="label-lg" class="font-label text-label-lg">Проверить</span>`;
+            btn.disabled = tense.forms.every(form => form.review);
+            btn.classList.add('disabled:opacity-50', 'disabled:cursor-not-allowed');
+            btn.textContent = btn.disabled ? 'Попытки пока закрыты' : 'Проверить';
             btn.addEventListener('click', () => {
-              Verbo.expireErrors(tense.forms);
               const checkedRows = tense.forms.map(form => {
-                if (form.review?.correct || !form.value.trim()) return null;
+                if (form.review || !form.value.trim()) return null;
                 return { value: form.value.trim(), correct: Conjugation.matches(form) };
               });
               if (!checkedRows.some(Boolean)) {
@@ -667,7 +619,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 note.hidden = false;
               }
               const restored = Verbo.restoreForms(tense.forms, result.retry || result);
-              tense.forms = tense.forms.map((form, i) => (checkedRows[i] || restored[i].review?.correct) ? restored[i] : form);
+              tense.forms = tense.forms.map((form, i) => (checkedRows[i] || restored[i].review) ? restored[i] : form);
               tense.locked = result.solved && !result.retry;
               tense.solved = result.solved;
               tense.unlocked = result.unlocked;
