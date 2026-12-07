@@ -3,6 +3,11 @@ window.Verbo = (() => {
   const tenseIds = ['present', 'passe', 'imparfait', 'futur', 'conditionnel', 'subjonctif'];
   const names = ['Présent', 'Passé composé', 'Imparfait', 'Futur simple', 'Conditionnel', 'Subjonctif'];
   const groupNames = ['I', 'II', 'III'];
+  const levels = ['A1', 'A2', 'B1', 'B2', 'C1'];
+  const unlockPercent = 80;
+  const groupOrder = level => level === 'A1' ? ['III', 'I', 'II'] : groupNames;
+  const curriculum = levels.flatMap(level => groupOrder(level).flatMap(group =>
+    catalog.filter(verb => verb.level === level && verb.group === group)));
   const key = 'verbo:progress:v1';
   const settingsKey = 'verbo:settings:v1';
   const allCatalog = [...catalog, ...(window.VerboLegacyCatalog||[])];
@@ -37,7 +42,9 @@ window.Verbo = (() => {
     const data = progress();
     const verb = data[word] || {};
     const today = day();
-    const card = verb[tenseId] || { first: today, unlocked: false, attempts: 0 };
+    const saved = verb[tenseId] || { first: today, unlocked: false, attempts: 0 };
+    if (!canPractice(word)) return saved;
+    const card = saved.retry || saved;
     let rows = card.rows;
     let hadErrors = card.hadErrors ?? (card.attempts > 0 && !card.solved);
     if (checkedRows) {
@@ -62,9 +69,31 @@ window.Verbo = (() => {
       last: today,
       days: [...new Set([...(card.days || []), today])],
     };
-    memory = { ...data, [word]: { ...verb, [tenseId]: result } };
+    let updated = result;
+    if (saved.retry) {
+      const { retry, ...previous } = saved;
+      updated = {
+        ...previous,
+        attempts: previous.attempts + 1,
+        last: today,
+        days: [...new Set([...(previous.days || []), today])],
+        unlocked: result.unlocked,
+        ...(result.unlocked ? { rows: result.rows } : {}),
+        ...(result.solved ? {} : { retry: result }),
+      };
+    }
+    memory = { ...data, [word]: { ...verb, [tenseId]: updated } };
     write(key, memory);
-    return result;
+    return updated;
+  }
+  function retryCard(word, tenseId) {
+    const data = progress();
+    const card = data[word]?.[tenseId];
+    if (!canPractice(word) || !card?.solved || card.unlocked || card.retry) return null;
+    const updated = { ...card, retry: { first: day(), unlocked: false, attempts: 0 } };
+    memory = { ...data, [word]: { ...data[word], [tenseId]: updated } };
+    write(key, memory);
+    return updated;
   }
   function restoreForms(forms, card, today = day()) {
     return forms.map((form, index) => {
@@ -99,18 +128,53 @@ window.Verbo = (() => {
     const open = results.filter(card => card.unlocked).length;
     return { solved, open, state: solved === 6 ? 'done' : results.length ? 'progress' : 'ahead' };
   }
+  function levelProgress(level, data = progress()) {
+    const words = curriculum.filter(verb => verb.level === level);
+    const total = words.length * tenseIds.length;
+    const open = words.reduce((count, verb) =>
+      count + tenseIds.filter(id => data[verb.word]?.[id]?.unlocked).length, 0);
+    return { open, total, required: Math.ceil(total * unlockPercent / 100),
+      percent: total ? Math.floor(100 * open / total) : 0 };
+  }
+  function unlockedLevels() {
+    const data = progress();
+    const firstLocked = levels.findIndex(level => {
+      const result = levelProgress(level, data);
+      return result.open < result.required;
+    });
+    return firstLocked === -1 ? levels : levels.slice(0, firstLocked + 1);
+  }
+  function canPractice(word) {
+    const verb = entry(word);
+    return Boolean(verb && unlockedLevels().includes(verb.level));
+  }
+  function practiceVerbs() {
+    const available = unlockedLevels();
+    return curriculum.filter(verb => available.includes(verb.level));
+  }
+  function suggestVerb(words, data) {
+    return words.find(verb => tenseIds.some(id => !data[verb.word]?.[id]?.solved))
+      || words.find(verb => tenseIds.some(id => !data[verb.word]?.[id]?.unlocked))
+      || words[0];
+  }
+  function nextVerb(level) {
+    const words = practiceVerbs().filter(verb => !level || verb.level === level);
+    return suggestVerb(words, progress())?.word;
+  }
   function todaysVerb() {
     const data = progress();
-    const order = ['être', 'avoir', 'parler', 'aller', 'faire', 'finir', ...catalog.map(verb => verb.word)];
-    const targetLevel = settings().level || 'C1';
-    const levels = ['A1', 'A2', 'B1', 'B2', 'C1'];
-    const withinTarget = order.filter(word => levels.indexOf(entry(word).level) <= levels.indexOf(targetLevel));
+    const target = Math.max(0, levels.indexOf(settings().level || 'C1'));
+    const words = practiceVerbs().filter(verb => levels.indexOf(verb.level) <= target);
+    const suggested = suggestVerb(words, data);
     const active = settings().daily;
-    if (active?.day === day() && entry(active.word)) return active.word;
-    return withinTarget.find(word => !data[word]) || withinTarget.find(word => status(word).solved < 6) || withinTarget[0];
+    const pinned = active?.day === day() && words.find(verb => verb.word === active.word);
+    if (pinned && pinned.level === suggested.level && pinned.group === suggested.group
+      && tenseIds.some(id => !data[pinned.word]?.[id]?.solved)) return pinned.word;
+    return suggested.word;
   }
   function startDaily(word) {
-    if (word === todaysVerb() && settings().daily?.day !== day()) setSetting('daily', { day: day(), word });
+    const active = settings().daily;
+    if (word === todaysVerb() && (active?.day !== day() || active.word !== word)) setSetting('daily', { day: day(), word });
   }
   const requestedWord = () => entry(new URLSearchParams(location.search).get('verb'))?.word;
   function link(page, word) {
@@ -155,7 +219,10 @@ window.Verbo = (() => {
   }
   function roadmapCards(template) {
     const today = todaysVerb();
-    const words = [...new Set([today, ...archive().map(item => item.verb), ...template.map(item => item.verb)])].slice(0, 12);
+    const { level, group } = entry(today);
+    const groupWords = curriculum.filter(verb => verb.level === level && verb.group === group).map(verb => verb.word);
+    const current = groupWords.indexOf(today);
+    const words = [...groupWords.slice(current), ...groupWords.slice(0, current)].slice(0, 12);
     return words.map((word, i) => {
       const result = status(word);
       const data = entry(word);
@@ -167,5 +234,6 @@ window.Verbo = (() => {
     });
   }
   return { archive, cards, catalog, allCatalog, day, entry, groupNames, link, names, record, requestedWord, roadmapCards, restoreForms, expireErrors, reviewWords,
-    setSetting, settings, startDaily, stats, status, streak, todaysVerb, tenseIds };
+    setSetting, settings, startDaily, stats, status, streak, todaysVerb, tenseIds,
+    levels, unlockPercent, groupOrder, levelProgress, unlockedLevels, canPractice, practiceVerbs, nextVerb, retryCard };
 })();

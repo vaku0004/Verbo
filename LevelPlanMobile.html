@@ -162,7 +162,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const alternate = window.VerboRoutes["plan"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
-  <script src="progress.js?v=300-v1"></script>
+  <script src="progress.js?v=level-gates-v1"></script>
   <script src="conjugation.js?v=300-v1"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css?v=shared-sizing-v4">
@@ -231,11 +231,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="w-full h-2.5 rounded-full bg-light-surface-dim overflow-hidden flex">
-          <div id="bar-done" class="h-full bg-light-primary transition-all duration-300" style="width: 60%"></div>
-          <div id="bar-progress" class="h-full bg-light-secondary transition-all duration-300" style="width: 15%"></div>
+          <div id="bar-done" class="h-full bg-light-primary transition-all duration-300" style="width: 0%"></div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Фильтр слов по статусу">
+        <p id="level-unlock-note" class="font-label text-label-sm text-light-on-surface-variant" aria-live="polite"></p>
+        <div id="group-tabs" class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Группа спряжения"></div>
+        <div id="group-filters" class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Фильтр слов по статусу">
           <button type="button" data-status-filter="all" class="status-filter-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change">
             <span data-design-text-token="label-sm" id="filter-all-label" class="font-label text-label-sm">Все</span>
           </button>
@@ -546,9 +547,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.querySelectorAll('[data-verbo-plan-done]').forEach(node => { node.textContent = totalDone + ' / ' + Verbo.catalog.length + (node.dataset.verboPlanDone || ''); });
     document.querySelectorAll('[data-verbo-plan-left]').forEach(node => { node.textContent = String(Verbo.catalog.length - totalDone) + (node.dataset.verboPlanLeft || ''); });
     let currentLevel = Verbo.entry(Verbo.todaysVerb()).level;
+    let currentGroup = Verbo.entry(Verbo.nextVerb(currentLevel)).group;
     let statusFilter = 'all';
     const roadmapGrid = document.getElementById('roadmap-grid');
     const groupsGrid = document.getElementById('groups-grid');
+    const groupTabs = document.getElementById('group-tabs');
+    const groupFilters = document.getElementById('group-filters');
     const statusFilterBtns = document.querySelectorAll('.status-filter-btn');
 
     statusFilterBtns.forEach((btn) => {
@@ -568,18 +572,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const data = LEVEL_DATA[currentLevel];
 
       roadmapGrid.innerHTML = '';
-      const levels = ['A1', 'A2', 'B1', 'B2', 'C1'];
+      const levels = Verbo.levels;
+      const available = Verbo.unlockedLevels();
       const r = 18;
       const circ = 2 * Math.PI * r;
 
       levels.forEach((lvl) => {
         const d = LEVEL_DATA[lvl];
-        const doneLen = (d.done / d.total) * circ;
-        const progLen = (d.inProgress / d.total) * circ;
+        const cards = Verbo.levelProgress(lvl);
+        const doneLen = (cards.open / cards.total) * circ;
+        const locked = !available.includes(lvl);
+        const pct = cards.percent;
         const isCurrent = lvl === currentLevel;
 
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.setAttribute('aria-pressed', String(isCurrent));
+        btn.setAttribute('aria-label', lvl + (locked ? ' · Закрыт' : ' · ' + pct + '% открыто'));
         btn.className = isCurrent
           ? 'p-gutter-xs rounded-md border-2 border-light-primary bg-light-surface flex flex-col items-center gap-gutter-xs'
           : 'p-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col items-center gap-gutter-xs';
@@ -588,15 +597,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="relative w-11 h-11 flex items-center justify-center">
             <svg viewBox="0 0 48 48" class="w-11 h-11 -rotate-90" aria-hidden="true">
               <circle cx="24" cy="24" r="${r}" fill="none" stroke="currentColor" stroke-width="5" class="text-light-surface-dim" />
-              <circle cx="24" cy="24" r="${r}" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="${circ}" stroke-dashoffset="${circ - (doneLen + progLen)}" class="text-light-secondary" />
               <circle cx="24" cy="24" r="${r}" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="${circ}" stroke-dashoffset="${circ - doneLen}" class="text-light-primary" />
             </svg>
             <span data-design-text-token="label-sm" class="absolute font-label text-label-sm text-light-primary">${lvl}</span>
           </div>
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${d.done}/${d.total}</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${locked ? 'Закрыт' : pct + '%'}</span>
         `;
         btn.addEventListener('click', () => {
           currentLevel = lvl;
+          currentGroup = Verbo.entry(Verbo.nextVerb(lvl))?.group || Verbo.groupOrder(lvl)[0];
           renderPlan();
         });
         roadmapGrid.appendChild(btn);
@@ -604,81 +613,120 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       document.getElementById('selected-level-title').textContent = data.title;
       document.getElementById('selected-level-desc').textContent = data.desc;
-      document.getElementById('filter-all-label').textContent = `Все (${data.total})`;
-      document.getElementById('filter-done-label').textContent = `Выученные (${data.done})`;
-      document.getElementById('filter-progress-label').textContent = `В процессе (${data.inProgress})`;
-      document.getElementById('filter-ahead-label').textContent = `Неосвоенные (${data.ahead})`;
-      const next = data.groups.flatMap(group => group.verbs).find(verb => verb.word === Verbo.todaysVerb())
-        || data.groups.flatMap(group => group.verbs).find(verb => verb.state !== 'done');
+      const cards = Verbo.levelProgress(currentLevel);
+      const nextLevel = levels[levels.indexOf(currentLevel) + 1];
+      const prerequisite = available.at(-1);
+      const needed = Verbo.levelProgress(prerequisite);
+      const locked = !available.includes(currentLevel);
+      const note = document.getElementById('level-unlock-note');
+      const progressText = cards.open + ' / ' + cards.total + ' карточек открыто (' + cards.percent + '%).';
+      const threshold = Verbo.unlockPercent + '%';
+      if (locked) {
+        note.textContent = currentLevel + ' закрыт. Откройте ' + threshold + ' карточек на ' + prerequisite
+          + ' (' + needed.open + ' / ' + needed.required + ' для перехода).';
+      } else if (nextLevel && !available.includes(nextLevel)) {
+        note.textContent = progressText + ' Для ' + nextLevel + ' откройте ещё ' + (cards.required - cards.open) + ' карточек, чтобы набрать ' + threshold + '.';
+      } else {
+        note.textContent = progressText + (nextLevel ? ' Уровень ' + nextLevel + ' открыт.' : '');
+      }
+      document.getElementById('bar-done').style.width = cards.percent + '%';
+
       const action = document.getElementById('cta-label');
-      action.textContent = next ? 'Тренировать «' + next.word + '»' : 'Тренировка дня';
-      action.closest('a').href = Verbo.link('lesson', next?.word);
-      document.getElementById('bar-done').style.width = `${(data.done / data.total) * 100}%`;
-      document.getElementById('bar-progress').style.width = `${(data.inProgress / data.total) * 100}%`;
+      const next = Verbo.nextVerb(locked ? prerequisite : currentLevel);
+      action.textContent = 'Тренировать «' + next + '»';
+      action.closest('a').href = Verbo.link('lesson', next);
 
-      groupsGrid.innerHTML = '';
-      data.groups.forEach((group) => {
-        const filteredVerbs = statusFilter === 'all'
-          ? group.verbs
-          : group.verbs.filter(v => v.state === statusFilter);
+      groupsGrid.replaceChildren();
+      groupTabs.replaceChildren();
+      groupFilters.style.display = locked ? 'none' : '';
+      if (locked) return;
 
-        const doneCount = group.verbs.filter(v => v.state === 'done').length;
-
-        const card = document.createElement('article');
-        card.setAttribute('data-component-id', 'card-outlined');
-        card.setAttribute('data-component-type', 'card');
-        card.setAttribute('data-component-variant', 'outlined');
-        card.className = 'flex flex-col p-gutter-md verbo-arch-card border border-light-outline-variant bg-light-surface-container-lowest gap-gutter-sm';
-
-        const header = document.createElement('header');
-        header.className = 'pt-gutter-sm pb-gutter-xs border-b border-light-outline-variant flex items-baseline justify-between gap-gutter-sm';
-        header.innerHTML = `
-          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">${group.title}</h3>
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${doneCount} / ${group.verbs.length}</span>
-        `;
-
-        const list = document.createElement('div');
-        list.className = 'flex flex-col divide-y divide-light-outline-variant';
-
-        if (filteredVerbs.length === 0) {
-          const empty = document.createElement('p');
-          empty.setAttribute('data-design-text-token', 'body-md');
-          empty.className = 'py-gutter-sm font-body text-body-md text-light-on-surface-variant';
-          empty.textContent = 'Нет слов в этой категории';
-          list.appendChild(empty);
-        } else {
-          filteredVerbs.forEach((v) => {
-            const el = document.createElement('a');
-            el.href = v.href;
-            el.className = 'py-gutter-sm flex items-center justify-between gap-gutter-sm';
-            const dotColor = v.state === 'done'
-              ? 'bg-success'
-              : v.state === 'progress'
-                ? 'bg-light-secondary'
-                : 'bg-light-surface-dim';
-            const statusColor = v.state === 'done'
-              ? 'text-success'
-              : v.state === 'progress'
-                ? 'text-light-secondary'
-                : 'text-light-on-surface-variant';
-            el.innerHTML = `
-              <span class="inline-flex items-center gap-gutter-xs">
-                <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>
-                <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">${v.word}</span>
-              </span>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm ${statusColor} tabular-nums">${v.status}</span>
-            `;
-            list.appendChild(el);
-          });
-        }
-
-        card.appendChild(header);
-        card.appendChild(list);
-        groupsGrid.appendChild(card);
+      const groups = Verbo.groupOrder(currentLevel).map(name => data.groups[Verbo.groupNames.indexOf(name)]);
+      groups.forEach(group => {
+        const tab = document.createElement('button');
+        const selected = group === data.groups[Verbo.groupNames.indexOf(currentGroup)];
+        tab.type = 'button';
+        tab.className = 'px-gutter-sm py-gutter-xs rounded-full border font-label text-label-sm '
+          + (selected ? 'bg-light-primary text-light-on-primary border-light-primary' : 'border-light-outline-variant');
+        tab.textContent = group.title;
+        tab.setAttribute('aria-pressed', String(selected));
+        tab.addEventListener('click', () => {
+          currentGroup = Verbo.groupNames[data.groups.indexOf(group)];
+          renderPlan();
+          groupTabs.querySelector('[aria-pressed="true"]').focus();
+        });
+        groupTabs.appendChild(tab);
       });
+
+      const group = data.groups[Verbo.groupNames.indexOf(currentGroup)];
+      const counts = { done: 0, progress: 0, ahead: 0 };
+      group.verbs.forEach(verb => { counts[verb.state]++; });
+      document.getElementById('filter-all-label').textContent = 'Все (' + group.verbs.length + ')';
+      document.getElementById('filter-done-label').textContent = 'Выученные (' + counts.done + ')';
+      document.getElementById('filter-progress-label').textContent = 'В процессе (' + counts.progress + ')';
+      document.getElementById('filter-ahead-label').textContent = 'Неосвоенные (' + counts.ahead + ')';
+
+      const filteredVerbs = statusFilter === 'all'
+        ? group.verbs
+        : group.verbs.filter(v => v.state === statusFilter);
+
+      const doneCount = group.verbs.filter(v => v.state === 'done').length;
+
+      const card = document.createElement('article');
+      card.setAttribute('data-component-id', 'card-outlined');
+      card.setAttribute('data-component-type', 'card');
+      card.setAttribute('data-component-variant', 'outlined');
+      card.className = 'flex flex-col p-gutter-md verbo-arch-card border border-light-outline-variant bg-light-surface-container-lowest gap-gutter-sm';
+
+      const header = document.createElement('header');
+      header.className = 'pt-gutter-sm pb-gutter-xs border-b border-light-outline-variant flex items-baseline justify-between gap-gutter-sm';
+      header.innerHTML = `
+        <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">${group.title}</h3>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${doneCount} / ${group.verbs.length}</span>
+      `;
+
+      const list = document.createElement('div');
+      list.className = 'flex flex-col divide-y divide-light-outline-variant';
+
+      if (filteredVerbs.length === 0) {
+        const empty = document.createElement('p');
+        empty.setAttribute('data-design-text-token', 'body-md');
+        empty.className = 'py-gutter-sm font-body text-body-md text-light-on-surface-variant';
+        empty.textContent = 'Нет слов в этой категории';
+        list.appendChild(empty);
+      } else {
+        filteredVerbs.forEach((v) => {
+          const el = document.createElement('a');
+          el.href = v.href;
+          el.className = 'py-gutter-sm flex items-center justify-between gap-gutter-sm';
+          const dotColor = v.state === 'done'
+            ? 'bg-success'
+            : v.state === 'progress'
+              ? 'bg-light-secondary'
+              : 'bg-light-surface-dim';
+          const statusColor = v.state === 'done'
+            ? 'text-success'
+            : v.state === 'progress'
+              ? 'text-light-secondary'
+              : 'text-light-on-surface-variant';
+          el.innerHTML = `
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>
+              <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">${v.word}</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm ${statusColor} tabular-nums">${v.status}</span>
+          `;
+          list.appendChild(el);
+        });
+      }
+
+      card.appendChild(header);
+      card.appendChild(list);
+      groupsGrid.appendChild(card);
     }
 
     renderPlan();
+    window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
   </script>
 
 

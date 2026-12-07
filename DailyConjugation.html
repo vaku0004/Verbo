@@ -163,7 +163,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const alternate = window.VerboRoutes["lesson"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
-  <script src="progress.js?v=300-v1"></script>
+  <script src="progress.js?v=level-gates-v1"></script>
   <script src="conjugation.js?v=300-v1"></script>
   <script src="interface.js?v=lesson-layout" defer></script>
   <link rel="stylesheet" href="lesson-layout.css?v=shared-sizing-v4">
@@ -222,11 +222,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <main class="flex-1 flex flex-col">
       <section class="lesson-hero relative flex flex-col items-center justify-center text-center">
       <!-- Mid-height Left/Right Verb Switcher Arrows -->
-      <button type="button" id="prev-verb-btn" aria-label="Предыдущий глагол" class="hidden md:inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change absolute left-0 top-1/2 -translate-y-1/2 z-20">
+      <button type="button" id="prev-verb-btn" aria-label="Предыдущий глагол" class="disabled:opacity-40 disabled:cursor-not-allowed hidden md:inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change absolute left-0 top-1/2 -translate-y-1/2 z-20">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_left</span>
       </button>
 
-      <button type="button" id="next-verb-btn" aria-label="Следующий глагол" class="hidden md:inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change absolute right-0 top-1/2 -translate-y-1/2 z-20">
+      <button type="button" id="next-verb-btn" aria-label="Следующий глагол" class="disabled:opacity-40 disabled:cursor-not-allowed hidden md:inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change absolute right-0 top-1/2 -translate-y-1/2 z-20">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_right</span>
       </button>
         <!-- Left vertical studio timestamp -->
@@ -262,6 +262,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <!-- Expandable Word Translation Panel -->
+        <p id="lesson-level-note" class="font-label text-label-sm text-light-on-surface-variant" role="status" hidden></p>
         <nav id="lesson-review-links" aria-label="Повторение ошибок" class="font-label text-label-sm" hidden></nav>
         <div id="translation-panel" class="hidden w-full max-w-xl text-left p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-xs">
@@ -512,15 +513,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const result = Verbo.cards(item.word)[tense.id];
           const hint = Conjugation.hint(item.word, item.group, index);
           return {
-            ...tense, forms: Verbo.restoreForms(forms[index], result), solved: Boolean(result?.solved),
+            ...tense, forms: Verbo.restoreForms(forms[index], result?.retry || result), solved: Boolean(result?.solved),
             unlocked: Boolean(result?.unlocked), flipped: Boolean(result?.unlocked),
-            locked: Boolean(result?.solved), showHint: false,
+            locked: Boolean(result?.solved && !result.retry), showHint: false,
             hintRule: hint.rule, hintEndings: hint.endings, hintChips: hint.chips, hintLabel: hint.label
           };
         })
       };
     }));
-    const initialWord = Verbo.requestedWord() || Verbo.todaysVerb();
+    const requested = Verbo.requestedWord();
+    const blockedLevel = requested && !Verbo.canPractice(requested) ? Verbo.entry(requested).level : null;
+    const initialWord = blockedLevel ? Verbo.todaysVerb() : requested || Verbo.todaysVerb();
+    if (blockedLevel) {
+      const note = document.getElementById('lesson-level-note');
+      note.textContent = 'Уровень ' + blockedLevel + ' закрыт. Для перехода откройте 80% карточек предыдущего уровня.';
+      note.hidden = false;
+      const url = new URL(location.href);
+      url.searchParams.delete('verb');
+      history.replaceState(null, '', url);
+    }
     Verbo.startDaily(initialWord);
     let verbIndex = VERBS.findIndex(verb => verb.word === initialWord);
     let gameScore = 0;
@@ -598,8 +609,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       window.location.href = Verbo.link('game', VERBS[verbIndex].word);
     });
 
+    function adjacentVerb(delta) {
+      const current = VERBS[verbIndex].word;
+      const words = Verbo.practiceVerbs();
+      const index = words.findIndex(verb => verb.word === current);
+      if (index === -1) return delta > 0 ? Verbo.nextVerb(Verbo.entry(current).level) : undefined;
+      return words[index + delta]?.word;
+    }
+
     function switchVerb(delta) {
-      verbIndex = (verbIndex + delta + VERBS.length) % VERBS.length;
+      const word = adjacentVerb(delta);
+      if (!word) return;
+      verbIndex = VERBS.findIndex(verb => verb.word === word);
+      document.getElementById('lesson-level-note').hidden = true;
       history.replaceState(null, '', Verbo.link('lesson', VERBS[verbIndex].word));
       translationPanel.classList.add('hidden');
       gamePanel.classList.add('hidden');
@@ -612,6 +634,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     nextVerbBtn.addEventListener('click', () => switchVerb(1));
 
     function updateCounter() {
+      prevVerbBtn.disabled = !adjacentVerb(-1);
+      nextVerbBtn.disabled = !adjacentVerb(1);
       const unlockedCount = getCurrentTenses().filter(t => t.unlocked).length;
       progressCounter.textContent = `${unlockedCount} / 6 ОТКРЫТО`;
       const allUnlocked = getCurrentTenses().every(t => t.solved);
@@ -630,7 +654,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function renderReviewLinks() {
       const group = document.getElementById('lesson-review-links');
       const current = VERBS[verbIndex].word;
-      const due = Verbo.reviewWords().filter(word => word !== current);
+      const due = Verbo.reviewWords().filter(word => word !== current && Verbo.canPractice(word));
       group.replaceChildren();
       group.hidden = !due.length;
       if (!due.length) return;
@@ -785,10 +809,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 btn.textContent = 'Введите ответ';
                 return;
               }
+              const previousLevel = Verbo.unlockedLevels().at(-1);
               const result = Verbo.record(VERBS[verbIndex].word, tense.id, false, checkedRows);
-              const restored = Verbo.restoreForms(tense.forms, result);
+              const availableLevel = Verbo.unlockedLevels().at(-1);
+              if (availableLevel !== previousLevel) {
+                const note = document.getElementById('lesson-level-note');
+                const plan = document.createElement('a');
+                plan.href = Verbo.link('plan');
+                plan.className = 'underline underline-offset-4';
+                plan.textContent = 'Открыть план';
+                note.replaceChildren('Уровень ' + availableLevel + ' открыт. ', plan);
+                note.hidden = false;
+              }
+              const restored = Verbo.restoreForms(tense.forms, result.retry || result);
               tense.forms = tense.forms.map((form, i) => (checkedRows[i] || restored[i].review?.correct) ? restored[i] : form);
-              tense.locked = result.solved;
+              tense.locked = result.solved && !result.retry;
               tense.solved = result.solved;
               tense.unlocked = result.unlocked;
               tense.flipped = result.unlocked;
@@ -810,11 +845,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             });
             footer.appendChild(btn);
           } else {
-            const span = document.createElement('span');
-            span.setAttribute('data-design-text-token', 'label-sm');
-            span.className = 'font-label text-label-sm text-light-error';
-            span.textContent = 'Решено · иллюстрация закрыта';
-            footer.appendChild(span);
+            const retry = document.createElement('button');
+            retry.type = 'button';
+            retry.className = 'w-full px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant font-label text-label-sm';
+            retry.textContent = 'Повторить для открытия картины';
+            retry.addEventListener('click', () => {
+              const result = Verbo.retryCard(VERBS[verbIndex].word, tense.id);
+              if (!result) return;
+              tense.forms = Verbo.restoreForms(tense.forms, result.retry);
+              tense.locked = false;
+              renderCards();
+            });
+            footer.appendChild(retry);
           }
 
           front.appendChild(header);
