@@ -8,7 +8,11 @@ HOSTS={'images.nga.gov','api.nga.gov','www.nga.gov','images.metmuseum.org','coll
 LICENSES={'cc0','public domain','pdm'}
 def trusted(url):
     u=urllib.parse.urlparse(url or '')
-    return u.scheme=='https' and u.hostname in HOSTS and not u.username and not u.password
+    if u.scheme != 'https' or u.username or u.password:
+        return False
+    if u.hostname == 'thumb.wikimedia.org':
+        return u.path.startswith('/wikipedia/commons/thumb/')
+    return u.hostname in HOSTS
 class SafeRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         if not trusted(newurl):raise ValueError('unapproved redirect host')
@@ -20,7 +24,7 @@ def pixel(im):
 def load(p):
     url=p['image']
     if not trusted(url):raise ValueError('unapproved host')
-    req=urllib.request.Request(url,headers={'User-Agent':UA,'Accept':'image/jpeg,image/png,image/webp,image/*'})
+    req=urllib.request.Request(url,headers={'User-Agent':UA,'Accept':'image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8'})
     for attempt in range(3):
         try:
             with opener.open(req,timeout=35) as r:
@@ -72,7 +76,10 @@ def main():
     rows=[(k,p,False) for k,p in data['byKey'].items() if p['level']==args.level]+[(f'reserve:{args.level}:{i+1:03}',p,True) for i,p in enumerate(data['reserve'][args.level])]
     prior={}
     if args.reuse:
-        prior={p['identity']:p for p in json.loads((args.reuse/'manifest.json').read_text())['byKey'].values()}
+        manifest = json.loads((args.reuse / 'manifest.json').read_text())
+        cached_works = list(manifest['byKey'].values())
+        cached_works.extend(manifest.get('reserve', {}).get(args.level, []))
+        prior = {p['identity']: p for p in cached_works}
     works={};reserve={};seen=set();pixels=set();errors=[];sources=collections.Counter();reused=0;blocked=set()
     for key,p,is_reserve in rows:
         ident=p.get('identity','');host=urllib.parse.urlparse(p.get('image','')).hostname

@@ -1,6 +1,11 @@
 name: French static collection build
 on:
   workflow_dispatch:
+    inputs:
+      reuse_run_id:
+        description: Run ID with existing french-static level artifacts
+        required: false
+        default: '47728236295'
   push:
     branches: [main]
     paths:
@@ -26,8 +31,8 @@ jobs:
           path: audit-input
       - uses: actions/download-artifact@v4
         with:
-          name: static-art-collection
-          run-id: 47682756657
+          pattern: french-static-*
+          run-id: ${{ inputs.reuse_run_id || '47728236295' }}
           github-token: ${{ github.token }}
           path: previous-static
       - run: python3 -m pip install Pillow
@@ -36,7 +41,7 @@ jobs:
         id: build_a1
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level A1 --reuse previous-static --output french-static/A1
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level A1 --reuse previous-static/french-static-A1 --output french-static/A1
       - name: Save A1 files and review sheets
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -49,7 +54,7 @@ jobs:
         id: build_a2
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level A2 --reuse previous-static --output french-static/A2
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level A2 --reuse previous-static/french-static-A2 --output french-static/A2
       - name: Save A2 files and review sheets
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -62,7 +67,7 @@ jobs:
         id: build_b1
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level B1 --reuse previous-static --output french-static/B1
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level B1 --reuse previous-static/french-static-B1 --output french-static/B1
       - name: Save B1 files and review sheets
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -75,7 +80,7 @@ jobs:
         id: build_b2
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level B2 --reuse previous-static --output french-static/B2
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level B2 --reuse previous-static/french-static-B2 --output french-static/B2
       - name: Save B2 files and review sheets
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -88,7 +93,7 @@ jobs:
         id: build_c1
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level C1 --reuse previous-static --output french-static/C1
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level C1 --reuse previous-static/french-static-C1 --output french-static/C1
       - name: Save C1 files and review sheets
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
