@@ -168,7 +168,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="conjugation.js?v=300-v1"></script>
   <script src="interface.js?v=lesson-layout" defer></script>
   <link rel="stylesheet" href="lesson-layout.css?v=shared-sizing-v4">
-<link rel="stylesheet" href="cards.css?v=lesson-buttons-v8">
+<link rel="stylesheet" href="cards.css?v=lesson-fold-v9">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="lesson-shell lesson-shell--desktop flex flex-col mx-auto">
@@ -893,8 +893,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           flipBackBtn.setAttribute('data-component-type', 'button');
           flipBackBtn.setAttribute('data-component-variant', 'secondary');
           flipBackBtn.type = 'button';
-          flipBackBtn.className = 'verbo-show-forms inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full';
-          flipBackBtn.innerHTML = `<span data-design-text-token="label-sm" class="font-label text-label-sm">Показать формы</span>`;
+          flipBackBtn.className = 'verbo-flip-corner';
+          flipBackBtn.setAttribute('aria-label', 'Показать формы');
+          flipBackBtn.title = 'Показать формы';
           flipBackBtn.addEventListener('click', () => {
             tense.flipped = false;
             renderCards();

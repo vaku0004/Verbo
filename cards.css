@@ -150,14 +150,30 @@ html { scrollbar-gutter: stable; }
 .verbo-art-footer > .verbo-art-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:4px;min-width:0;}
 .verbo-art-heading > div{min-width:0;}
 .verbo-art-footer > button{min-height:26px;}
-.verbo-art-footer > .verbo-show-forms {
+.verbo-art-footer > .verbo-flip-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
   background: transparent;
-  color: #fff;
-  border: 1px solid currentColor;
+  cursor: pointer;
 }
-.verbo-show-forms:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+.verbo-flip-corner::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.verbo-flip-corner:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
 }
 .verbo-credit-link{position:relative;display:inline-flex;flex:0 0 20px;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid #a6a6a6;border-radius:50%;color:white;font:12px/1 "Source Code Pro",monospace;text-decoration:none!important;}
 .verbo-credit-tip{display:none;position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;max-width:145px;padding:7px 9px;background:#fff;color:#1c1b1b;border-radius:6px;box-shadow:0 2px 12px #0003;font:12px/1.35 Commissioner,sans-serif;white-space:normal;overflow-wrap:anywhere;z-index:20;text-align:left;}
