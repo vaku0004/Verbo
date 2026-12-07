@@ -297,7 +297,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       {
         verb: 'avoir',
         meta: 'ЗАКОНЧЕН · 6/6',
-        sub: 'A1 · III группа',
         completed: true,
         image: 'illustration-1.jpg',
         alt: 'Иллюстрация глагола avoir',
@@ -306,7 +305,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       {
         verb: 'parler',
         meta: 'ЗАКОНЧЕН · 6/6',
-        sub: 'A1 · I группа (-er)',
         completed: true,
         image: 'illustration-3.jpg',
         alt: 'Иллюстрация глагола parler',
@@ -315,7 +313,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       {
         verb: 'être',
         meta: 'СЕГОДНЯ · 1/6',
-        sub: 'A1 · III группа',
         completed: false,
         image: 'illustration-2.jpg',
         alt: 'Иллюстрация глагола être',
@@ -324,7 +321,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       {
         verb: 'aller',
         meta: 'НЕ ЗАКОНЧЕН · 5/6',
-        sub: 'A1 · III группа',
         completed: false,
         image: 'illustration-4.jpg',
         alt: 'Иллюстрация глагола aller',
@@ -333,7 +329,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       {
         verb: 'faire',
         meta: 'НЕ ЗАКОНЧЕН · 4/6',
-        sub: 'A1 · III группа',
         completed: false,
         image: 'illustration-5.jpg',
         alt: 'Иллюстрация глагола faire',
@@ -342,7 +337,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       {
         verb: 'finir',
         meta: 'В ОЧЕРЕДИ · 0/6',
-        sub: 'A1 · II группа (-ir)',
         completed: false,
         image: 'illustration-6.jpg',
         alt: 'Иллюстрация глагола finir',
@@ -351,7 +345,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       {
         verb: 'prendre',
         meta: 'ЗАКОНЧЕН · 6/6',
-        sub: 'A2 · III группа',
         completed: true,
         image: 'illustration-4.jpg',
         alt: 'Иллюстрация глагола prendre',
@@ -360,7 +353,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       {
         verb: 'conduire',
         meta: 'В ОЧЕРЕДИ · 0/6',
-        sub: 'B1 · III группа',
         completed: false,
         image: 'illustration-5.jpg',
         alt: 'Иллюстрация глагола conduire',
@@ -369,7 +361,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       {
         verb: 'acquérir',
         meta: 'В ОЧЕРЕДИ · 0/6',
-        sub: 'C1 · III группа',
         completed: false,
         image: 'illustration-6.jpg',
         alt: 'Иллюстрация глагола acquérir',
@@ -457,16 +448,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const footerTone = 'bg-light-surface-container-low border-t border-light-outline-variant';
         const metaTone = 'text-light-on-surface-variant';
         const titleTone = 'text-light-on-surface';
-        const subTone = 'text-light-on-surface-variant';
 
-        card.className = `group relative shrink-0 w-52 overflow-hidden verbo-arch-card verbo-art-card min-h-80 flex flex-col justify-end transition-transform duration-surface-enter ease-out hover:-translate-y-2 ${containerTone}`;
+        card.className = `group relative shrink-0 w-52 overflow-hidden verbo-arch-card verbo-art-card min-h-72 flex flex-col justify-end transition-transform duration-surface-enter ease-out hover:-translate-y-2 ${containerTone}`;
         card.innerHTML = `
           <div data-verb-art><span data-art-placeholder>Картина готовится</span></div>
           <div class="relative z-10 p-gutter-md verbo-art-footer ${footerTone} flex flex-col gap-gutter-xs">
             <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ${metaTone}" data-art-label></span>
             <div data-art-dots role="img"></div>
             <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg ${titleTone}">${item.verb}</h2>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm ${subTone}">${item.sub}</span>
           </div>
         `;
         strip.appendChild(card);
