@@ -362,24 +362,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       visible.forEach((item) => {
         const card = document.createElement('a');
         card.href = item.href;
-        const containerTone = item.completed
-          ? 'bg-light-primary-container border border-light-primary-container'
-          : 'bg-light-surface-container-low border border-light-outline-variant';
-        const baseImgTone = item.completed
-          ? 'opacity-100'
-          : 'opacity-40 grayscale';
-        const footerTone = item.completed
-          ? 'bg-light-primary-container'
-          : 'bg-light-surface-container-low border-t border-light-outline-variant';
-        const metaTone = item.completed
-          ? 'text-light-surface-container-highest'
-          : 'text-light-on-surface-variant';
-        const titleTone = item.completed
-          ? 'text-light-on-primary'
-          : 'text-light-on-surface';
-        const subTone = item.completed
-          ? 'text-light-surface-container-highest'
-          : 'text-light-on-surface-variant';
+        const containerTone = 'bg-light-surface-container-low border border-light-outline-variant';
+        const footerTone = 'bg-light-surface-container-low border-t border-light-outline-variant';
+        const metaTone = 'text-light-on-surface-variant';
+        const titleTone = 'text-light-on-surface';
+        const subTone = 'text-light-on-surface-variant';
 
         card.className = `group relative shrink-0 w-40 overflow-hidden rounded-tl-arch rounded-tr-sm rounded-b-sm min-h-60 flex flex-col justify-end ${containerTone}`;
         card.innerHTML = `
