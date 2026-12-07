@@ -1,0 +1,39 @@
+name: Prepare Verbo artwork publication
+on:
+  push:
+    branches: [prepare-verbo-art-47746162946]
+    paths:
+      - '.github/workflows/prepare-verbo-art.yml'
+      - 'tools/prepare_verbo_art.py'
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage-artwork:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE_BASE: 3b11aeb303e1bebcbf78786c0c8eadc46376f98c
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: french-static-*
+          run-id: 47746162946
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/verbo-levels
+      - name: Verify and stage the main collection
+        run: python3 tools/prepare_verbo_art.py "$RUNNER_TEMP/verbo-levels" .
+      - name: Stage artwork commit for publication
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_INDEX_FILE="$RUNNER_TEMP/verbo-art-index"
+          git read-tree "$SITE_BASE"
+          git add -- art-collection.json artworks
+          artwork_tree=$(git write-tree)
+          artwork_commit=$(git commit-tree "$artwork_tree" -p "$SITE_BASE" -m "Publish the complete French artwork collection")
+          git push origin "$artwork_commit:refs/heads/verbo-art-staged-$GITHUB_RUN_ID"
+          echo "ARTWORK_COMMIT=$artwork_commit"
