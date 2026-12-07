@@ -56,7 +56,7 @@ def load(p):
     im.thumbnail((1200,1200),Image.Resampling.LANCZOS)
     b=io.BytesIO();im.save(b,format='WEBP',quality=84,method=6)
     return b.getvalue(),im.size
-def contact_sheets(out,works):
+def contact_sheets(out,works,folder='review'):
     items=list(works.items())
     for start in range(0,len(items),40):
         batch=items[start:start+40];sheet=Image.new('RGB',(1000,((len(batch)+4)//5)*164),'#eeeeee')
@@ -66,13 +66,28 @@ def contact_sheets(out,works):
             with Image.open(out/p['image']) as src:
                 im=src.copy();im.thumbnail((190,136));sheet.paste(im,(x+(200-im.width)//2,y+(136-im.height)//2))
             draw.text((x+5,y+139),p['identity']+' #'+str(start+i+1),fill='black')
-        dest=out/'review';dest.mkdir(exist_ok=True)
+        dest=out/folder;dest.mkdir(exist_ok=True)
         sheet.save(dest/f'{start//40+1:03}.jpg',quality=85)
+def promote_reserves(data, replacements):
+    for key, replacement in replacements.items():
+        original = data['byKey'][key]
+        if original['identity'] != replacement['original']:
+            raise ValueError(f'audited artwork changed for {key}')
+        reserves = data['reserve'][original['level']]
+        position = next((i for i, work in enumerate(reserves)
+                         if work['identity'] == replacement['reserve']), None)
+        if position is None:
+            raise ValueError(f'reserve artwork unavailable for {key}')
+        data['byKey'][key] = reserves.pop(position)
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('candidate',type=pathlib.Path);ap.add_argument('--level',required=True);ap.add_argument('--output',type=pathlib.Path,required=True);ap.add_argument('--reuse',type=pathlib.Path)
+    ap.add_argument('--replacements', type=pathlib.Path)
     args=ap.parse_args();out=args.output;out.mkdir(parents=True,exist_ok=True)
     data=json.loads(args.candidate.read_text())
+    replacements = json.loads(args.replacements.read_text()) if args.replacements else {}
+    promote_reserves(data, replacements)
     rows=[(k,p,False) for k,p in data['byKey'].items() if p['level']==args.level]+[(f'reserve:{args.level}:{i+1:03}',p,True) for i,p in enumerate(data['reserve'][args.level])]
     prior={}
     if args.reuse:
@@ -114,6 +129,7 @@ def main():
     report=dict(level=args.level,target=len(rows),main=len(works),reserve=len(reserve),total=len(allworks),reused=reused,bytes=sum(p['bytes'] for p in allworks.values()),sources=dict(sources),errors=errors,visual_review_required=True,live_gallery_changed=False)
     (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
     contact_sheets(out,allworks)
+    contact_sheets(out, {key: works[key] for key in replacements if key in works}, 'replacement-review')
     print(json.dumps(report,ensure_ascii=False,indent=2))
     if len(allworks)!=len(rows):raise SystemExit(2)
 if __name__=='__main__':main()

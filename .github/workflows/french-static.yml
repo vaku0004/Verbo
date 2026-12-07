@@ -5,12 +5,13 @@ on:
       reuse_run_id:
         description: Run ID with existing french-static level artifacts
         required: false
-        default: '47728236295'
+        default: '47738030267'
   push:
     branches: [main]
     paths:
       - '.github/workflows/french-static.yml'
       - 'tools/build_french_static.py'
+      - 'tools/french-art-replacements.json'
 permissions:
   contents: read
   actions: read
@@ -32,7 +33,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: french-static-*
-          run-id: ${{ inputs.reuse_run_id || '47728236295' }}
+          run-id: ${{ inputs.reuse_run_id || '47738030267' }}
           github-token: ${{ github.token }}
           path: previous-static
       - run: python3 -m pip install Pillow
@@ -41,7 +42,7 @@ jobs:
         id: build_a1
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level A1 --reuse previous-static/french-static-A1 --output french-static/A1
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --replacements tools/french-art-replacements.json --level A1 --reuse previous-static/french-static-A1 --output french-static/A1
       - name: Save A1 files and review sheets
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -54,7 +55,7 @@ jobs:
         id: build_a2
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level A2 --reuse previous-static/french-static-A2 --output french-static/A2
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --replacements tools/french-art-replacements.json --level A2 --reuse previous-static/french-static-A2 --output french-static/A2
       - name: Save A2 files and review sheets
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -67,7 +68,7 @@ jobs:
         id: build_b1
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level B1 --reuse previous-static/french-static-B1 --output french-static/B1
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --replacements tools/french-art-replacements.json --level B1 --reuse previous-static/french-static-B1 --output french-static/B1
       - name: Save B1 files and review sheets
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -80,7 +81,7 @@ jobs:
         id: build_b2
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level B2 --reuse previous-static/french-static-B2 --output french-static/B2
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --replacements tools/french-art-replacements.json --level B2 --reuse previous-static/french-static-B2 --output french-static/B2
       - name: Save B2 files and review sheets
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -93,7 +94,7 @@ jobs:
         id: build_c1
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level C1 --reuse previous-static/french-static-C1 --output french-static/C1
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --replacements tools/french-art-replacements.json --level C1 --reuse previous-static/french-static-C1 --output french-static/C1
       - name: Save C1 files and review sheets
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -107,9 +108,24 @@ jobs:
         run: |
           python3 - <<'PY'
           import json,pathlib
-          reports=[json.loads(p.read_text()) for p in pathlib.Path('french-static').glob('*/report.json')]
-          main=sum(p['main'] for p in reports); reserve=sum(p['reserve'] for p in reports)
-          print('Downloaded',main,'main and',reserve,'reserve')
+          from collections import Counter
+          candidate = json.loads(pathlib.Path('audit-input/art-collection.candidate.json').read_text())
+          replacements = json.loads(pathlib.Path('tools/french-art-replacements.json').read_text())
+          expected_main = Counter(work['level'] for work in candidate['byKey'].values())
+          promoted = Counter(candidate['byKey'][key]['level'] for key in replacements)
+          failed = False
+          total_main = total_reserve = 0
+          for level, expected in expected_main.items():
+              expected_reserve = len(candidate['reserve'][level]) - promoted[level]
+              report_path = pathlib.Path('french-static') / level / 'report.json'
+              report = json.loads(report_path.read_text()) if report_path.is_file() else {}
+              main, reserve = report.get('main', 0), report.get('reserve', 0)
+              print(f'{level}: {main}/{expected} main, {reserve}/{expected_reserve} reserve')
+              total_main += main
+              total_reserve += reserve
+              failed |= (main, reserve) != (expected, expected_reserve)
+          print(f'Downloaded {total_main} main and {total_reserve} reserve')
           print('Visual review still required; live gallery unchanged.')
-          if main!=2100 or reserve!=420:raise SystemExit(2)
+          if failed:
+              raise SystemExit(2)
           PY

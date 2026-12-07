@@ -1,0 +1,98 @@
+{
+  "parler|passe": {
+    "original": "wikidata:Q104445451",
+    "reserve": "wikidata:Q107445194"
+  },
+  "habiter|present": {
+    "original": "wikidata:Q115669905",
+    "reserve": "wikidata:Q131741885"
+  },
+  "s’habiller|imparfait": {
+    "original": "wikidata:Q104371552",
+    "reserve": "wikidata:Q104371557"
+  },
+  "apprendre|present": {
+    "original": "wikidata:Q29857569",
+    "reserve": "wikidata:Q29850958"
+  },
+  "garder|imparfait": {
+    "original": "wikidata:Q19938925",
+    "reserve": "wikidata:Q29863093"
+  },
+  "apporter|imparfait": {
+    "original": "wikidata:Q20540159",
+    "reserve": "wikidata:Q29851016"
+  },
+  "réserver|futur": {
+    "original": "wikidata:Q115739302",
+    "reserve": "wikidata:Q29850933"
+  },
+  "réussir|subjonctif": {
+    "original": "wikidata:Q137824454",
+    "reserve": "wikidata:Q23946083"
+  },
+  "remercier|imparfait": {
+    "original": "wikidata:Q29863003",
+    "reserve": "wikidata:Q5971073"
+  },
+  "se reposer|bonus": {
+    "original": "wikidata:Q29862405",
+    "reserve": "wikidata:Q29862429"
+  },
+  "exprimer|conditionnel": {
+    "original": "wikidata:Q104774309",
+    "reserve": "wikidata:Q26772440"
+  },
+  "décider|subjonctif": {
+    "original": "wikidata:Q110127102",
+    "reserve": "wikidata:Q55425480"
+  },
+  "permettre|bonus": {
+    "original": "wikidata:Q115754249",
+    "reserve": "wikidata:Q66813277"
+  },
+  "s’intéresser|present": {
+    "original": "wikidata:Q115749636",
+    "reserve": "wikidata:Q121889057"
+  },
+  "s’inquiéter|futur": {
+    "original": "wikidata:Q123192056",
+    "reserve": "wikidata:Q123594224"
+  },
+  "s’entendre|passe": {
+    "original": "wikidata:Q101094094",
+    "reserve": "wikidata:Q104445872"
+  },
+  "souligner|conditionnel": {
+    "original": "wikidata:Q104774450",
+    "reserve": "wikidata:Q20187160"
+  },
+  "analyser|futur": {
+    "original": "wikidata:Q108479160",
+    "reserve": "wikidata:Q135218659"
+  },
+  "analyser|subjonctif": {
+    "original": "wikidata:Q112195247",
+    "reserve": "wikidata:Q87742831"
+  },
+  "constater|passe": {
+    "original": "wikidata:Q115749680",
+    "reserve": "wikidata:Q93734712"
+  },
+  "encourager|conditionnel": {
+    "original": "wikidata:Q115749661",
+    "reserve": "wikidata:Q139681098"
+  },
+  "corroborer|conditionnel": {
+    "original": "wikidata:Q104454164",
+    "reserve": "wikidata:Q114615394"
+  },
+  "pallier|futur": {
+    "original": "wikidata:Q19838004",
+    "reserve": "wikidata:Q112865638"
+  },
+  "exclure|subjonctif": {
+    "original": "wikidata:Q106635205",
+    "reserve": "wikidata:Q115059031"
+  }
+}
