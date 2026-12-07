@@ -179,6 +179,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 @media(max-width:767px){#roadmap-grid{grid-template-columns:repeat(5,minmax(0,1fr));}#roadmap-grid > button{padding:4px;gap:4px;}#roadmap-grid > button > div{width:100%;}#roadmap-grid svg{max-width:100%;}}
 @media(min-width:768px) and (max-width:1100px){#groups-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 </style>
+  <link rel="stylesheet" href="cards.css?v=shared-card-v1">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="page-shell page-shell--mobile mx-auto flex flex-col" data-page="plan">
@@ -627,7 +628,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         card.setAttribute('data-component-id', 'card-outlined');
         card.setAttribute('data-component-type', 'card');
         card.setAttribute('data-component-variant', 'outlined');
-        card.className = 'flex flex-col p-gutter-md rounded-tl-arch rounded-tr-sm rounded-b-sm border border-light-outline-variant bg-light-surface-container-lowest gap-gutter-sm';
+        card.className = 'flex flex-col p-gutter-md verbo-arch-card border border-light-outline-variant bg-light-surface-container-lowest gap-gutter-sm';
 
         const header = document.createElement('header');
         header.className = 'pt-gutter-sm pb-gutter-xs border-b border-light-outline-variant flex items-baseline justify-between gap-gutter-sm';

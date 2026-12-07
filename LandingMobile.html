@@ -170,8 +170,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     .guest-museum-card { width:190px; min-height:272px; }
     .guest-museum-art { flex:1 1 0; min-height:180px; position:relative; background:#e5e2e1; overflow:hidden; display:grid; place-items:center; }
-    .guest-museum-art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-    .guest-museum-card[data-level="A2"] .guest-museum-art img { transform:scale(1.18); transform-origin:center; }
     .guest-museum-art img[hidden], .guest-museum-placeholder[hidden] { display:none!important; }
     .guest-museum-placeholder { font:64px 'STIX Two Text',serif; color:#bbb5b1; }
     .guest-museum-footer { padding:12px; height:76px; min-height:76px; flex:0 0 76px; box-sizing:border-box; justify-content:flex-start; }
@@ -185,7 +183,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     @media (prefers-reduced-motion: reduce) { #gallery-track { animation:none; } #gallery-track > :nth-child(n+6) { display:none; } #gallery-track { width:max-content; }  }
   </style>
   <script src="catalog.js?v=300-v1"></script>
-  <script src="gallery-posters.js?v=independent-covers-v1"></script>
+  <script src="gallery-posters.js?v=shared-card-v1"></script>
   <script>window.VerboMobile = true;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
@@ -198,6 +196,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link rel="stylesheet" href="page-layout.css?v=artwork-cover">
 <script src="remember-profile.js?v=1"></script>
 <script>window.VerboRememberedProfile.guard();</script>
+  <link rel="stylesheet" href="cards.css?v=shared-card-v1">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="page-shell page-shell--mobile mx-auto flex flex-col" data-page="landing">
@@ -294,7 +293,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const cards = new Map();
     for(const [index,item] of [...levels,...levels,...levels,...levels].entries()){
       const card=document.createElement('article');
-      card.className='guest-museum-card group relative shrink-0 overflow-hidden rounded-tl-arch rounded-tr-sm rounded-b-sm flex flex-col bg-light-primary-container text-light-on-primary';
+      card.className='guest-museum-card group relative shrink-0 overflow-hidden verbo-arch-card verbo-art-card flex flex-col bg-light-primary-container text-light-on-primary';
       card.innerHTML=`<div class="guest-museum-art"><span class="guest-museum-placeholder" aria-hidden="true">V</span><img hidden alt="" /></div>
         <a href="LevelPlanMobile.html" class="guest-museum-footer relative z-10 flex flex-col gap-gutter-xs">
           <span class="font-mono text-mono-sm text-light-surface-container-highest">${item.level} · ${item.count} ГЛАГОЛОВ</span>

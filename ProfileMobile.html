@@ -168,6 +168,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link rel="stylesheet" href="page-layout.css">
   <script src="remember-profile.js?v=1"></script>
   <script src="google-auth.js?v=remember-v1" defer></script>
+  <link rel="stylesheet" href="cards.css?v=shared-card-v1">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="page-shell page-shell--mobile mx-auto flex flex-col" data-page="profile">
@@ -204,7 +205,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Profile Identity Card -->
-      <section class="p-gutter-lg rounded-tl-arch rounded-tr-sm rounded-b-sm border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-md">
+      <section class="p-gutter-lg verbo-arch-card border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
           <div class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
             <span data-design-text-token="title-lg" class="font-display text-title-lg">V</span>

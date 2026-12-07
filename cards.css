@@ -19,3 +19,6 @@
 [data-art-dots] span[data-open="true"] {background:currentColor;opacity:1}
 [data-art-placeholder] {font-size:12px;text-align:center;padding:12px;color:var(--verbo-card-muted)}
 @media(prefers-reduced-motion:reduce){[data-verb-art] img{transition:none}}
+
+.guest-museum-art img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;box-sizing:border-box;padding:8px 6px 6px 15px}
+.guest-museum-art img[hidden]{display:none!important}
