@@ -177,7 +177,7 @@ html { scrollbar-gutter: stable; }
   bottom: 0;
   width: 22px;
   height: 22px;
-  background: linear-gradient(142deg, #c6c3bf 16%, #f4f3f1 56%, #fff 76%);
+  background: linear-gradient(135deg, #bcb8b3 46%, #e0ddd9 64%, #fff 88%);
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
   clip-path: path("M 22 0 C 21 9 13 17 0 22 H 22 Z");
 }
