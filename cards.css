@@ -76,7 +76,7 @@ html { scrollbar-gutter: stable; }
 }
 
 .verbo-arch-card {border-radius:var(--verbo-card-arch) var(--verbo-card-corner) var(--verbo-card-corner) var(--verbo-card-corner)!important;overflow:hidden;min-width:0}
-.verbo-art-card:is([data-art-state="completed"], :has(> [data-verbo-art-frame])) {
+.verbo-art-card:is(.guest-museum-card, [data-art-state="completed"], :has(> [data-verbo-art-frame])) {
   --verbo-card-surface: #1c1b1b;
   --verbo-card-ink: #fff;
   --verbo-card-muted: #e5e2e1;
