@@ -1,4 +1,5 @@
 /* Shared Verbo card design, desktop and mobile. */
+html { scrollbar-gutter: stable; }
 :root {--verbo-card-arch:48px;--verbo-card-corner:4px;--verbo-card-surface:#f4f3ee;--verbo-card-ink:#263b32;--verbo-card-muted:#555e55;--verbo-card-border:#d0d4cb;--verbo-card-mat:#e5e2df}
 
 [data-card-layout] {
