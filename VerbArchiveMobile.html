@@ -174,7 +174,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="progress.js"></script>
   <script src="conjugation.js?v=200"></script>
   <script src="interface.js" defer></script>
-  <link rel="stylesheet" href="page-layout.css">
+  <link rel="stylesheet" href="page-layout.css?v=shared-sizing-v4">
 
 <style>
   /* Keep the archive list independently scrollable and the selected artwork below it. */
@@ -192,7 +192,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [data-page="archive"] #verb-list > button > div { flex-wrap:wrap; }
   }
   </style>
-  <link rel="stylesheet" href="cards.css?v=dark-open-cards-v3">
+  <link rel="stylesheet" href="cards.css?v=shared-sizing-v4">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="page-shell page-shell--mobile mx-auto flex flex-col" data-page="archive">
@@ -253,7 +253,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-light-on-surface" id="gallery-heading">Коллекция · avoir</h2>
           <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" id="gallery-meta">6 / 6</span>
         </div>
-        <div id="collection-grid" class="grid grid-cols-2 gap-gutter-sm items-stretch">
+        <div id="collection-grid" data-card-layout="mobile" class="verbo-card-grid grid items-stretch">
           <!-- Rendered by JS -->
         </div>
       </section>
@@ -373,7 +373,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         card.setAttribute('data-component-variant', isUnlocked ? 'action' : 'outlined');
 
         if (isUnlocked) {
-          card.className = 'relative overflow-hidden flex flex-col justify-end verbo-arch-card bg-light-primary-container text-light-on-primary min-h-52';
+          card.className = 'relative overflow-hidden flex flex-col justify-end verbo-arch-card bg-light-primary-container text-light-on-primary verbo-sized-card';
           card.innerHTML = `
             <img src="${tense.image}" alt="${tense.alt}" class="absolute inset-0 w-full h-full object-cover" />
             <div class="relative z-10 p-gutter-sm bg-light-primary-container">
@@ -382,7 +382,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           `;
         } else {
-          card.className = 'flex flex-col justify-between p-gutter-sm verbo-arch-card border border-light-outline-variant bg-light-surface-container-low min-h-52';
+          card.className = 'flex flex-col justify-between p-gutter-sm verbo-arch-card border border-light-outline-variant bg-light-surface-container-low verbo-sized-card';
           card.innerHTML = `
             <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">${tense.index}</span>
             <div class="flex flex-col gap-gutter-xs">

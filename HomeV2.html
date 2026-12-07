@@ -165,9 +165,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="progress.js"></script>
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
-  <link rel="stylesheet" href="page-layout.css">
+  <link rel="stylesheet" href="page-layout.css?v=shared-sizing-v4">
 
-  <link rel="stylesheet" href="cards.css?v=dark-open-cards-v3">
+  <link rel="stylesheet" href="cards.css?v=shared-sizing-v4">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="page-shell page-shell--desktop mx-auto flex flex-col" data-page="home">
@@ -282,8 +282,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <div id="cards-viewport" class="w-full overflow-hidden">
-          <div id="cards-strip" class="flex gap-gutter-md items-stretch transition-transform duration-surface-enter ease-out will-change-transform">
+        <div id="cards-viewport" data-card-layout="desktop" class="verbo-card-carousel w-full overflow-hidden">
+          <div id="cards-strip" class="verbo-card-track flex items-stretch transition-transform duration-surface-enter ease-out will-change-transform">
             <!-- Rendered by JS -->
           </div>
         </div>
@@ -399,6 +399,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return Math.max(0, strip.scrollWidth - viewport.clientWidth);
     }
 
+    function getCardStep() {
+      const card = strip.firstElementChild;
+      return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(strip).columnGap) : 0;
+    }
+
+    new ResizeObserver(() => applyOffset(slideOffset)).observe(viewport);
+
     function applyOffset(next) {
       const max = getMaxOffset();
       slideOffset = Math.max(0, Math.min(max, next));
@@ -449,7 +456,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const metaTone = 'text-light-on-surface-variant';
         const titleTone = 'text-light-on-surface';
 
-        card.className = `group relative shrink-0 w-52 overflow-hidden verbo-arch-card verbo-art-card min-h-72 flex flex-col justify-end transition-transform duration-surface-enter ease-out hover:-translate-y-2 ${containerTone}`;
+        card.className = `group relative shrink-0 overflow-hidden verbo-arch-card verbo-art-card verbo-sized-card flex flex-col justify-end transition-transform duration-surface-enter ease-out hover:-translate-y-2 ${containerTone}`;
         card.innerHTML = `
           <div data-verb-art><span data-art-placeholder>Картина готовится</span></div>
           <div class="relative z-10 p-gutter-md verbo-art-footer ${footerTone} flex flex-col gap-gutter-xs">
@@ -464,7 +471,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     prevBtn.addEventListener('click', () => {
-      applyOffset(slideOffset - 224);
+      applyOffset(slideOffset - getCardStep());
     });
 
     nextBtn.addEventListener('click', () => {
@@ -472,7 +479,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (slideOffset >= max - 4) {
         applyOffset(0);
       } else {
-        applyOffset(slideOffset + 224);
+        applyOffset(slideOffset + getCardStep());
       }
     });
 
@@ -484,7 +491,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (slideOffset >= max) {
           applyOffset(0);
         } else {
-          applyOffset(slideOffset + 224);
+          applyOffset(slideOffset + getCardStep());
         }
       }, 1400);
     });

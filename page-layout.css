@@ -136,10 +136,6 @@
   gap: clamp(1rem, 2.5vw, 2rem);
 }
 
-.page-shell--desktop[data-page="archive"] #collection-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 @media (max-width: 59.99rem) {
   .page-shell--desktop > header > nav {
     display: flex;
@@ -154,12 +150,6 @@
 
   .page-shell--desktop[data-page="plan"] #groups-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 90rem) {
-  .page-shell--desktop[data-page="archive"] #collection-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 
@@ -178,6 +168,8 @@
   padding-block: clamp(0.75rem, 2.75vh, 2.25rem);
 }
 
-.page-shell--desktop[data-page="landing"] #gallery-track > article {
-  min-height: clamp(13rem, 39vh, 20rem);
+@media (min-width: 48rem) and (max-width: 74.99rem) {
+  :is(.page-shell--desktop[data-page="home"], .page-shell--desktop[data-page="archive"], .page-shell--desktop[data-page="landing"], .gallery-shell--desktop) {
+    padding-inline: clamp(1.25rem, 3vw, 2rem);
+  }
 }

@@ -32,23 +32,6 @@
   text-wrap: pretty;
 }
 
-#tense-grid {
-  grid-template-columns: repeat(var(--lesson-columns, 1), minmax(0, 1fr));
-  gap: clamp(0.75rem, 1.5vw, 1rem);
-}
-
-#tense-grid > * {
-  min-width: 0;
-}
-
-#tense-grid article h2 {
-  overflow-wrap: anywhere;
-}
-
-#tense-grid article footer {
-  flex-wrap: wrap;
-}
-
 .lesson-shell--desktop {
   padding: clamp(0.75rem, 2.5vh, 1.5rem) clamp(1rem, 3vw, 3rem);
 }
@@ -74,15 +57,6 @@
   display: inline-flex;
 }
 
-.lesson-shell--desktop .card-scene,
-.lesson-shell--desktop .card-inner {
-  min-height: 20rem;
-}
-
-.lesson-shell--desktop .card-inner > article {
-  min-height: inherit;
-}
-
 .lesson-shell--mobile {
   max-width: 48rem;
 }
@@ -105,12 +79,6 @@
   }
 }
 
-@media (min-width: 36rem) {
-  .lesson-shell {
-    --lesson-columns: 2;
-  }
-}
-
 /* Keep practice inputs readable at portrait and landscape tablet widths. */
 @media (min-width: 48rem) and (max-width: 74.99rem) {
   .lesson-shell--desktop {
@@ -127,18 +95,6 @@
 
   .lesson-shell--desktop .lesson-hero-marker {
     display: none;
-  }
-}
-
-@media (min-width: 64rem) {
-  .lesson-shell--desktop {
-    --lesson-columns: 3;
-  }
-}
-
-@media (min-width: 90rem) {
-  .lesson-shell--desktop {
-    --lesson-columns: 6;
   }
 }
 

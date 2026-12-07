@@ -165,9 +165,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="progress.js"></script>
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
-  <link rel="stylesheet" href="page-layout.css">
+  <link rel="stylesheet" href="page-layout.css?v=shared-sizing-v4">
 
-  <link rel="stylesheet" href="cards.css?v=dark-open-cards-v3">
+  <link rel="stylesheet" href="cards.css?v=shared-sizing-v4">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="page-shell page-shell--mobile mx-auto flex flex-col" data-page="home">
@@ -242,8 +242,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
           </div>
         </div>
-        <div id="cards-viewport" class="w-full overflow-hidden">
-          <div id="cards-strip" class="flex gap-gutter-md items-stretch transition-transform duration-surface-enter ease-out will-change-transform">
+        <div id="cards-viewport" data-card-layout="mobile" class="verbo-card-carousel w-full overflow-hidden">
+          <div id="cards-strip" class="verbo-card-track flex items-stretch transition-transform duration-surface-enter ease-out will-change-transform">
             <!-- Rendered by JS -->
           </div>
         </div>
@@ -278,12 +278,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     const ROADMAP_CARDS = Verbo.roadmapCards([
-      { verb: 'avoir', meta: 'ЗАКОНЧЕН · 6/6', sub: 'A1 · III гр.', completed: true, image: 'illustration-1.jpg', alt: 'avoir', href: 'VerbArchiveMobile.html' },
-      { verb: 'parler', meta: 'ЗАКОНЧЕН · 6/6', sub: 'A1 · I гр.', completed: true, image: 'illustration-3.jpg', alt: 'parler', href: 'VerbArchiveMobile.html' },
-      { verb: 'être', meta: 'СЕГОДНЯ · 1/6', sub: 'A1 · III гр.', completed: false, image: 'illustration-2.jpg', alt: 'être', href: 'DailyConjugationMobile.html' },
-      { verb: 'aller', meta: 'НЕ ЗАКОНЧЕН · 5/6', sub: 'A1 · III гр.', completed: false, image: 'illustration-4.jpg', alt: 'aller', href: 'DailyConjugationMobile.html' },
-      { verb: 'faire', meta: 'НЕ ЗАКОНЧЕН · 4/6', sub: 'A1 · III гр.', completed: false, image: 'illustration-5.jpg', alt: 'faire', href: 'DailyConjugationMobile.html' },
-      { verb: 'finir', meta: 'В ОЧЕРЕДИ · 0/6', sub: 'A1 · II гр.', completed: false, image: 'illustration-6.jpg', alt: 'finir', href: 'DailyConjugationMobile.html' }
+      { verb: 'avoir', meta: 'ЗАКОНЧЕН · 6/6', completed: true, image: 'illustration-1.jpg', alt: 'avoir', href: 'VerbArchiveMobile.html' },
+      { verb: 'parler', meta: 'ЗАКОНЧЕН · 6/6', completed: true, image: 'illustration-3.jpg', alt: 'parler', href: 'VerbArchiveMobile.html' },
+      { verb: 'être', meta: 'СЕГОДНЯ · 1/6', completed: false, image: 'illustration-2.jpg', alt: 'être', href: 'DailyConjugationMobile.html' },
+      { verb: 'aller', meta: 'НЕ ЗАКОНЧЕН · 5/6', completed: false, image: 'illustration-4.jpg', alt: 'aller', href: 'DailyConjugationMobile.html' },
+      { verb: 'faire', meta: 'НЕ ЗАКОНЧЕН · 4/6', completed: false, image: 'illustration-5.jpg', alt: 'faire', href: 'DailyConjugationMobile.html' },
+      { verb: 'finir', meta: 'В ОЧЕРЕДИ · 0/6', completed: false, image: 'illustration-6.jpg', alt: 'finir', href: 'DailyConjugationMobile.html' }
     ]);
 
     const todayWord = Verbo.todaysVerb();
@@ -305,6 +305,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const prevBtn = document.getElementById('slider-prev');
     const nextBtn = document.getElementById('slider-next');
     const filterLinks = document.querySelectorAll('.filter-link');
+
+    function getCardStep() {
+      const card = strip.firstElementChild;
+      return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(strip).columnGap) : 0;
+    }
+
+    new ResizeObserver(() => applyOffset(slideOffset)).observe(viewport);
 
     function applyOffset(next) {
       const max = Math.max(0, strip.scrollWidth - viewport.clientWidth);
@@ -354,16 +361,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const footerTone = 'bg-light-surface-container-low border-t border-light-outline-variant';
         const metaTone = 'text-light-on-surface-variant';
         const titleTone = 'text-light-on-surface';
-        const subTone = 'text-light-on-surface-variant';
 
-        card.className = `group relative shrink-0 w-40 overflow-hidden verbo-arch-card verbo-art-card min-h-60 flex flex-col justify-end ${containerTone}`;
+        card.className = `group relative shrink-0 overflow-hidden verbo-arch-card verbo-art-card verbo-sized-card flex flex-col justify-end ${containerTone}`;
         card.innerHTML = `
           <div data-verb-art><span data-art-placeholder>Картина готовится</span></div>
           <div class="relative z-10 p-gutter-md verbo-art-footer ${footerTone} flex flex-col gap-gutter-xs">
             <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ${metaTone}" data-art-label></span>
             <div data-art-dots role="img"></div>
             <h2 data-design-text-token="headline-md" class="font-display text-headline-md ${titleTone}">${item.verb}</h2>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm ${subTone}">${item.sub}</span>
           </div>
         `;
         strip.appendChild(card);
@@ -371,10 +376,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
 
-    prevBtn.addEventListener('click', () => applyOffset(slideOffset - 176));
+    prevBtn.addEventListener('click', () => applyOffset(slideOffset - getCardStep()));
     nextBtn.addEventListener('click', () => {
       const max = Math.max(0, strip.scrollWidth - viewport.clientWidth);
-      applyOffset(slideOffset >= max - 4 ? 0 : slideOffset + 176);
+      applyOffset(slideOffset >= max - 4 ? 0 : slideOffset + getCardStep());
     });
 
     filterLinks.forEach((btn) => {
