@@ -150,6 +150,15 @@ html { scrollbar-gutter: stable; }
 .verbo-art-footer > .verbo-art-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:4px;min-width:0;}
 .verbo-art-heading > div{min-width:0;}
 .verbo-art-footer > button{min-height:26px;}
+.verbo-art-footer > .verbo-show-forms {
+  background: transparent;
+  color: #fff;
+  border: 1px solid currentColor;
+}
+.verbo-show-forms:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
 .verbo-credit-link{position:relative;display:inline-flex;flex:0 0 20px;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid #a6a6a6;border-radius:50%;color:white;font:12px/1 "Source Code Pro",monospace;text-decoration:none!important;}
 .verbo-credit-tip{display:none;position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;max-width:145px;padding:7px 9px;background:#fff;color:#1c1b1b;border-radius:6px;box-shadow:0 2px 12px #0003;font:12px/1.35 Commissioner,sans-serif;white-space:normal;overflow-wrap:anywhere;z-index:20;text-align:left;}
 .verbo-credit-link:hover .verbo-credit-tip,.verbo-credit-link:focus-visible .verbo-credit-tip,.verbo-credit-link[data-open="true"] .verbo-credit-tip{display:block;}

@@ -137,6 +137,9 @@
     tooltip.id = 'verbo-retry-' + tense.id;
     tooltip.className = 'verbo-retry-tooltip';
     tooltip.setAttribute('role', 'tooltip');
+    const status = document.createElement('div');
+    status.textContent = button.disabled ? 'Попытка пока закрыта' : 'Некоторые строки пока закрыты';
+    tooltip.appendChild(status);
 
     [...deadlines].sort(([a], [b]) => a - b).forEach(([minute, pronouns]) => {
       const line = document.createElement('div');
