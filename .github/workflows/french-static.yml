@@ -1,0 +1,110 @@
+name: French static collection build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/french-static.yml'
+      - 'tools/build_french_static.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: french-static
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: french-art-audit
+          run-id: 47693388648
+          github-token: ${{ github.token }}
+          path: audit-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: static-art-collection
+          run-id: 47682756657
+          github-token: ${{ github.token }}
+          path: previous-static
+      - run: python3 -m pip install Pillow
+      - run: python3 -m py_compile tools/build_french_static.py
+      - name: Build A1
+        id: build_a1
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level A1 --reuse previous-static --output french-static/A1
+      - name: Save A1 files and review sheets
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: french-static-A1
+          path: french-static/A1/
+          if-no-files-found: warn
+          compression-level: 0
+      - name: Build A2
+        id: build_a2
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level A2 --reuse previous-static --output french-static/A2
+      - name: Save A2 files and review sheets
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: french-static-A2
+          path: french-static/A2/
+          if-no-files-found: warn
+          compression-level: 0
+      - name: Build B1
+        id: build_b1
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level B1 --reuse previous-static --output french-static/B1
+      - name: Save B1 files and review sheets
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: french-static-B1
+          path: french-static/B1/
+          if-no-files-found: warn
+          compression-level: 0
+      - name: Build B2
+        id: build_b2
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level B2 --reuse previous-static --output french-static/B2
+      - name: Save B2 files and review sheets
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: french-static-B2
+          path: french-static/B2/
+          if-no-files-found: warn
+          compression-level: 0
+      - name: Build C1
+        id: build_c1
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python3 tools/build_french_static.py audit-input/art-collection.candidate.json --level C1 --reuse previous-static --output french-static/C1
+      - name: Save C1 files and review sheets
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: french-static-C1
+          path: french-static/C1/
+          if-no-files-found: warn
+          compression-level: 0
+      - name: Check full coverage
+        if: ${{ !cancelled() }}
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          reports=[json.loads(p.read_text()) for p in pathlib.Path('french-static').glob('*/report.json')]
+          main=sum(p['main'] for p in reports); reserve=sum(p['reserve'] for p in reports)
+          print('Downloaded',main,'main and',reserve,'reserve')
+          print('Visual review still required; live gallery unchanged.')
+          if main!=2100 or reserve!=420:raise SystemExit(2)
+          PY
