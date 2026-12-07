@@ -8,6 +8,12 @@
 [data-verbo-art-frame],[data-verb-art] {position:relative;display:grid;place-items:center;flex:1 1 0;min-height:100px;min-width:0;width:100%;overflow:hidden;background:var(--verbo-card-mat)}
 [data-verbo-art-frame] img,[data-verb-art] img {box-sizing:border-box;display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:8px 6px 6px 15px;object-fit:contain;object-position:center}
 [data-verbo-art-frame] img {cursor:zoom-in}
+
+#gallery-grid [data-verbo-art-frame] img {
+  padding: 0;
+  object-fit: cover;
+  object-position: center top;
+}
 [data-verb-art] {min-height:130px}
 [data-verb-art] img {transition:filter .45s ease,opacity .45s ease}
 [data-art-state="locked"] [data-verb-art] img {filter:grayscale(1);opacity:.72}
