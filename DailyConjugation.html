@@ -164,11 +164,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
   <script src="progress.js?v=row-cooldown-v1"></script>
-  <script src="lesson-input.js?v=1"></script>
+  <script src="lesson-input.js?v=2"></script>
   <script src="conjugation.js?v=300-v1"></script>
   <script src="interface.js?v=lesson-layout" defer></script>
   <link rel="stylesheet" href="lesson-layout.css?v=shared-sizing-v4">
-<link rel="stylesheet" href="cards.css?v=lesson-input-v6">
+<link rel="stylesheet" href="cards.css?v=lesson-retry-tip-v7">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="lesson-shell lesson-shell--desktop flex flex-col mx-auto">
@@ -781,7 +781,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               updateCounter();
               renderCards();
             });
-            footer.appendChild(btn);
+            footer.appendChild(VerboLessonInput.withRetryTooltip(btn, tense));
           } else if (tense.unlocked) {
             const btn = document.createElement('button');
             btn.setAttribute('data-component-id', 'button-with-icon');

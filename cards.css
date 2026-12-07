@@ -191,9 +191,32 @@ html { scrollbar-gutter: stable; }
   width: 6rem;
 }
 
-.verbo-form-retry {
+.verbo-check-retry {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+.verbo-check-retry button:disabled {
+  pointer-events: none;
+}
+.verbo-retry-tooltip {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  inset-inline: 0;
+  bottom: calc(100% + 4px);
+  box-sizing: border-box;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.375rem;
+  background: #1c1b1b;
+  color: #fff;
+  font: 0.75rem/1.4 Commissioner, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+.verbo-check-retry:hover .verbo-retry-tooltip,
+.verbo-check-retry:focus-within .verbo-retry-tooltip {
   display: block;
-  margin-top: 0.125rem;
 }
 
 .verbo-accent-trigger,

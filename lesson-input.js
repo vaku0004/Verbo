@@ -82,7 +82,6 @@
   }
 
   function renderFormRow(item, tense, index) {
-    const container = document.createElement('div');
     const row = document.createElement('div');
     row.setAttribute('data-component-id', 'input-field-text');
     row.setAttribute('data-component-type', 'input-field');
@@ -116,19 +115,49 @@
 
     row.append(pronoun, input);
     if (!input.readOnly) row.appendChild(accentTrigger(input));
-    container.appendChild(row);
-    if (isWrong) {
-      const retryAt = Verbo.rowRetryAt(item.review);
+    if (isWrong) input.setAttribute('aria-invalid', 'true');
+    return row;
+  }
+
+  function withRetryTooltip(button, tense) {
+    const now = Date.now();
+    const deadlines = new Map();
+    tense.forms.forEach(({ pronoun, review }) => {
+      const retryAt = Verbo.rowRetryAt(review);
+      if (retryAt <= now) return;
+      const minute = Math.ceil(retryAt / 60000) * 60000;
+      if (!deadlines.has(minute)) deadlines.set(minute, []);
+      deadlines.get(minute).push(pronoun);
+    });
+    if (!deadlines.size) return button;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'verbo-check-retry';
+    const tooltip = document.createElement('div');
+    tooltip.id = 'verbo-retry-' + tense.id;
+    tooltip.className = 'verbo-retry-tooltip';
+    tooltip.setAttribute('role', 'tooltip');
+
+    [...deadlines].sort(([a], [b]) => a - b).forEach(([minute, pronouns]) => {
+      const line = document.createElement('div');
       const time = document.createElement('time');
-      time.id = input.id + '-retry';
-      time.className = 'verbo-form-retry font-label text-label-sm text-light-error';
-      time.dateTime = new Date(retryAt).toISOString();
-      time.textContent = 'Повтор с ' + retryFormat.format(Math.ceil(retryAt / 60000) * 60000);
-      input.setAttribute('aria-invalid', 'true');
-      input.setAttribute('aria-describedby', time.id);
-      container.appendChild(time);
+      time.dateTime = new Date(minute).toISOString();
+      time.textContent = retryFormat.format(minute);
+      const caption = deadlines.size === 1 ? 'Повтор с ' : pronouns.join(', ') + ' · ';
+      line.append(caption, time);
+      tooltip.appendChild(line);
+    });
+
+    const target = button.disabled ? wrapper : button;
+    if (button.disabled) {
+      wrapper.tabIndex = 0;
+      wrapper.setAttribute('role', 'group');
+      wrapper.setAttribute('aria-label', button.textContent);
+      wrapper.addEventListener('click', () => wrapper.focus());
     }
-    return container;
+    target.setAttribute('aria-describedby', tooltip.id);
+    wrapper.append(button, tooltip);
+    return wrapper;
   }
 
   function watchCooldowns(getTenses, render, renderReviewLinks) {
@@ -169,5 +198,5 @@
     return update;
   }
 
-  window.VerboLessonInput = { renderFormRow, watchCooldowns };
+  window.VerboLessonInput = { renderFormRow, watchCooldowns, withRetryTooltip };
 })();
