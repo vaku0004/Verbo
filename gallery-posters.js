@@ -142,14 +142,12 @@
       frame=document.createElement('div');frame.dataset.verboArtFrame='';
       host.insertBefore(frame,img);frame.appendChild(img);
     }
-    frame.style.cssText='position:relative;display:block;flex:1 1 0;min-height:100px;min-width:0;width:100%;overflow:hidden;background:transparent;';
     img.classList.remove('absolute','inset-0','w-full','h-full','object-cover');
-    const inGallery=Boolean(host.closest('[data-page="gallery"], .gallery-shell--desktop, .gallery-shell--mobile'));
-    if(inGallery)frame.style.background='#e5e2df';
-    img.style.cssText='position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:'+(inGallery?'contain':'cover')+'!important;object-position:'+((!inGallery&&host.closest('[data-page="archive"]'))?'center top':'center')+'!important;cursor:zoom-in;';
-    if(footer){footer.style.flexShrink='0';footer.style.position='relative';}
+    img.removeAttribute('style');
+    frame.removeAttribute('style');
+    if(footer)footer.classList.add('verbo-art-footer');
     const card=frame.parentElement;
-    if(card){card.style.justifyContent='space-between';card.style.minWidth='0';}
+    if(card){card.classList.add('verbo-arch-card','verbo-art-card');card.style.justifyContent='space-between';card.style.minWidth='0';}
     img.tabIndex=0; img.setAttribute('role','button'); img.setAttribute('aria-label','Увеличить картину');
     function open(e) {
       e.preventDefault();e.stopPropagation();

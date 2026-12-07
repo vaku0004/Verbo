@@ -166,20 +166,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css">
-<style>
-#cards-strip [data-verb-art] {position:relative;display:grid;place-items:center;flex:1 1 0;min-height:130px;overflow:hidden;background:#e5e2df}
-#cards-strip [data-verb-art] img {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;transition:filter .45s ease,opacity .45s ease}
-#cards-strip [data-art-state="locked"] img {filter:grayscale(1);opacity:.72}
-#cards-strip [data-art-state="progress"] img {filter:grayscale(var(--art-gray, .65));opacity:.92}
-#cards-strip [data-art-state="completed"] img {filter:none;opacity:1}
-#cards-strip [data-art-state="mastered"] img {filter:grayscale(1);opacity:.88}
-#cards-strip [data-art-dots] {display:flex;gap:5px;align-items:center;margin-top:4px}
-#cards-strip [data-art-dots] span {width:8px;height:8px;border-radius:50%;border:1px solid currentColor;opacity:.55}
-#cards-strip [data-art-dots] span[data-open="true"] {background:currentColor;opacity:1}
 
-#cards-strip [data-art-placeholder] {font-size:12px;text-align:center;padding:12px;color:#565b55}
-@media(prefers-reduced-motion:reduce){#cards-strip [data-verb-art] img{transition:none}}
-</style>
+  <link rel="stylesheet" href="cards.css?v=shared-card-v1">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="page-shell page-shell--desktop mx-auto flex flex-col" data-page="home">
@@ -471,10 +459,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const titleTone = 'text-light-on-surface';
         const subTone = 'text-light-on-surface-variant';
 
-        card.className = `group relative shrink-0 w-52 overflow-hidden rounded-tl-arch rounded-tr-sm rounded-b-sm min-h-80 flex flex-col justify-end transition-transform duration-surface-enter ease-out hover:-translate-y-2 ${containerTone}`;
+        card.className = `group relative shrink-0 w-52 overflow-hidden verbo-arch-card verbo-art-card min-h-80 flex flex-col justify-end transition-transform duration-surface-enter ease-out hover:-translate-y-2 ${containerTone}`;
         card.innerHTML = `
           <div data-verb-art><span data-art-placeholder>Картина готовится</span></div>
-          <div class="relative z-10 p-gutter-md ${footerTone} flex flex-col gap-gutter-xs">
+          <div class="relative z-10 p-gutter-md verbo-art-footer ${footerTone} flex flex-col gap-gutter-xs">
             <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ${metaTone}" data-art-label></span>
             <div data-art-dots role="img"></div>
             <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg ${titleTone}">${item.verb}</h2>

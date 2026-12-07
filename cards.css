@@ -1,0 +1,21 @@
+/* Shared Verbo card design, desktop and mobile. */
+:root {--verbo-card-arch:48px;--verbo-card-corner:4px;--verbo-card-surface:#f4f3ee;--verbo-card-ink:#263b32;--verbo-card-muted:#555e55;--verbo-card-border:#d0d4cb;--verbo-card-mat:#e5e2df}
+.verbo-arch-card {border-radius:var(--verbo-card-arch) var(--verbo-card-corner) var(--verbo-card-corner) var(--verbo-card-corner)!important;overflow:hidden;min-width:0}
+.verbo-art-card {background:var(--verbo-card-surface)!important;color:var(--verbo-card-ink)!important;border:1px solid var(--verbo-card-border)}
+.verbo-art-card :is(.verbo-art-footer,.guest-museum-footer) {background:var(--verbo-card-surface)!important;color:var(--verbo-card-ink)!important;border-top:1px solid var(--verbo-card-border);flex-shrink:0;position:relative}
+.verbo-art-card :is(.verbo-art-footer,.guest-museum-footer) :is(h2,h3,span,a) {color:inherit!important}
+.verbo-art-card :is(.verbo-art-footer,.guest-museum-footer) :is([data-design-text-token="mono-sm"],[data-design-text-token="label-sm"]) {color:var(--verbo-card-muted)!important}
+[data-verbo-art-frame],[data-verb-art] {position:relative;display:grid;place-items:center;flex:1 1 0;min-height:100px;min-width:0;width:100%;overflow:hidden;background:var(--verbo-card-mat)}
+[data-verbo-art-frame] img,[data-verb-art] img {box-sizing:border-box;display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:8px 6px 6px 15px;object-fit:contain;object-position:center}
+[data-verbo-art-frame] img {cursor:zoom-in}
+[data-verb-art] {min-height:130px}
+[data-verb-art] img {transition:filter .45s ease,opacity .45s ease}
+[data-art-state="locked"] [data-verb-art] img {filter:grayscale(1);opacity:.72}
+[data-art-state="progress"] [data-verb-art] img {filter:grayscale(var(--art-gray,.65));opacity:.92}
+[data-art-state="completed"] [data-verb-art] img {filter:none;opacity:1}
+[data-art-state="mastered"] [data-verb-art] img {filter:grayscale(1);opacity:.88}
+[data-art-dots] {display:flex;gap:5px;align-items:center;margin-top:4px}
+[data-art-dots] span {width:8px;height:8px;border-radius:50%;border:1px solid currentColor;opacity:.55}
+[data-art-dots] span[data-open="true"] {background:currentColor;opacity:1}
+[data-art-placeholder] {font-size:12px;text-align:center;padding:12px;color:var(--verbo-card-muted)}
+@media(prefers-reduced-motion:reduce){[data-verb-art] img{transition:none}}

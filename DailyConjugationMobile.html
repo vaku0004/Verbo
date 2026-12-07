@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
   <script src="catalog.js?v=300-v1"></script>
-  <script src="gallery-posters.js?v=300-v1"></script>
+  <script src="gallery-posters.js?v=shared-card-v1"></script>
   <script>window.VerboMobile = true;
     const preferMobile = matchMedia('(max-width: 767px)').matches;
     const deviceChoice = new URLSearchParams(location.search).get('view');
@@ -194,7 +194,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 .verbo-hint-back .verbo-hint-chips[data-formula="true"]{grid-template-columns:1fr;}
 .verbo-hint-back .verbo-mini-hint{border:0;padding:0;background:transparent;gap:12px;}
 @media(prefers-reduced-motion:reduce){.verbo-hint-face{transition:none;}}
-</style></head>
+</style>  <link rel="stylesheet" href="cards.css?v=shared-card-v1">
+</head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="lesson-shell lesson-shell--mobile flex flex-col mx-auto">
 
@@ -549,7 +550,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           front.setAttribute('data-component-id', 'card-outlined');
           front.setAttribute('data-component-type', 'card');
           front.setAttribute('data-component-variant', 'outlined');
-          front.className = 'flex flex-col justify-between p-gutter-md rounded-tl-arch rounded-tr-sm rounded-b-sm border border-light-outline-variant bg-light-surface-container-lowest gap-gutter-sm';
+          front.className = 'flex flex-col justify-between p-gutter-md verbo-arch-card border border-light-outline-variant bg-light-surface-container-lowest gap-gutter-sm';
 
           const header = document.createElement('header');
           header.className = 'pt-gutter-sm pb-gutter-sm border-b border-light-outline-variant flex items-center justify-between gap-gutter-xs';
@@ -749,7 +750,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           back.setAttribute('data-component-id', 'card-action');
           back.setAttribute('data-component-type', 'card');
           back.setAttribute('data-component-variant', 'action');
-          back.className = 'relative overflow-hidden flex flex-col justify-end rounded-tl-arch rounded-tr-sm rounded-b-sm bg-light-primary-container text-light-on-primary min-h-80';
+          back.className = 'relative overflow-hidden flex flex-col justify-end verbo-arch-card bg-light-primary-container text-light-on-primary min-h-80';
 
           const img = document.createElement('img');
           img.src = tense.image;
