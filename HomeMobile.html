@@ -320,7 +320,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     // Fixed bonus artwork only: never substitute an unrelated painting.
-    const labelCatalog = fetch('./art-collection.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+    const labelCatalog = fetch('./art-collection.json?v=47746162946',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
     function decorateVerbLabel(card,item) {
       const status=Verbo.status(item.verb);
       const n=Verbo.tenseIds.filter(t=>Verbo.cards(item.verb)[t]?.unlocked).length;
