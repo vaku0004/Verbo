@@ -177,8 +177,9 @@ html { scrollbar-gutter: stable; }
   bottom: 0;
   width: 22px;
   height: 22px;
-  background: #fff;
+  background: linear-gradient(142deg, #c6c3bf 16%, #f4f3f1 56%, #fff 76%);
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  clip-path: path("M 22 0 C 21 9 13 17 0 22 H 22 Z");
 }
 .verbo-flip-corner:focus-visible {
   outline: 2px solid #fff;
