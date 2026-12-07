@@ -385,8 +385,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         card.innerHTML = `
           <div data-verb-art><span data-art-placeholder>Картина готовится</span></div>
           <div class="relative z-10 p-gutter-md ${footerTone} flex flex-col gap-gutter-xs">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ${metaTone}">${item.verb === todayWord ? 'СЕГОДНЯ' : item.sub.split(' · ')[0]}</span>
-            <span data-art-label class="font-label text-label-sm"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ${metaTone}" data-art-label></span>
             <div data-art-dots role="img"></div>
             <h2 data-design-text-token="headline-md" class="font-display text-headline-md ${titleTone}">${item.verb}</h2>
             <span data-design-text-token="label-sm" class="font-label text-label-sm ${subTone}">${item.sub}</span>
