@@ -153,6 +153,22 @@ html { scrollbar-gutter: stable; }
 .verbo-credit-link{position:relative;display:inline-flex;flex:0 0 20px;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid #a6a6a6;border-radius:50%;color:white;font:12px/1 "Source Code Pro",monospace;text-decoration:none!important;}
 .verbo-credit-tip{display:none;position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;max-width:145px;padding:7px 9px;background:#fff;color:#1c1b1b;border-radius:6px;box-shadow:0 2px 12px #0003;font:12px/1.35 Commissioner,sans-serif;white-space:normal;overflow-wrap:anywhere;z-index:20;text-align:left;}
 .verbo-credit-link:hover .verbo-credit-tip,.verbo-credit-link:focus-visible .verbo-credit-tip,.verbo-credit-link[data-open="true"] .verbo-credit-tip{display:block;}
+
+.verbo-art-footer:has(> .verbo-card-credit) {
+  padding-inline-end: 2.75rem;
+}
+.verbo-art-footer > .verbo-card-credit {
+  position: absolute;
+  inset-block-start: 0.625rem;
+  inset-inline-end: 0.75rem;
+}
+.verbo-card-credit .verbo-credit-tip {
+  bottom: 100%;
+}
+.verbo-card-credit[data-dismissed="true"] .verbo-credit-tip {
+  display: none;
+}
+
 #tense-grid[data-card-layout="mobile"] .verbo-art-footer h2{font-size:14px;}
 
 .verbo-hint-scene{display:grid;grid-template-columns:minmax(0,1fr);perspective:1200px;min-width:0;height:100%;}

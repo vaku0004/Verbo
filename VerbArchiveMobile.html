@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
   <script src="catalog.js?v=200"></script>
-  <script src="gallery-posters.js?v=full-collection-v1"></script>
+  <script src="gallery-posters.js?v=museum-tip-v1"></script>
   <script>
   (() => {
     const fit = window.VerboFitPainting;
@@ -192,7 +192,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [data-page="archive"] #verb-list > button > div { flex-wrap:wrap; }
   }
   </style>
-  <link rel="stylesheet" href="cards.css?v=shared-sizing-v5">
+  <link rel="stylesheet" href="cards.css?v=museum-tip-v1">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="page-shell page-shell--mobile mx-auto flex flex-col" data-page="archive">
@@ -392,7 +392,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           `;
         }
         collectionGridEl.appendChild(card);
-        if (isUnlocked) window.VerboBindPainting(card.querySelector('img'), verbObj.verb+'|'+Verbo.tenseIds[idx], card.lastElementChild);
+        if (isUnlocked) window.VerboBindPainting(card.querySelector('img'), verbObj.verb+'|'+Verbo.tenseIds[idx], card.lastElementChild, {compactCredit: true});
       });
     }
 

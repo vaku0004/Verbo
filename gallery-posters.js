@@ -174,18 +174,71 @@
     }
     img.onclick=open;img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){open(e);}};
   };
-  window.VerboBindPainting = (img,word,creditHost) => {
+  let openCredit = null;
+
+  function closeCredit() {
+    if (openCredit) delete openCredit.dataset.open;
+    openCredit = null;
+  }
+
+  document.addEventListener('pointerdown', event => {
+    if (openCredit && !openCredit.contains(event.target)) closeCredit();
+  });
+
+  function paintingCredit(painting, compact = false) {
+    const link = document.createElement('a');
+    link.href = painting.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const source = painting.source + ' · ' + painting.license;
+    if (!compact) {
+      link.className = 'font-label text-label-sm underline';
+      link.textContent = source;
+      link.title = [painting.title, painting.artist].filter(Boolean).join(' — ');
+      return link;
+    }
+
+    link.className = 'verbo-credit-link verbo-card-credit';
+    link.setAttribute('aria-label', 'Источник картины: ' + source);
+    link.textContent = '?';
+    const tip = document.createElement('span');
+    tip.className = 'verbo-credit-tip';
+    tip.textContent = source;
+    link.appendChild(tip);
+
+    link.addEventListener('click', event => {
+      const touch = event.pointerType === 'touch' || (event.detail > 0 && matchMedia('(hover: none)').matches);
+      if (!touch || openCredit === link) return;
+      event.preventDefault();
+      closeCredit();
+      openCredit = link;
+      link.dataset.open = 'true';
+    });
+    function showAgain() { delete link.dataset.dismissed; }
+    link.addEventListener('pointerenter', showAgain);
+    link.addEventListener('focus', showAgain);
+    link.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      closeCredit();
+      link.dataset.dismissed = 'true';
+    });
+    return link;
+  }
+
+  window.VerboBindPainting = (img,word,creditHost,{compactCredit = false} = {}) => {
     const fallback = img.getAttribute('src');
     window.VerboFitPainting(img,creditHost,null);
     const apply = p => {
       if(!p || !img.isConnected) return;
-      const a = document.createElement('a');
-      a.href=p.url; a.target='_blank'; a.rel='noopener noreferrer';
-      a.className='font-label text-label-sm underline'; a.textContent=p.source+' · '+p.license;
-      a.title=[p.title,p.artist].filter(Boolean).join(' — ');
-      img.addEventListener('error',()=>{img.src=fallback;a.remove();},{once:true});
-      img.src=p.image;img.alt=p.title;img.title=a.title;
-      if(creditHost) creditHost.appendChild(a);
+      const credit = creditHost ? paintingCredit(p, compactCredit) : null;
+      img.addEventListener('error', () => {
+        img.src = fallback;
+        credit?.remove();
+      }, {once: true});
+      img.src = p.image;
+      img.alt = p.title;
+      img.title = [p.title,p.artist].filter(Boolean).join(' — ');
+      if (credit) creditHost.appendChild(credit);
       window.VerboFitPainting(img,creditHost,p);
     };
     const existing=window.VerboPaintingFor(word);
@@ -201,9 +254,14 @@
     if(!img) return;
     window.VerboFitPainting(img,card.lastElementChild,p);
     if(!p) return;
-    img.addEventListener('error',()=>{img.src=item.image;card.querySelector('[data-poster-credit]')?.remove();},{once:true});
-    img.src=p.image; img.alt=p.title; img.loading='lazy';
-
-    const a=document.createElement('a'); a.dataset.posterCredit=''; a.href=p.url; a.target='_blank'; a.rel='noopener noreferrer'; a.className='font-label text-label-sm underline'; a.textContent=p.source+' · '+p.license; a.title=[p.title,p.artist].filter(Boolean).join(' — '); card.lastElementChild.append(a);
+    const credit = paintingCredit(p, true);
+    img.addEventListener('error', () => {
+      img.src = item.image;
+      credit.remove();
+    }, {once: true});
+    img.src = p.image;
+    img.alt = p.title;
+    img.loading = 'lazy';
+    card.lastElementChild.appendChild(credit);
   };
 })();
