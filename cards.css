@@ -84,6 +84,10 @@ html { scrollbar-gutter: stable; }
 }
 .verbo-art-card {background:var(--verbo-card-surface)!important;color:var(--verbo-card-ink)!important;border:1px solid var(--verbo-card-border)}
 .verbo-art-card :is(.verbo-art-footer,.guest-museum-footer) {background:var(--verbo-card-surface)!important;color:var(--verbo-card-ink)!important;border-top:1px solid var(--verbo-card-border);flex-shrink:0;position:relative}
+.verbo-art-card.guest-museum-card,
+.verbo-art-card .guest-museum-footer {
+  border: 0;
+}
 .verbo-art-card :is(.verbo-art-footer,.guest-museum-footer) :is(h2,h3,span:not(button span,.verbo-credit-tip),a) {color:inherit!important}
 .verbo-art-card :is(.verbo-art-footer,.guest-museum-footer) :is([data-design-text-token="mono-sm"],[data-design-text-token="label-sm"]):not(button span) {color:var(--verbo-card-muted)!important}
 [data-verbo-art-frame], [data-verb-art], .guest-museum-art {
