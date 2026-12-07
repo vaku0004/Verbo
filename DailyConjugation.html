@@ -168,7 +168,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="conjugation.js?v=300-v1"></script>
   <script src="interface.js?v=lesson-layout" defer></script>
   <link rel="stylesheet" href="lesson-layout.css?v=shared-sizing-v4">
-<link rel="stylesheet" href="cards.css?v=lesson-fold-v9">
+<link rel="stylesheet" href="cards.css?v=lesson-flip-colors-v10">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="lesson-shell lesson-shell--desktop flex flex-col mx-auto">
@@ -788,7 +788,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             btn.setAttribute('data-component-type', 'button');
             btn.setAttribute('data-component-variant', 'with-icon');
             btn.type = 'button';
-            btn.className = 'w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary transition-colors duration-state-change ease-state-change hover:bg-light-primary';
+            btn.className = 'verbo-show-art w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full transition-colors duration-state-change';
             btn.innerHTML = `<span class="material-symbols-outlined text-title-md" aria-hidden="true">flip</span><span data-design-text-token="label-lg" class="font-label text-label-lg">К картинке</span>`;
             btn.addEventListener('click', () => {
               tense.flipped = true;

@@ -150,6 +150,15 @@ html { scrollbar-gutter: stable; }
 .verbo-art-footer > .verbo-art-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:4px;min-width:0;}
 .verbo-art-heading > div{min-width:0;}
 .verbo-art-footer > button{min-height:26px;}
+.verbo-show-art {
+  background-color: #000;
+  color: #fff;
+}
+@media (hover: hover) {
+  .verbo-show-art:hover {
+    background-color: #701c32;
+  }
+}
 .verbo-art-footer > .verbo-flip-corner {
   position: absolute;
   right: 0;
