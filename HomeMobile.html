@@ -166,6 +166,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css">
+<style>
+#cards-strip [data-verb-art] {position:relative;display:grid;place-items:center;flex:1 1 0;min-height:130px;overflow:hidden;background:#e5e2df}
+#cards-strip [data-verb-art] img {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;transition:filter .45s ease,opacity .45s ease}
+#cards-strip [data-art-state="locked"] img {filter:grayscale(1);opacity:.72}
+#cards-strip [data-art-state="progress"] img {filter:grayscale(var(--art-gray, .65));opacity:.92}
+#cards-strip [data-art-state="completed"] img {filter:none;opacity:1}
+#cards-strip [data-art-state="mastered"] img {filter:grayscale(1);opacity:.88}
+#cards-strip [data-art-dots] {display:flex;gap:5px;align-items:center;margin-top:4px}
+#cards-strip [data-art-dots] span {width:8px;height:8px;border-radius:50%;border:1px solid currentColor;opacity:.55}
+#cards-strip [data-art-dots] span[data-open="true"] {background:currentColor;opacity:1}
+#cards-strip [data-art-state] {border-top-left-radius:8px}
+#cards-strip [data-art-placeholder] {font-size:12px;text-align:center;padding:12px;color:#565b55}
+@media(prefers-reduced-motion:reduce){#cards-strip [data-verb-art] img{transition:none}}
+</style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="page-shell page-shell--mobile mx-auto flex flex-col" data-page="home">
@@ -310,6 +324,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       strip.style.transform = `translateX(-${slideOffset}px)`;
     }
 
+    // Fixed bonus artwork only: never substitute an unrelated painting.
+    const labelCatalog = fetch('./art-collection.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+    function decorateVerbLabel(card,item) {
+      const status=Verbo.status(item.verb);
+      const n=Verbo.tenseIds.filter(t=>Verbo.cards(item.verb)[t]?.unlocked).length;
+      const state=n===6?'completed':status.solved===6?'mastered':status.state==='ahead'?'locked':'progress';
+      card.dataset.artState=state;
+      card.style.setProperty('--art-gray',String(1-n/6));
+      const area=card.querySelector('[data-verb-art]');
+      const dots=card.querySelector('[data-art-dots]');
+      const label=card.querySelector('[data-art-label]');
+      label.textContent=({locked:'В очереди',progress:'В процессе',mastered:'Выучен · бонус закрыт',completed:'Коллекция открыта'})[state]+' · '+n+'/6';
+      for(const t of Verbo.tenseIds){
+        const dot=document.createElement('span');dot.dataset.open=String(Boolean(Verbo.cards(item.verb)[t]?.unlocked));dots.append(dot);
+      }
+      dots.setAttribute('aria-label','Открыто '+n+' из 6 картин');
+      labelCatalog.then(data=>{
+        if(!card.isConnected)return;
+        const p=data?.byKey?.[item.verb+'|bonus'];
+        if(!p||typeof p.image!=='string'||!/^\.?\/?artworks\/[A-C][12]?\/[a-zA-Z0-9_-]+\.webp$/.test(p.image))return;
+        const img=document.createElement('img');
+        img.alt=p.title||'Картина глагола '+item.verb;img.loading='lazy';
+        img.addEventListener('load',()=>area.querySelector('[data-art-placeholder]')?.remove(),{once:true});
+        img.addEventListener('error',()=>img.remove(),{once:true});
+        img.src=p.image;area.append(img);
+      });
+    }
     function renderStrip() {
       strip.innerHTML = '';
       slideOffset = 0;
@@ -342,14 +383,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         card.className = `group relative shrink-0 w-40 overflow-hidden rounded-tl-arch rounded-tr-sm rounded-b-sm min-h-60 flex flex-col justify-end ${containerTone}`;
         card.innerHTML = `
-          <img src="${item.image}" alt="${item.alt}" class="absolute inset-0 w-full h-full object-cover ${baseImgTone}" />
+          <div data-verb-art><span data-art-placeholder>Картина готовится</span></div>
           <div class="relative z-10 p-gutter-md ${footerTone} flex flex-col gap-gutter-xs">
             <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ${metaTone}">${item.meta}</span>
+            <span data-art-label class="font-label text-label-sm"></span>
+            <div data-art-dots role="img"></div>
             <h2 data-design-text-token="headline-md" class="font-display text-headline-md ${titleTone}">${item.verb}</h2>
             <span data-design-text-token="label-sm" class="font-label text-label-sm ${subTone}">${item.sub}</span>
           </div>
         `;
         strip.appendChild(card);
+        decorateVerbLabel(card,item);
       });
     }
 
