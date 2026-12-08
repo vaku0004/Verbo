@@ -1,12 +1,11 @@
 (() => {
   const grid = document.getElementById('gallery-grid');
-  const select = document.getElementById('gallery-order');
+  const sortButtons = [...document.querySelectorAll('[data-gallery-order]')];
   const buttons = [...document.querySelectorAll('[data-gallery-view]')];
   const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
-  const artistOrders = ['artist-asc', 'artist-desc'];
   const initial = Verbo.settings();
   let view = ['hierarchy', 'masonry'].includes(initial.galleryView) ? 'masonry' : 'grid';
-  let order = artistOrders.includes(initial.galleryOrder) ? initial.galleryOrder : 'level';
+  let order = ['artist-asc', 'artist-desc'].includes(initial.galleryOrder) ? 'artist-asc' : 'level';
 
   const { activeAccount, progress } = Verbo.syncStorage;
   const recorded = progress(activeAccount());
@@ -81,7 +80,7 @@
     const artistA = artistOf(a);
     const artistB = artistOf(b);
     if (!artistA || !artistB) return Number(!artistA) - Number(!artistB) || byLevel(a, b);
-    return collator.compare(artistA, artistB) * (order === 'artist-desc' ? -1 : 1) || byLevel(a, b);
+    return collator.compare(artistA, artistB) || byLevel(a, b);
   }
 
   function levelHeading(item) {
@@ -122,13 +121,15 @@
     grid.replaceChildren();
     grid.dataset.layout = view;
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.galleryView === view)));
-    select.value = order;
-    select.disabled = !artworkReady || !items.length;
+    for (const button of sortButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.galleryOrder === order));
+      button.disabled = button.dataset.galleryOrder === 'artist-asc' && (!artworkReady || !items.length);
+    }
     if (!items.length) {
       grid.textContent = 'Пока нет открытых картин. Выполните упражнение, чтобы пополнить коллекцию.';
       return;
     }
-    const byArtist = artworkReady && artistOrders.includes(order);
+    const byArtist = artworkReady && order === 'artist-asc';
     const sorted = [...items].sort(byArtist ? byArtistOrder : byLevel);
     if (view === 'masonry') {
       renderScenes(sorted, byArtist);
@@ -151,12 +152,12 @@
     Verbo.setSetting('galleryView', view);
     render();
   }));
-  select.addEventListener('change', () => {
-    order = select.value;
-
+  sortButtons.forEach(button => button.addEventListener('click', () => {
+    if (order === button.dataset.galleryOrder) return;
+    order = button.dataset.galleryOrder;
     Verbo.setSetting('galleryOrder', order);
     render();
-  });
+  }));
   render();
   if (!artworkReady) window.VerboDecorateGallery(items, () => {
     artworkReady = true;
