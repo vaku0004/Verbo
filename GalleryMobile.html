@@ -169,7 +169,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css?v=shared-sizing-v4">
 
-  <link rel="stylesheet" href="cards.css?v=gallery-view-v1">
+  <link rel="stylesheet" href="cards.css?v=gallery-masonry-v2">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="gallery-shell--mobile min-h-[884px] flex flex-col justify-between mx-auto" data-page="gallery" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -212,7 +212,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="verbo-gallery-controls">
           <div class="verbo-gallery-views" role="group" aria-label="Вид галереи">
             <button type="button" data-gallery-view="grid" aria-pressed="true">Сетка</button>
-            <button type="button" data-gallery-view="hierarchy" aria-pressed="false">Иерархия</button>
+            <button type="button" data-gallery-view="masonry" aria-pressed="false">Masonry Grid</button>
           </div>
           <label class="verbo-gallery-order" for="gallery-order">
             <span>Сортировка</span>
@@ -255,7 +255,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script src="gallery-view.js?v=1"></script>
+  <script src="gallery-view.js?v=2"></script>
 
 
 </body></html>

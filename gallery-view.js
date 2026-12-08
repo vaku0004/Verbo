@@ -5,9 +5,8 @@
   const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
   const artistOrders = ['artist-asc', 'artist-desc'];
   const initial = Verbo.settings();
-  let view = initial.galleryView === 'hierarchy' ? 'hierarchy' : 'grid';
+  let view = ['hierarchy', 'masonry'].includes(initial.galleryView) ? 'masonry' : 'grid';
   let order = artistOrders.includes(initial.galleryOrder) ? initial.galleryOrder : 'level';
-  const expansion = new Map();
 
   const { activeAccount, progress } = Verbo.syncStorage;
   const recorded = progress(activeAccount());
@@ -46,7 +45,7 @@
     const footer = element('div', '', 'relative z-10 p-gutter-md verbo-art-footer bg-light-primary-container flex flex-col gap-gutter-xs');
     const status = element('span', item.bonus ? 'БОНУС · ОТКРЫТО' : item.level + ' · ОТКРЫТО', 'font-mono text-mono-sm');
     status.dataset.designTextToken = 'mono-sm';
-    const title = element(view === 'hierarchy' ? 'h3' : 'h2', item.verb, 'font-display text-headline-md');
+    const title = element('h2', item.verb, 'font-display text-headline-md');
     title.dataset.designTextToken = 'headline-md';
     const tense = element('span', item.tense, 'font-label text-label-sm');
     tense.dataset.designTextToken = 'label-sm';
@@ -58,6 +57,16 @@
     }
     card.append(img, footer);
     window.VerboApplyPoster(card, item);
+    if (view === 'masonry') {
+      const frame = img.parentElement;
+      const fit = () => {
+        if (img.naturalWidth && img.naturalHeight) {
+          frame.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+        }
+      };
+      img.addEventListener('load', fit);
+      if (img.complete) fit();
+    }
     return card;
   }
 
@@ -83,49 +92,6 @@
     return heading;
   }
 
-  function groups(sorted, keyOf) {
-    const result = new Map();
-    for (const item of sorted) {
-      const key = keyOf(item);
-      if (!result.has(key)) result.set(key, []);
-      result.get(key).push(item);
-    }
-    return result;
-  }
-
-  function section(key, label, count, open) {
-    const details = element('details', '', 'verbo-gallery-branch');
-    details.open = expansion.get(key) ?? open;
-    const summary = element('summary', '', 'font-label text-label-lg');
-    summary.append(element('span', label), element('span', String(count), 'verbo-gallery-group-count font-mono text-mono-sm'));
-    details.appendChild(summary);
-    details.addEventListener('toggle', () => { if (details.isConnected) expansion.set(key, details.open); });
-    return details;
-  }
-
-  function renderHierarchy(sorted, byArtist) {
-    const top = groups(sorted, item => byArtist ? artistOf(item) : item.level);
-    let firstGroup = true;
-    for (const [key, entries] of top) {
-      const name = byArtist ? key || 'Автор не указан' : key + ' · ' + levelName(entries[0]);
-      const groupKey = (byArtist ? 'artist:' : 'level:') + key;
-      const branch = section(groupKey, name, entries.length, firstGroup);
-      const branchContent = element('div', '', 'verbo-gallery-branch-content');
-      let firstVerb = true;
-      for (const [verb, cards] of groups(entries, item => item.verb)) {
-        const sub = section(groupKey + '|verb:' + verb, verb, cards.length, firstGroup && firstVerb);
-        const body = element('div', '', 'verbo-gallery-branch-content verbo-card-grid grid items-stretch');
-        cards.forEach(item => body.appendChild(artworkCard(item, false)));
-        sub.appendChild(body);
-        branchContent.appendChild(sub);
-        firstVerb = false;
-      }
-      branch.appendChild(branchContent);
-      grid.appendChild(branch);
-      firstGroup = false;
-    }
-  }
-
   function render() {
     grid.replaceChildren();
     grid.dataset.layout = view;
@@ -138,10 +104,6 @@
     }
     const byArtist = artworkReady && artistOrders.includes(order);
     const sorted = [...items].sort(byArtist ? byArtistOrder : byLevel);
-    if (view === 'hierarchy') {
-      renderHierarchy(sorted, byArtist);
-      return;
-    }
     let level = '';
     for (const item of sorted) {
       if (!byArtist && item.level !== level) {
