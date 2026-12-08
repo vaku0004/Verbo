@@ -22,8 +22,7 @@
     });
   });
   let artworkReady = !items.length;
-  const wideCardInterval = grid.dataset.cardLayout === 'desktop' ? 6 : 4;
-  const masonryObserver = new ResizeObserver(positionMasonry);
+  let sceneIndex = 0;
 
   document.querySelectorAll('[data-verbo-art-count]').forEach(label => {
     label.textContent = items.length + ' ОТКРЫТО';
@@ -94,57 +93,81 @@
     return heading;
   }
 
-  function positionMasonry() {
-    const style = getComputedStyle(grid);
-    const columns = Number(style.getPropertyValue('--verbo-card-columns'));
-    const gap = parseFloat(style.columnGap);
-    const avoidRepeats = grid.dataset.cardLayout === 'desktop' && columns === 3;
-    const columnState = Array.from({ length: columns }, () => ({ bottom: 0 }));
-    let previousTop = 0;
-    let previousColumn = -1;
+  function sceneArtwork(scene, items, byArtist) {
+    const cards = items.map(item => artworkCard(item, byArtist));
+    const images = cards.map(card => card.querySelector('img'));
+    const preferred = cards.length === 3 ? 1 : 0;
 
-    const entries = [...grid.children].map(element => {
-      const card = element.matches('article');
-      const image = card && element.querySelector('[data-verbo-art-frame] img');
-      return {
-        element,
-        artwork: image && (image.currentSrc || image.src),
-        span: card ? Math.min(element.hasAttribute('data-masonry-wide') ? 2 : 1, columns) : columns,
-        height: Math.ceil(element.getBoundingClientRect().height)
-      };
+    function arrange(featured) {
+      const sides = cards.filter((_, index) => index !== featured);
+      cards[featured].dataset.galleryPlace = 'featured';
+      if (sides[0]) sides[0].dataset.galleryPlace = cards.length === 2 ? 'right' : 'left';
+      if (sides[1]) sides[1].dataset.galleryPlace = 'right';
+    }
+
+    function chooseLandscape() {
+      if (!images.every(image => image.complete)) return;
+      const isLandscape = image => image.naturalWidth > image.naturalHeight;
+      const landscape = isLandscape(images[preferred]) ? preferred : images.findIndex(isLandscape);
+      arrange(landscape < 0 ? preferred : landscape);
+    }
+
+    arrange(preferred);
+    for (const image of images) {
+      image.addEventListener('load', chooseLandscape);
+      image.addEventListener('error', chooseLandscape);
+    }
+    scene.replaceChildren(...cards);
+    chooseLandscape();
+  }
+
+  function renderScenes(sorted, byArtist) {
+    const scenes = [];
+    for (const item of sorted) {
+      const last = scenes.at(-1);
+      if (!last || last.length === 3 || (!byArtist && last[0].level !== item.level)) scenes.push([item]);
+      else last.push(item);
+    }
+
+    const heading = element('div');
+    const scene = element('div', '', 'verbo-gallery-scene');
+    const controls = element('div', '', 'verbo-gallery-scene-controls');
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', 'Переключение картин');
+    const position = element('span');
+    position.setAttribute('role', 'status');
+    const previous = element('button', '←');
+    previous.type = 'button';
+    previous.setAttribute('aria-label', 'Предыдущая группа картин');
+    const next = element('button', '→');
+    next.type = 'button';
+    next.setAttribute('aria-label', 'Следующая группа картин');
+    controls.append(previous, position, next);
+
+    function showScene() {
+      const items = scenes[sceneIndex];
+      if (!byArtist) heading.replaceChildren(levelHeading(items[0]));
+      sceneArtwork(scene, items, byArtist);
+      position.textContent = (sceneIndex + 1) + ' / ' + scenes.length;
+    }
+
+    previous.addEventListener('click', () => {
+      sceneIndex = (sceneIndex + scenes.length - 1) % scenes.length;
+      showScene();
+    });
+    next.addEventListener('click', () => {
+      sceneIndex = (sceneIndex + 1) % scenes.length;
+      showScene();
     });
 
-    for (const { element, artwork, span, height } of entries) {
-      let placement;
-      for (let start = 0; start <= columns - span; start++) {
-        const occupied = columnState.slice(start, start + span);
-        const earliest = start <= previousColumn ? previousTop + 1 : previousTop;
-        const top = Math.max(earliest, ...occupied.map(column => column.bottom));
-        const repeatsPainting = avoidRepeats && Boolean(artwork) && occupied.some(column => column.artwork === artwork && column.artworkRun >= 2);
-        if (!placement || (placement.repeatsPainting && !repeatsPainting) ||
-            (placement.repeatsPainting === repeatsPainting && top < placement.top)) {
-          placement = { start, top, occupied, repeatsPainting };
-        }
-      }
-
-      const { start, top, occupied } = placement;
-      const bottom = top + height + gap;
-      element.style.setProperty('--gallery-card-top', top + 'px');
-      element.style.setProperty('--gallery-card-column', start);
-      for (const column of occupied) {
-        column.bottom = bottom;
-        column.artworkRun = artwork && column.artwork === artwork ? column.artworkRun + 1 : 1;
-        column.artwork = artwork;
-      }
-      previousTop = top;
-      previousColumn = start;
-    }
-    grid.style.height = Math.max(...columnState.map(column => column.bottom)) - gap + 'px';
+    sceneIndex = Math.min(sceneIndex, scenes.length - 1);
+    if (!byArtist) grid.appendChild(heading);
+    grid.appendChild(scene);
+    if (scenes.length > 1) grid.appendChild(controls);
+    showScene();
   }
 
   function render() {
-    masonryObserver.disconnect();
-    grid.style.removeProperty('height');
     grid.replaceChildren();
     grid.dataset.layout = view;
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.galleryView === view)));
@@ -156,33 +179,30 @@
     }
     const byArtist = artworkReady && artistOrders.includes(order);
     const sorted = [...items].sort(byArtist ? byArtistOrder : byLevel);
+    if (view === 'masonry') {
+      renderScenes(sorted, byArtist);
+      return;
+    }
     let level = '';
-    let cardIndex = 0;
     for (const item of sorted) {
       if (!byArtist && item.level !== level) {
         level = item.level;
-        cardIndex = 0;
         grid.appendChild(levelHeading(item));
       }
-      const card = artworkCard(item, byArtist);
-      if (view === 'masonry' && cardIndex % wideCardInterval === 0) card.dataset.masonryWide = '';
-      grid.appendChild(card);
-      cardIndex++;
-    }
-    if (view === 'masonry') {
-      positionMasonry();
-      for (const child of grid.children) masonryObserver.observe(child);
+      grid.appendChild(artworkCard(item, byArtist));
     }
   }
 
   buttons.forEach(button => button.addEventListener('click', () => {
     if (view === button.dataset.galleryView) return;
     view = button.dataset.galleryView;
+    sceneIndex = 0;
     Verbo.setSetting('galleryView', view);
     render();
   }));
   select.addEventListener('change', () => {
     order = select.value;
+    sceneIndex = 0;
     Verbo.setSetting('galleryOrder', order);
     render();
   });
