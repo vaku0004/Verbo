@@ -351,8 +351,6 @@ html { scrollbar-gutter: stable; }
 @media (min-width: 64rem) {
   #gallery-grid[data-layout="masonry"][data-card-layout="desktop"] {
     --verbo-card-columns: 3;
-    max-width: 70rem;
-    margin-inline: auto;
   }
 }
 
@@ -367,32 +365,13 @@ html { scrollbar-gutter: stable; }
 }
 
 #gallery-grid[data-layout="masonry"] > article {
-  --gallery-card-width: var(--gallery-column-width);
-  width: var(--gallery-card-width);
+  width: var(--gallery-column-width);
   min-height: 0;
 }
 
 @media (min-width: 36rem) {
   #gallery-grid[data-layout="masonry"] > [data-masonry-wide] {
-    --gallery-card-width: calc(2 * var(--gallery-column-width) + var(--verbo-card-gap));
-  }
-}
-
-@media (min-width: 64rem) {
-  #gallery-grid[data-layout="masonry"][data-card-layout="desktop"] > [data-masonry-compact] {
-    width: calc(0.86 * var(--gallery-card-width));
-    margin-left: calc(0.07 * var(--gallery-card-width));
-  }
-}
-
-@media (max-width: 35.999rem) {
-  #gallery-grid[data-layout="masonry"] > article:not([data-masonry-wide]) {
-    width: 84%;
-  }
-
-  #gallery-grid[data-layout="masonry"] > article:not([data-masonry-wide]):nth-of-type(even) {
-    left: auto;
-    right: 0;
+    width: calc(2 * var(--gallery-column-width) + var(--verbo-card-gap));
   }
 }
 
@@ -403,11 +382,11 @@ html { scrollbar-gutter: stable; }
 }
 
 @media (hover: hover) {
-  #gallery-grid[data-layout="masonry"] > article:has(> [data-verbo-art-frame]) {
+  #gallery-grid > article:has(> [data-verbo-art-frame]) {
     border: 0;
   }
 
-  #gallery-grid[data-layout="masonry"] > article > .verbo-art-footer {
+  #gallery-grid > article > .verbo-art-footer {
     position: absolute;
     inset: auto 0 0;
     min-height: 0;
@@ -415,11 +394,11 @@ html { scrollbar-gutter: stable; }
     pointer-events: none;
   }
 
-  #gallery-grid[data-layout="masonry"] > article:is(:hover, :focus-within) > .verbo-art-footer {
+  #gallery-grid > article:is(:hover, :focus-within) > .verbo-art-footer {
     opacity: 1;
   }
 
-  #gallery-grid[data-layout="masonry"] > article:is(:hover, :focus-within) > .verbo-art-footer .verbo-card-credit {
+  #gallery-grid > article:is(:hover, :focus-within) > .verbo-art-footer .verbo-card-credit {
     pointer-events: auto;
   }
 }
