@@ -22,7 +22,7 @@
     });
   });
   let artworkReady = !items.length;
-  let sceneIndex = 0;
+
 
   document.querySelectorAll('[data-verbo-art-count]').forEach(label => {
     label.textContent = items.length + ' ОТКРЫТО';
@@ -59,7 +59,7 @@
     card.append(img, footer);
     window.VerboApplyPoster(card, item);
     if (view === 'masonry') {
-      img.loading = 'eager';
+      img.loading = 'lazy';
       const frame = img.parentElement;
       const fit = () => {
         if (img.naturalWidth && img.naturalHeight) {
@@ -94,79 +94,28 @@
     return heading;
   }
 
-  function sceneArtwork(scene, items, byArtist) {
-    const cards = items.map(item => artworkCard(item, byArtist));
-    const images = cards.map(card => card.querySelector('img'));
-    const preferred = cards.length === 3 ? 1 : 0;
-
-    function arrange(featured) {
-      const sides = cards.filter((_, index) => index !== featured);
-      cards[featured].dataset.galleryPlace = 'featured';
-      if (sides[0]) sides[0].dataset.galleryPlace = cards.length === 2 ? 'right' : 'left';
-      if (sides[1]) sides[1].dataset.galleryPlace = 'right';
-    }
-
-    function chooseLandscape() {
-      if (!images.every(image => image.complete)) return;
-      const ratios = images.map(image => image.naturalHeight ? image.naturalWidth / image.naturalHeight : 0);
-      const landscape = ratios.reduce((best, ratio, index) => ratio > Math.max(1, ratios[best] || 0) ? index : best, preferred);
-      arrange(landscape);
-    }
-
-    scene.dataset.count = String(cards.length);
-    arrange(preferred);
-    for (const image of images) {
-      image.addEventListener('load', chooseLandscape);
-      image.addEventListener('error', chooseLandscape);
-    }
-    scene.replaceChildren(...cards);
-    chooseLandscape();
-  }
-
   function renderScenes(sorted, byArtist) {
-    const scenes = [];
-    for (const item of sorted) {
-      const last = scenes.at(-1);
-      if (!last || last.length === 3 || (!byArtist && last[0].level !== item.level)) scenes.push([item]);
-      else last.push(item);
+    let index = 0;
+    let rowIndex = 0;
+    let level = '';
+    while (index < sorted.length) {
+      const first = sorted[index];
+      if (!byArtist && first.level !== level) {
+        level = first.level;
+        grid.appendChild(levelHeading(first));
+      }
+      const target = rowIndex % 2 === 0 ? 3 : 2;
+      const row = [];
+      while (index < sorted.length && row.length < target &&
+             (byArtist || sorted[index].level === level)) {
+        row.push(sorted[index++]);
+      }
+      const scene = element('div', '', 'verbo-gallery-scene');
+      scene.dataset.count = String(row.length);
+      scene.append(...row.map(item => artworkCard(item, byArtist)));
+      grid.appendChild(scene);
+      rowIndex++;
     }
-
-    const heading = element('div');
-    const scene = element('div', '', 'verbo-gallery-scene');
-    const controls = element('div', '', 'verbo-gallery-scene-controls');
-    controls.setAttribute('role', 'group');
-    controls.setAttribute('aria-label', 'Переключение картин');
-    const position = element('span');
-    position.setAttribute('role', 'status');
-    const previous = element('button', '←');
-    previous.type = 'button';
-    previous.setAttribute('aria-label', 'Предыдущая группа картин');
-    const next = element('button', '→');
-    next.type = 'button';
-    next.setAttribute('aria-label', 'Следующая группа картин');
-    controls.append(previous, position, next);
-
-    function showScene() {
-      const items = scenes[sceneIndex];
-      if (!byArtist) heading.replaceChildren(levelHeading(items[0]));
-      sceneArtwork(scene, items, byArtist);
-      position.textContent = (sceneIndex + 1) + ' / ' + scenes.length;
-    }
-
-    previous.addEventListener('click', () => {
-      sceneIndex = (sceneIndex + scenes.length - 1) % scenes.length;
-      showScene();
-    });
-    next.addEventListener('click', () => {
-      sceneIndex = (sceneIndex + 1) % scenes.length;
-      showScene();
-    });
-
-    sceneIndex = Math.min(sceneIndex, scenes.length - 1);
-    if (!byArtist) grid.appendChild(heading);
-    grid.appendChild(scene);
-    if (scenes.length > 1) grid.appendChild(controls);
-    showScene();
   }
 
   function render() {
@@ -198,13 +147,13 @@
   buttons.forEach(button => button.addEventListener('click', () => {
     if (view === button.dataset.galleryView) return;
     view = button.dataset.galleryView;
-    sceneIndex = 0;
+
     Verbo.setSetting('galleryView', view);
     render();
   }));
   select.addEventListener('change', () => {
     order = select.value;
-    sceneIndex = 0;
+
     Verbo.setSetting('galleryOrder', order);
     render();
   });
