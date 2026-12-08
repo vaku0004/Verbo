@@ -162,12 +162,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const alternate = window.VerboRoutes["profile"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
-  <script src="progress.js?v=row-cooldown-v1"></script>
+  <script src="progress.js?v=firebase-progress-v1"></script>
+  <script type="module" src="firebase-progress.js?v=1"></script>
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css?v=shared-sizing-v4">
   <script src="remember-profile.js?v=1"></script>
-  <script src="google-auth.js?v=remember-v1" defer></script>
+
   <link rel="stylesheet" href="cards.css?v=shared-sizing-v5">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -214,6 +215,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h2 data-verbo-nickname data-design-text-token="headline-md" class="font-display text-headline-md text-light-primary truncate">Локальный профиль</h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant truncate">Прогресс в этом браузере</p>
             <button type="button" id="verbo-google-signout" class="self-start font-label text-label-sm underline underline-offset-4" hidden>Выйти из профиля</button>
+            <a id="verbo-cloud-signin" class="font-label text-label-sm underline underline-offset-4" hidden>Подключить синхронизацию Google</a>
+            <p id="verbo-cloud-status" class="font-label text-label-sm" role="status" hidden></p>
           </div>
         </div>
 

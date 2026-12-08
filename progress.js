@@ -19,18 +19,47 @@ window.Verbo = (() => {
     try { return JSON.parse(localStorage.getItem(storageKey)) || fallback; }
     catch { return fallback; }
   };
-  let memory = read(key, {});
-  let preferences = read(settingsKey, {});
-  const progress = () => read(key, memory);
-  const settings = () => read(settingsKey, preferences);
+  const accountKey = 'verbo:firebase-account:v1';
+  const activeAccount = () => read(accountKey, '');
+  const scoped = (storageKey, uid = activeAccount()) => uid ? storageKey + ':' + uid : storageKey;
+  const cache = new Map();
+  function stored(storageKey) { return read(storageKey, cache.get(storageKey) || {}); }
+  const progress = () => stored(scoped(key));
+  const settings = () => stored(scoped(settingsKey));
   function write(storageKey, data) {
+    cache.set(storageKey, data);
     try { localStorage.setItem(storageKey, JSON.stringify(data)); }
     catch { /* The current page remains usable with in-memory progress. */ }
   }
-  function setSetting(name, value) {
-    preferences = { ...settings(), [name]: value };
-    write(settingsKey, preferences);
+  const dirtyPrefix = uid => 'verbo:cloud-outbox:v1:' + uid + ':';
+  function queue(uid, kind, data) {
+    if (!uid) return;
+    write(dirtyPrefix(uid) + kind, data);
+    window.dispatchEvent(new Event('verbo-cloud-change'));
   }
+  function setSetting(name, value) {
+    const previous = settings();
+    if (Object.is(previous[name], value)) return;
+    const updated = { ...previous, [name]: value };
+    const uid = activeAccount();
+    write(scoped(settingsKey), updated);
+    queue(uid, 'settings', { ...stored(dirtyPrefix(uid) + 'settings'), [name]: value });
+  }
+  function saveVerb(word, cards) {
+    const uid = activeAccount();
+    write(scoped(key), { ...progress(), [word]: cards });
+    queue(uid, 'verb:' + encodeURIComponent(word), cards);
+  }
+  const syncStorage = {
+    activeAccount,
+    activate: uid => write(accountKey, uid || ''),
+    progress: uid => stored(scoped(key, uid)),
+    settings: uid => stored(scoped(settingsKey, uid)),
+    storeProgress: (uid, data) => write(scoped(key, uid), data),
+    storeSettings: (uid, data) => write(scoped(settingsKey, uid), data),
+    queue,
+    dirtyPrefix
+  };
   function day(date = new Date()) {
     return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((part, i) => String(part).padStart(i ? 2 : 4, '0')).join('-');
   }
@@ -83,6 +112,7 @@ window.Verbo = (() => {
       solved: Boolean(card.solved || correct),
       solvedOn: card.solvedOn || (correct ? today : null),
       last: today,
+      updatedAt: Date.now(),
       days: [...new Set([...(card.days || []), today])],
     };
     let updated = result;
@@ -92,23 +122,22 @@ window.Verbo = (() => {
         ...previous,
         attempts: previous.attempts + 1,
         last: today,
+        updatedAt: Date.now(),
         days: [...new Set([...(previous.days || []), today])],
         unlocked: result.unlocked,
         ...(result.unlocked ? { rows: result.rows } : {}),
         ...(result.solved ? {} : { retry: result }),
       };
     }
-    memory = { ...data, [word]: { ...verb, [tenseId]: updated } };
-    write(key, memory);
+    saveVerb(word, { ...verb, [tenseId]: updated });
     return updated;
   }
   function retryCard(word, tenseId) {
     const data = progress();
     const card = data[word]?.[tenseId];
     if (!canPractice(word) || !card?.solved || card.unlocked || card.retry) return null;
-    const updated = { ...card, retry: { first: day(), unlocked: false, attempts: 0 } };
-    memory = { ...data, [word]: { ...data[word], [tenseId]: updated } };
-    write(key, memory);
+    const updated = { ...card, updatedAt: Date.now(), retry: { first: day(), unlocked: false, attempts: 0 } };
+    saveVerb(word, { ...data[word], [tenseId]: updated });
     return updated;
   }
   function restoreForms(forms, card, now = Date.now()) {
@@ -254,5 +283,5 @@ window.Verbo = (() => {
   }
   return { archive, cards, catalog, allCatalog, day, entry, groupNames, link, names, record, requestedWord, roadmapCards, restoreForms, expireErrors, rowRetryAt, reviewWords,
     setSetting, settings, startDaily, stats, status, streak, todaysVerb, tenseIds,
-    levels, unlockPercent, groupOrder, levelProgress, unlockedLevels, canPractice, practiceVerbs, nextVerb, retryCard };
+    levels, unlockPercent, groupOrder, levelProgress, unlockedLevels, canPractice, practiceVerbs, nextVerb, retryCard, syncStorage };
 })();

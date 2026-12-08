@@ -162,12 +162,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const alternate = window.VerboRoutes["auth"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
-  <script src="progress.js?v=row-cooldown-v1"></script>
+  <script src="progress.js?v=firebase-progress-v1"></script>
+  <script type="module" src="firebase-progress.js?v=1"></script>
   <script src="conjugation.js"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css?v=shared-sizing-v4">
-  <script src="google-auth-config.js?v=13bf9eb" defer></script>
-  <script src="google-auth.js" defer></script>
+
+
 <script src="remember-profile.js?v=1"></script>
 <script>window.VerboRememberedProfile.guard();</script>
   <link rel="stylesheet" href="cards.css?v=shared-sizing-v5">
@@ -363,7 +364,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('lbl-tab-login').textContent = 'Мой профиль';
       document.getElementById('lbl-tab-register').textContent = 'Выбрать цель';
       document.getElementById('auth-title').textContent = 'Профиль Verbo';
-      document.getElementById('auth-sub').textContent = 'Имя и прогресс хранятся в этом браузере.';
+      document.getElementById('auth-sub').textContent = 'В Google-аккаунте прогресс синхронизируется между устройствами. Локальный профиль сохраняется в этом браузере.';
       document.getElementById('lbl-email').textContent = 'Имя';
       document.getElementById('lbl-level').textContent = 'Целевой уровень';
       document.getElementById('lbl-submit').textContent = 'Перейти к тренировкам';
