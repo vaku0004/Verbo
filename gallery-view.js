@@ -44,7 +44,8 @@
     const title = element('h3', painting?.title?.trim() || fallbackTitle, 'font-display text-headline-md');
     title.dataset.designTextToken = 'headline-md';
     footer.appendChild(title);
-    const details = [painting?.artist?.trim(), String(painting?.year ?? '').trim()].filter(Boolean);
+    const year = String(painting?.year ?? '').trim().replace(/^(\d{4})-\d{2}-\d{2}$/, '$1');
+    const details = [painting?.artist?.trim(), year].filter(Boolean);
     if (details.length) {
       const credit = element('span', details.join(' · '), 'font-label text-label-sm');
       credit.dataset.designTextToken = 'label-sm';
