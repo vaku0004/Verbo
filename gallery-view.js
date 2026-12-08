@@ -1,11 +1,9 @@
 (() => {
   const grid = document.getElementById('gallery-grid');
-  const sortButtons = [...document.querySelectorAll('[data-gallery-order]')];
   const buttons = [...document.querySelectorAll('[data-gallery-view]')];
   const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
   const initial = Verbo.settings();
   let view = ['hierarchy', 'masonry'].includes(initial.galleryView) ? 'masonry' : 'grid';
-  let order = ['artist-asc', 'artist-desc'].includes(initial.galleryOrder) ? 'artist-asc' : 'level';
 
   const { activeAccount, progress } = Verbo.syncStorage;
   const recorded = progress(activeAccount());
@@ -20,8 +18,6 @@
         tense: bonus ? 'Бонусная картина' : Verbo.names[index], image: window.VerboArt[index % 6] };
     });
   });
-  let artworkReady = !items.length;
-
 
   document.querySelectorAll('[data-verbo-art-count]').forEach(label => {
     label.textContent = items.length + ' ОТКРЫТО';
@@ -43,13 +39,23 @@
     img.src = item.image;
     img.alt = item.verb + ' — ' + item.tense;
     const footer = element('div', '', 'relative z-10 p-gutter-md verbo-art-footer bg-light-primary-container flex flex-col gap-gutter-xs');
-    const status = element('span', item.bonus ? 'БОНУС · ОТКРЫТО' : item.level + ' · ОТКРЫТО', 'font-mono text-mono-sm');
-    status.dataset.designTextToken = 'mono-sm';
-    const title = element('h3', item.verb, 'font-display text-headline-md');
+    const painting = item.poster;
+    const fallbackTitle = item.verb + ' — ' + item.tense;
+    const title = element('h3', painting?.title?.trim() || fallbackTitle, 'font-display text-headline-md');
     title.dataset.designTextToken = 'headline-md';
-    const tense = element('span', item.tense, 'font-label text-label-sm');
-    tense.dataset.designTextToken = 'label-sm';
-    footer.append(status, title, tense);
+    footer.appendChild(title);
+    const details = [painting?.artist?.trim(), String(painting?.year ?? '').trim()].filter(Boolean);
+    if (details.length) {
+      const credit = element('span', details.join(' · '), 'font-label text-label-sm');
+      credit.dataset.designTextToken = 'label-sm';
+      footer.appendChild(credit);
+      img.addEventListener('error', () => credit.remove(), { once: true });
+    }
+    if (painting) img.addEventListener('error', () => {
+      title.textContent = fallbackTitle;
+      img.alt = fallbackTitle;
+    }, { once: true });
+
     card.append(img, footer);
     window.VerboApplyPoster(card, item);
     if (view === 'masonry') {
@@ -66,18 +72,10 @@
     return card;
   }
 
-  const artistOf = item => item.poster?.artist?.trim() || '';
   const levelName = item => window.VerboMuseumFor(item.verb)?.movement || item.level;
   function byLevel(a, b) {
     return collator.compare(a.level, b.level) || a.verbIndex - b.verbIndex || a.index - b.index;
   }
-  function byArtistOrder(a, b) {
-    const artistA = artistOf(a);
-    const artistB = artistOf(b);
-    if (!artistA || !artistB) return Number(!artistA) - Number(!artistB) || byLevel(a, b);
-    return collator.compare(artistA, artistB) || byLevel(a, b);
-  }
-
   function levelHeading(item) {
     const heading = element('div', '', 'verbo-gallery-level');
     const verbs = Verbo.catalog.filter(verb => verb.level === item.level);
@@ -88,10 +86,10 @@
     return heading;
   }
 
-  function galleryGroups(sorted, byArtist) {
+  function galleryGroups(sorted) {
     const groups = [];
     for (const item of sorted) {
-      const key = byArtist ? artistOf(item) : item.level;
+      const key = item.level;
       const group = groups.at(-1);
       if (group && group.key === key) group.items.push(item);
       else groups.push({ key, items: [item] });
@@ -99,16 +97,10 @@
     return groups;
   }
 
-  function artistHeading(artist) {
-    const heading = element('div', '', 'verbo-gallery-level');
-    heading.appendChild(element('h2', artist || 'Автор не указан', 'font-display text-headline-lg'));
-    return heading;
-  }
-
-  function renderGroups(sorted, byArtist) {
+  function renderGroups(sorted) {
     let rowIndex = 0;
-    for (const group of galleryGroups(sorted, byArtist)) {
-      grid.appendChild(byArtist ? artistHeading(group.key) : levelHeading(group.items[0]));
+    for (const group of galleryGroups(sorted)) {
+      grid.appendChild(levelHeading(group.items[0]));
       const cards = group.items.map(artworkCard);
       if (view === 'grid') {
         for (const card of cards) grid.appendChild(card);
@@ -133,18 +125,11 @@
     grid.replaceChildren();
     grid.dataset.layout = view;
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.galleryView === view)));
-    for (const button of sortButtons) {
-      button.setAttribute('aria-pressed', String(button.dataset.galleryOrder === order));
-      button.disabled = button.dataset.galleryOrder === 'artist-asc' && (!artworkReady || !items.length);
-    }
     if (!items.length) {
       grid.textContent = 'Пока нет открытых картин. Выполните упражнение, чтобы пополнить коллекцию.';
       return;
     }
-    const byArtist = artworkReady && order === 'artist-asc';
-    const sorted = [...items].sort(byArtist ? byArtistOrder : byLevel);
-    grid.dataset.order = byArtist ? 'artist' : 'level';
-    renderGroups(sorted, byArtist);
+    renderGroups([...items].sort(byLevel));
   }
 
   buttons.forEach(button => button.addEventListener('click', () => {
@@ -154,15 +139,6 @@
     Verbo.setSetting('galleryView', view);
     render();
   }));
-  sortButtons.forEach(button => button.addEventListener('click', () => {
-    if (order === button.dataset.galleryOrder) return;
-    order = button.dataset.galleryOrder;
-    Verbo.setSetting('galleryOrder', order);
-    render();
-  }));
   render();
-  if (!artworkReady) window.VerboDecorateGallery(items, () => {
-    artworkReady = true;
-    render();
-  });
+  if (items.length) window.VerboDecorateGallery(items, render);
 })();
