@@ -22,6 +22,7 @@
     });
   });
   let artworkReady = !items.length;
+  const masonryObserver = new ResizeObserver(positionMasonry);
 
   document.querySelectorAll('[data-verbo-art-count]').forEach(label => {
     label.textContent = items.length + ' ОТКРЫТО';
@@ -92,7 +93,44 @@
     return heading;
   }
 
+  function positionMasonry() {
+    const style = getComputedStyle(grid);
+    const columns = Number(style.getPropertyValue('--verbo-card-columns'));
+    const gap = parseFloat(style.columnGap);
+    const bottoms = Array(columns).fill(0);
+    let previousTop = 0;
+    let previousColumn = -1;
+
+    const cards = [...grid.children].map(element => ({
+      element,
+      height: Math.ceil(element.getBoundingClientRect().height),
+      span: element.matches('article') ? Math.min(element.hasAttribute('data-masonry-wide') ? 2 : 1, columns) : columns
+    }));
+
+    for (const { element, height, span } of cards) {
+      let top = Infinity;
+      let column = 0;
+      for (let start = 0; start <= columns - span; start++) {
+        const earliest = start <= previousColumn ? previousTop + 1 : previousTop;
+        const available = Math.max(earliest, ...bottoms.slice(start, start + span));
+        if (available < top) {
+          top = available;
+          column = start;
+        }
+      }
+
+      element.style.setProperty('--gallery-card-top', top + 'px');
+      element.style.setProperty('--gallery-card-column', column);
+      bottoms.fill(top + height + gap, column, column + span);
+      previousTop = top;
+      previousColumn = column;
+    }
+    grid.style.height = Math.max(0, ...bottoms) - gap + 'px';
+  }
+
   function render() {
+    masonryObserver.disconnect();
+    grid.style.removeProperty('height');
     grid.replaceChildren();
     grid.dataset.layout = view;
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.galleryView === view)));
@@ -105,12 +143,21 @@
     const byArtist = artworkReady && artistOrders.includes(order);
     const sorted = [...items].sort(byArtist ? byArtistOrder : byLevel);
     let level = '';
+    let cardIndex = 0;
     for (const item of sorted) {
       if (!byArtist && item.level !== level) {
         level = item.level;
+        cardIndex = 0;
         grid.appendChild(levelHeading(item));
       }
-      grid.appendChild(artworkCard(item, byArtist));
+      const card = artworkCard(item, byArtist);
+      if (view === 'masonry' && cardIndex % 4 === 0) card.dataset.masonryWide = '';
+      grid.appendChild(card);
+      cardIndex++;
+    }
+    if (view === 'masonry') {
+      positionMasonry();
+      for (const child of grid.children) masonryObserver.observe(child);
     }
   }
 
