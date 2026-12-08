@@ -163,8 +163,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const alternate = window.VerboRoutes["lesson"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
-  <script src="progress.js?v=firebase-progress-v1"></script>
-  <script type="module" src="firebase-progress.js?v=1"></script>
+  <script src="progress.js?v=completed-cards-v1"></script>
+  <script type="module" src="firebase-progress.js?v=completed-cards-v1"></script>
   <script src="lesson-input.js?v=3"></script>
   <script src="conjugation.js?v=300-v1"></script>
   <script src="interface.js?v=lesson-layout" defer></script>
@@ -248,7 +248,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant pt-gutter-sm">®</span>
           </div>
           <p data-design-text-token="body-lg" class="lesson-rules font-body text-body-lg text-light-on-surface-variant text-pretty">
-            Проверяйте формы по одной или все сразу. Верные ответы сохраняются, а ошибочные поля очистятся на следующий день. Решите карточку без ошибок, чтобы открыть иллюстрацию.
+            Проверяйте формы по одной или все сразу. Верные ответы сохраняются. Картина открывается сразу после проверки последней верной формы. После ошибки строка снова доступна через 24 часа.
           </p>
 
           <div class="flex items-center justify-center gap-gutter-sm">
@@ -515,9 +515,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const result = Verbo.cards(item.word)[tense.id];
           const hint = Conjugation.hint(item.word, item.group, index);
           return {
-            ...tense, forms: Verbo.restoreForms(forms[index], result?.retry || result), solved: Boolean(result?.solved),
+            ...tense, forms: Verbo.restoreForms(forms[index], result), solved: Boolean(result?.solved),
             unlocked: Boolean(result?.unlocked), flipped: Boolean(result?.unlocked),
-            locked: Boolean(result?.solved && !result.retry), showHint: false,
+            locked: Boolean(result?.solved), showHint: false,
             hintRule: hint.rule, hintEndings: hint.endings, hintChips: hint.chips, hintLabel: hint.label
           };
         })
@@ -773,9 +773,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 note.replaceChildren('Уровень ' + availableLevel + ' открыт. ', plan);
                 note.hidden = false;
               }
-              const restored = Verbo.restoreForms(tense.forms, result.retry || result);
+              const restored = Verbo.restoreForms(tense.forms, result);
               tense.forms = tense.forms.map((form, i) => (checkedRows[i] || restored[i].review) ? restored[i] : form);
-              tense.locked = result.solved && !result.retry;
+              tense.locked = result.solved;
               tense.solved = result.solved;
               tense.unlocked = result.unlocked;
               tense.flipped = result.unlocked;
@@ -783,7 +783,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               renderCards();
             });
             footer.appendChild(VerboLessonInput.withRetryTooltip(btn, tense));
-          } else if (tense.unlocked) {
+          } else {
             const btn = document.createElement('button');
             btn.setAttribute('data-component-id', 'button-with-icon');
             btn.setAttribute('data-component-type', 'button');
@@ -796,19 +796,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               renderCards();
             });
             footer.appendChild(btn);
-          } else {
-            const retry = document.createElement('button');
-            retry.type = 'button';
-            retry.className = 'w-full px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant font-label text-label-sm';
-            retry.textContent = 'Повторить для открытия картины';
-            retry.addEventListener('click', () => {
-              const result = Verbo.retryCard(VERBS[verbIndex].word, tense.id);
-              if (!result) return;
-              tense.forms = Verbo.restoreForms(tense.forms, result.retry);
-              tense.locked = false;
-              renderCards();
-            });
-            footer.appendChild(retry);
           }
 
           front.appendChild(header);

@@ -1,7 +1,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getFirestore, collection, doc, getDocsFromServer, getDocFromServer, runTransaction } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
-import { mergeVerb } from './study-merge.js';
+import { mergeVerb } from './study-merge.js?v=completed-cards-v1';
 
 const app = initializeApp({"apiKey":"AIzaSyCwQTnACzGbnnqfDt0ysxxC9a-wuCO5iww","authDomain":"verbo-1bfbe.firebaseapp.com","projectId":"verbo-1bfbe","appId":"1:390306791123:web:a68f08db7d4ac3d755de26"});
 const auth = getAuth(app);
@@ -75,9 +75,18 @@ async function pull(uid) {
   const next = { ...prev };
   const settings = { ...prevSettings, ...prefs.data()?.profile,
     ...JSON.parse(localStorage.getItem(storage.dirtyPrefix(uid) + 'settings') || '{}') };
-  remote.forEach(item => { next[item.id] = mergeVerb(item.data().cards, next[item.id]); });
+  const completed = [];
+  remote.forEach(item => {
+    const remoteCards = item.data().cards;
+    const cards = mergeVerb(remoteCards, next[item.id]);
+    next[item.id] = cards;
+    if (Object.entries(remoteCards).some(([id, card]) => !card.unlocked && cards[id]?.unlocked)) {
+      completed.push([item.id, cards]);
+    }
+  });
   storage.storeProgress(uid, next);
   storage.storeSettings(uid, settings);
+  completed.forEach(([word, cards]) => storage.queue(uid, 'verb:' + encodeURIComponent(word), cards));
   localStorage.setItem(refreshKey(uid), String(Date.now()));
   return JSON.stringify(prev) !== JSON.stringify(next) || JSON.stringify(prevSettings) !== JSON.stringify(settings);
 }

@@ -23,7 +23,7 @@
   if (route === 'home' && window.VerboMobile) {
     const rules = document.createElement('p');
     rules.className = 'max-w-lg px-gutter-md font-body text-body-md text-light-on-surface-variant';
-    rules.textContent = 'Первая верная проверка карточки открывает иллюстрацию. После ошибки можно повторить карточку и засчитать её в прогресс.';
+    rules.textContent = 'Картина открывается, когда все формы в карточке верны. Ответы можно проверять в разные дни.';
     document.querySelector('[data-verbo-today-summary]')?.after(rules);
   }
 

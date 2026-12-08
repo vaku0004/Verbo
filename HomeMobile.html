@@ -162,10 +162,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const alternate = window.VerboRoutes["home"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
-  <script src="progress.js?v=firebase-progress-v1"></script>
-  <script type="module" src="firebase-progress.js?v=1"></script>
+  <script src="progress.js?v=completed-cards-v1"></script>
+  <script type="module" src="firebase-progress.js?v=completed-cards-v1"></script>
   <script src="conjugation.js"></script>
-  <script src="interface.js" defer></script>
+  <script src="interface.js?v=completed-cards-v1" defer></script>
   <link rel="stylesheet" href="page-layout.css?v=shared-sizing-v4">
 
   <link rel="stylesheet" href="cards.css?v=shared-sizing-v5">

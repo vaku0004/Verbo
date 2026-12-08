@@ -10,13 +10,18 @@ function mergeRow(saved, local) {
 }
 
 function mergeCard(saved, local) {
-  if (!saved || !local) return local || saved;
+  if (!saved || !local) {
+    const card = local || saved;
+    if (!card || !card.solved || card.unlocked) return card;
+    const { retry, ...completed } = card;
+    return { ...completed, unlocked: true };
+  }
   const a = saved.updatedAt || Date.parse(saved.last) || 0;
   const b = local.updatedAt || Date.parse(local.last) || 0;
   const latest = b > a ? local : saved;
   const unlocked = Boolean(saved.unlocked || local.unlocked);
   const solved = Boolean(saved.solved || local.solved || unlocked);
-  const card = { ...latest, unlocked, solved,
+  const card = { ...latest, unlocked: solved, solved,
     attempts: Math.max(saved.attempts || 0, local.attempts || 0),
     days: [...new Set([...(saved.days || []), ...(local.days || [])])].sort() };
   const dates = { first: earlier(saved.first, local.first), last: later(saved.last, local.last),
@@ -27,7 +32,7 @@ function mergeCard(saved, local) {
   if (card.rows?.length === 6 && card.rows.every(row => row?.correct)) {
     card.solved = true;
     card.hadErrors = Boolean(saved.hadErrors || local.hadErrors);
-    card.unlocked ||= !card.hadErrors;
+    card.unlocked = true;
   }
   if (card.unlocked) delete card.retry;
   return card;

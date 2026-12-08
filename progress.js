@@ -24,7 +24,8 @@ window.Verbo = (() => {
   const scoped = (storageKey, uid = activeAccount()) => uid ? storageKey + ':' + uid : storageKey;
   const cache = new Map();
   function stored(storageKey) { return read(storageKey, cache.get(storageKey) || {}); }
-  const progress = () => stored(scoped(key));
+  const migrated = new Set();
+  const progress = () => progressFor(activeAccount());
   const settings = () => stored(scoped(settingsKey));
   function write(storageKey, data) {
     cache.set(storageKey, data);
@@ -36,6 +37,30 @@ window.Verbo = (() => {
     if (!uid) return;
     write(dirtyPrefix(uid) + kind, data);
     window.dispatchEvent(new Event('verbo-cloud-change'));
+  }
+  function progressFor(uid) {
+    const storageKey = scoped(key, uid);
+    const data = stored(storageKey);
+    if (migrated.has(storageKey)) return data;
+    migrated.add(storageKey);
+
+    const updates = [];
+    for (const [word, cards] of Object.entries(data)) {
+      let updated = cards;
+      for (const [id, card] of Object.entries(cards)) {
+        if (!card.solved || card.unlocked) continue;
+        if (updated === cards) updated = { ...cards };
+        const { retry, ...saved } = card;
+        updated[id] = { ...saved, unlocked: true };
+      }
+      if (updated !== cards) updates.push([word, updated]);
+    }
+    if (!updates.length) return data;
+
+    const upgraded = { ...data, ...Object.fromEntries(updates) };
+    write(storageKey, upgraded);
+    updates.forEach(([word, cards]) => queue(uid, 'verb:' + encodeURIComponent(word), cards));
+    return upgraded;
   }
   function setSetting(name, value) {
     const previous = settings();
@@ -53,7 +78,7 @@ window.Verbo = (() => {
   const syncStorage = {
     activeAccount,
     activate: uid => write(accountKey, uid || ''),
-    progress: uid => stored(scoped(key, uid)),
+    progress: progressFor,
     settings: uid => stored(scoped(settingsKey, uid)),
     storeProgress: (uid, data) => write(scoped(key, uid), data),
     storeSettings: (uid, data) => write(scoped(settingsKey, uid), data),
@@ -81,9 +106,8 @@ window.Verbo = (() => {
     const data = progress();
     const verb = data[word] || {};
     const today = day();
-    const saved = verb[tenseId] || { first: today, unlocked: false, attempts: 0 };
-    if (!canPractice(word)) return saved;
-    const card = saved.retry || saved;
+    const card = verb[tenseId] || { first: today, unlocked: false, attempts: 0 };
+    if (!canPractice(word) || card.solved) return card;
     let rows = card.rows;
     let hadErrors = card.hadErrors ?? (card.attempts > 0 && !card.solved);
     if (checkedRows) {
@@ -92,7 +116,7 @@ window.Verbo = (() => {
         const previous = card.rows?.[index];
         return row && !previous?.correct && rowRetryAt(previous) <= now ? row : null;
       });
-      if (!accepted.some(Boolean)) return saved;
+      if (!accepted.some(Boolean)) return card;
 
       rows = accepted.map((row, index) => {
         if (!row) return card.rows?.[index] ?? null;
@@ -107,7 +131,7 @@ window.Verbo = (() => {
       ...card,
       ...(rows ? { rows } : {}),
       hadErrors,
-      unlocked: card.unlocked || (correct && !hadErrors && !card.solved),
+      unlocked: Boolean(card.unlocked || correct),
       attempts: card.attempts + 1,
       solved: Boolean(card.solved || correct),
       solvedOn: card.solvedOn || (correct ? today : null),
@@ -115,30 +139,8 @@ window.Verbo = (() => {
       updatedAt: Date.now(),
       days: [...new Set([...(card.days || []), today])],
     };
-    let updated = result;
-    if (saved.retry) {
-      const { retry, ...previous } = saved;
-      updated = {
-        ...previous,
-        attempts: previous.attempts + 1,
-        last: today,
-        updatedAt: Date.now(),
-        days: [...new Set([...(previous.days || []), today])],
-        unlocked: result.unlocked,
-        ...(result.unlocked ? { rows: result.rows } : {}),
-        ...(result.solved ? {} : { retry: result }),
-      };
-    }
-    saveVerb(word, { ...verb, [tenseId]: updated });
-    return updated;
-  }
-  function retryCard(word, tenseId) {
-    const data = progress();
-    const card = data[word]?.[tenseId];
-    if (!canPractice(word) || !card?.solved || card.unlocked || card.retry) return null;
-    const updated = { ...card, updatedAt: Date.now(), retry: { first: day(), unlocked: false, attempts: 0 } };
-    saveVerb(word, { ...data[word], [tenseId]: updated });
-    return updated;
+    saveVerb(word, { ...verb, [tenseId]: result });
+    return result;
   }
   function restoreForms(forms, card, now = Date.now()) {
     return forms.map((form, index) => {
@@ -164,8 +166,7 @@ window.Verbo = (() => {
     const now = Date.now();
     return Object.entries(progress()).filter(([word, verb]) => entry(word) &&
       Object.values(verb).some(card => {
-        const practice = card.retry || card;
-        return !practice.solved && practice.rows?.some(row => row?.correct === false && rowRetryAt(row) <= now);
+        return !card.solved && card.rows?.some(row => row?.correct === false && rowRetryAt(row) <= now);
       })
     ).map(([word]) => word);
   }
@@ -283,5 +284,5 @@ window.Verbo = (() => {
   }
   return { archive, cards, catalog, allCatalog, day, entry, groupNames, link, names, record, requestedWord, roadmapCards, restoreForms, expireErrors, rowRetryAt, reviewWords,
     setSetting, settings, startDaily, stats, status, streak, todaysVerb, tenseIds,
-    levels, unlockPercent, groupOrder, levelProgress, unlockedLevels, canPractice, practiceVerbs, nextVerb, retryCard, syncStorage };
+    levels, unlockPercent, groupOrder, levelProgress, unlockedLevels, canPractice, practiceVerbs, nextVerb, syncStorage };
 })();
