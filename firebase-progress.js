@@ -168,8 +168,8 @@ if (signOutButton) {
   }
   if (profile?.name || local || storage.activeAccount()) signOutButton.hidden = false;
   const migrationLink = document.getElementById('verbo-cloud-signin');
-  if (migrationLink && profile?.name && !storage.activeAccount()) {
-    migrationLink.href = Verbo.link('auth');
+  if (migrationLink && (profile?.name || local) && !storage.activeAccount()) {
+    migrationLink.href = Verbo.link('auth') + '?sync=google';
     migrationLink.hidden = false;
   }
   signOutButton.addEventListener('click', async () => {
