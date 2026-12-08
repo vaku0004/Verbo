@@ -71,7 +71,7 @@ html { scrollbar-gutter: stable; }
   gap: 4px;
 }
 
-.verbo-sized-card :is(.verbo-art-footer, .guest-museum-footer) h2 {
+.verbo-sized-card :is(.verbo-art-footer, .guest-museum-footer) :is(h2, h3) {
   overflow-wrap: anywhere;
 }
 
@@ -354,7 +354,15 @@ html { scrollbar-gutter: stable; }
 }
 .verbo-gallery-scene[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
 .verbo-gallery-scene[data-count="3"] > article:last-child { grid-column: 1 / -1; }
+#gallery-grid[data-order="artist"] .verbo-gallery-scene[data-count="1"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 @media (min-width: 48rem) {
+  #gallery-grid[data-order="artist"] .verbo-gallery-scene[data-count="1"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .verbo-gallery-scene[data-count="3"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

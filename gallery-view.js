@@ -34,7 +34,7 @@
     return el;
   }
 
-  function artworkCard(item, byArtist) {
+  function artworkCard(item) {
     const card = element('article', '', 'relative overflow-hidden flex flex-col justify-end verbo-arch-card verbo-art-card bg-light-primary-container text-light-on-primary verbo-sized-card');
     card.dataset.componentId = 'card-action';
     card.dataset.componentType = 'card';
@@ -45,16 +45,11 @@
     const footer = element('div', '', 'relative z-10 p-gutter-md verbo-art-footer bg-light-primary-container flex flex-col gap-gutter-xs');
     const status = element('span', item.bonus ? 'БОНУС · ОТКРЫТО' : item.level + ' · ОТКРЫТО', 'font-mono text-mono-sm');
     status.dataset.designTextToken = 'mono-sm';
-    const title = element('h2', item.verb, 'font-display text-headline-md');
+    const title = element('h3', item.verb, 'font-display text-headline-md');
     title.dataset.designTextToken = 'headline-md';
     const tense = element('span', item.tense, 'font-label text-label-sm');
     tense.dataset.designTextToken = 'label-sm';
     footer.append(status, title, tense);
-    if (byArtist) {
-      const name = element('span', artistOf(item) || 'Автор не указан', 'font-label text-label-sm');
-      name.dataset.designTextToken = 'label-sm';
-      footer.appendChild(name);
-    }
     card.append(img, footer);
     window.VerboApplyPoster(card, item);
     if (view === 'masonry') {
@@ -93,27 +88,44 @@
     return heading;
   }
 
-  function renderScenes(sorted, byArtist) {
-    let index = 0;
+  function galleryGroups(sorted, byArtist) {
+    const groups = [];
+    for (const item of sorted) {
+      const key = byArtist ? artistOf(item) : item.level;
+      const group = groups.at(-1);
+      if (group && group.key === key) group.items.push(item);
+      else groups.push({ key, items: [item] });
+    }
+    return groups;
+  }
+
+  function artistHeading(artist) {
+    const heading = element('div', '', 'verbo-gallery-level');
+    heading.appendChild(element('h2', artist || 'Автор не указан', 'font-display text-headline-lg'));
+    return heading;
+  }
+
+  function renderGroups(sorted, byArtist) {
     let rowIndex = 0;
-    let level = '';
-    while (index < sorted.length) {
-      const first = sorted[index];
-      if (!byArtist && first.level !== level) {
-        level = first.level;
-        grid.appendChild(levelHeading(first));
+    for (const group of galleryGroups(sorted, byArtist)) {
+      grid.appendChild(byArtist ? artistHeading(group.key) : levelHeading(group.items[0]));
+      const cards = group.items.map(artworkCard);
+      if (view === 'grid') {
+        for (const card of cards) grid.appendChild(card);
+        continue;
       }
-      const target = rowIndex % 2 === 0 ? 3 : 2;
-      const row = [];
-      while (index < sorted.length && row.length < target &&
-             (byArtist || sorted[index].level === level)) {
-        row.push(sorted[index++]);
+
+      let index = 0;
+      while (index < cards.length) {
+        const target = rowIndex % 2 === 0 ? 3 : 2;
+        const row = cards.slice(index, index + target);
+        const scene = element('div', '', 'verbo-gallery-scene');
+        scene.dataset.count = String(row.length);
+        scene.append(...row);
+        grid.appendChild(scene);
+        index += row.length;
+        rowIndex++;
       }
-      const scene = element('div', '', 'verbo-gallery-scene');
-      scene.dataset.count = String(row.length);
-      scene.append(...row.map(item => artworkCard(item, byArtist)));
-      grid.appendChild(scene);
-      rowIndex++;
     }
   }
 
@@ -131,18 +143,8 @@
     }
     const byArtist = artworkReady && order === 'artist-asc';
     const sorted = [...items].sort(byArtist ? byArtistOrder : byLevel);
-    if (view === 'masonry') {
-      renderScenes(sorted, byArtist);
-      return;
-    }
-    let level = '';
-    for (const item of sorted) {
-      if (!byArtist && item.level !== level) {
-        level = item.level;
-        grid.appendChild(levelHeading(item));
-      }
-      grid.appendChild(artworkCard(item, byArtist));
-    }
+    grid.dataset.order = byArtist ? 'artist' : 'level';
+    renderGroups(sorted, byArtist);
   }
 
   buttons.forEach(button => button.addEventListener('click', () => {
