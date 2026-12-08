@@ -98,35 +98,62 @@
     const style = getComputedStyle(grid);
     const columns = Number(style.getPropertyValue('--verbo-card-columns'));
     const gap = parseFloat(style.columnGap);
-    const bottoms = Array(columns).fill(0);
+    const varySizes = grid.dataset.cardLayout === 'desktop' && columns === 3;
+    const columnState = Array.from({ length: columns }, () => ({ bottom: 0 }));
     let previousTop = 0;
     let previousColumn = -1;
 
-    const cards = [...grid.children].map(element => ({
-      element,
-      height: Math.ceil(element.getBoundingClientRect().height),
-      span: element.matches('article') ? Math.min(element.hasAttribute('data-masonry-wide') ? 2 : 1, columns) : columns
-    }));
+    const entries = [...grid.children].map(element => {
+      const card = element.matches('article');
+      const image = card && element.querySelector('[data-verbo-art-frame] img');
+      return {
+        element,
+        card,
+        artwork: image && (image.currentSrc || image.src),
+        span: card ? Math.min(element.hasAttribute('data-masonry-wide') ? 2 : 1, columns) : columns
+      };
+    });
+    for (const { element } of entries) element.removeAttribute('data-masonry-compact');
+    for (const entry of entries) entry.height = Math.ceil(entry.element.getBoundingClientRect().height);
 
-    for (const { element, height, span } of cards) {
-      let top = Infinity;
-      let column = 0;
+    if (varySizes) {
+      const cards = entries.filter(entry => entry.card);
+      // Measure both widths in batches so text wrapping is included without a reflow per card.
+      for (const { element } of cards) element.dataset.masonryCompact = '';
+      for (const entry of cards) entry.compactHeight = Math.ceil(entry.element.getBoundingClientRect().height);
+    }
+
+    for (const { element, card, artwork, span, height, compactHeight } of entries) {
+      let placement;
       for (let start = 0; start <= columns - span; start++) {
+        const occupied = columnState.slice(start, start + span);
         const earliest = start <= previousColumn ? previousTop + 1 : previousTop;
-        const available = Math.max(earliest, ...bottoms.slice(start, start + span));
-        if (available < top) {
-          top = available;
-          column = start;
+        const top = Math.max(earliest, ...occupied.map(column => column.bottom));
+        const repeatsPainting = varySizes && Boolean(artwork) && occupied.some(column => column.artwork === artwork && column.artworkRun >= 2);
+        if (!placement || (placement.repeatsPainting && !repeatsPainting) ||
+            (placement.repeatsPainting === repeatsPainting && top < placement.top)) {
+          placement = { start, top, occupied, repeatsPainting };
         }
       }
 
+      const { start, top, occupied } = placement;
+      const compact = varySizes && card && occupied.some(column => column.size === span && column.sizeRun >= 2);
+      const size = compact ? -span : span;
+      const bottom = top + (compact ? compactHeight : height) + gap;
+      element.toggleAttribute('data-masonry-compact', compact);
       element.style.setProperty('--gallery-card-top', top + 'px');
-      element.style.setProperty('--gallery-card-column', column);
-      bottoms.fill(top + height + gap, column, column + span);
+      element.style.setProperty('--gallery-card-column', start);
+      for (const column of occupied) {
+        column.bottom = bottom;
+        column.sizeRun = card && column.size === size ? column.sizeRun + 1 : 1;
+        column.size = card ? size : null;
+        column.artworkRun = artwork && column.artwork === artwork ? column.artworkRun + 1 : 1;
+        column.artwork = artwork;
+      }
       previousTop = top;
-      previousColumn = column;
+      previousColumn = start;
     }
-    grid.style.height = Math.max(0, ...bottoms) - gap + 'px';
+    grid.style.height = Math.max(...columnState.map(column => column.bottom)) - gap + 'px';
   }
 
   function render() {
