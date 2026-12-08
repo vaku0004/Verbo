@@ -22,6 +22,7 @@
     });
   });
   let artworkReady = !items.length;
+  const wideCardInterval = grid.dataset.cardLayout === 'desktop' ? 6 : 4;
   const masonryObserver = new ResizeObserver(positionMasonry);
 
   document.querySelectorAll('[data-verbo-art-count]').forEach(label => {
@@ -151,7 +152,7 @@
         grid.appendChild(levelHeading(item));
       }
       const card = artworkCard(item, byArtist);
-      if (view === 'masonry' && cardIndex % 4 === 0) card.dataset.masonryWide = '';
+      if (view === 'masonry' && cardIndex % wideCardInterval === 0) card.dataset.masonryWide = '';
       grid.appendChild(card);
       cardIndex++;
     }

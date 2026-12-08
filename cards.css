@@ -348,6 +348,21 @@ html { scrollbar-gutter: stable; }
   position: relative;
 }
 
+@media (min-width: 64rem) {
+  #gallery-grid[data-layout="masonry"][data-card-layout="desktop"] {
+    --verbo-card-gap: 1.5rem;
+    max-width: 70rem;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 76rem) {
+  #gallery-grid[data-layout="masonry"][data-card-layout="desktop"] {
+    --verbo-card-columns: 4;
+    --verbo-card-gap: 1.75rem;
+  }
+}
+
 #gallery-grid[data-layout="masonry"] > * {
   position: absolute;
   top: var(--gallery-card-top, 0px);
