@@ -59,6 +59,7 @@
     card.append(img, footer);
     window.VerboApplyPoster(card, item);
     if (view === 'masonry') {
+      img.loading = 'eager';
       const frame = img.parentElement;
       const fit = () => {
         if (img.naturalWidth && img.naturalHeight) {
@@ -107,11 +108,12 @@
 
     function chooseLandscape() {
       if (!images.every(image => image.complete)) return;
-      const isLandscape = image => image.naturalWidth > image.naturalHeight;
-      const landscape = isLandscape(images[preferred]) ? preferred : images.findIndex(isLandscape);
-      arrange(landscape < 0 ? preferred : landscape);
+      const ratios = images.map(image => image.naturalHeight ? image.naturalWidth / image.naturalHeight : 0);
+      const landscape = ratios.reduce((best, ratio, index) => ratio > Math.max(1, ratios[best] || 0) ? index : best, preferred);
+      arrange(landscape);
     }
 
+    scene.dataset.count = String(cards.length);
     arrange(preferred);
     for (const image of images) {
       image.addEventListener('load', chooseLandscape);
