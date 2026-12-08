@@ -164,7 +164,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
   <script src="progress.js?v=completed-cards-v1"></script>
-  <script type="module" src="firebase-progress.js?v=completed-cards-v1"></script>
+  <script type="module" src="firebase-progress.js?v=restore-local-v1"></script>
   <script src="conjugation.js?v=300-v1"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css?v=shared-sizing-v4">
@@ -225,6 +225,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- 6-Column Arch-Cornered Gallery Grid -->
       <section aria-label="Сетка открытых иллюстраций">
+        <button id="verbo-cloud-import" type="button" class="font-label text-label-sm underline underline-offset-4 disabled:opacity-60" hidden>Восстановить карточки из этого браузера</button>
+        <p id="verbo-cloud-status" class="font-label text-label-sm" role="status" hidden></p>
         <div id="gallery-grid" data-card-layout="desktop" class="verbo-card-grid grid items-stretch">
           <!-- Rendered by JS -->
         </div>

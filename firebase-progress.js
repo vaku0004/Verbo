@@ -10,6 +10,7 @@ const storage = Verbo.syncStorage;
 const signIn = document.getElementById('verbo-google-signin');
 const signOutButton = document.getElementById('verbo-google-signout');
 const status = document.getElementById('verbo-google-status') || document.getElementById('verbo-cloud-status');
+const importButton = document.getElementById('verbo-cloud-import');
 const profileKey = 'verbo:google-profile:v1';
 const migrationKey = 'verbo:cloud-imported:v1';
 let signingIn = false;
@@ -117,11 +118,22 @@ function schedule() {
   }).finally(() => { running = null; });
 }
 
-function importLocalProgress(uid) {
-  if (localStorage.getItem(migrationKey)) return;
+function canImportLocalProgress(uid) {
+  const imported = localStorage.getItem(migrationKey);
+  if (imported && imported !== uid) return false;
+  const account = storage.progress(uid);
+  return Object.entries(storage.progress('')).some(([word, cards]) => Verbo.entry(word) &&
+    Object.entries(cards).some(([id, card]) => {
+      const saved = account[word]?.[id];
+      return !saved || (card.unlocked && !saved.unlocked) || (card.solved && !saved.solved)
+        || card.rows?.some((row, index) => row?.correct && !saved.rows?.[index]?.correct);
+    }));
+}
+
+function importLocalProgress(uid, confirmImport = true) {
+  if (!canImportLocalProgress(uid)) return false;
+  if (confirmImport && !window.confirm('Добавить учебный прогресс из этого браузера в этот Google-аккаунт Verbo?')) return false;
   const guest = storage.progress('');
-  if (!Object.keys(guest).length) return;
-  if (!window.confirm('Добавить учебный прогресс из этого браузера в этот Google-аккаунт Verbo?')) return;
   const personal = { ...storage.progress(uid) };
   for (const [word, cards] of Object.entries(guest)) {
     if (!Verbo.entry(word)) continue;
@@ -136,6 +148,30 @@ function importLocalProgress(uid) {
     storage.queue(uid, 'settings', added);
   }
   localStorage.setItem(migrationKey, uid);
+  return true;
+}
+
+if (importButton) {
+  importButton.addEventListener('click', async () => {
+    const uid = auth.currentUser?.uid;
+    if (!uid) return;
+    importButton.disabled = true;
+    signingIn = true;
+    try {
+      await running;
+      if (!importLocalProgress(uid, false)) return;
+      setStatus('Переношу карточки в твой Google-аккаунт…');
+      await flush(uid);
+      location.reload();
+    } catch {
+      setStatus('Карточки восстановлены в этом браузере. Отправлю их в Firebase, когда подключение восстановится.');
+    } finally {
+      signingIn = false;
+      importButton.disabled = false;
+      importButton.hidden = !canImportLocalProgress(uid);
+      schedule();
+    }
+  });
 }
 
 if (signIn) {
@@ -204,6 +240,7 @@ onAuthStateChanged(auth, async user => {
   if (!user) return;
   const old = storage.activeAccount();
   remember(user);
+  if (importButton) importButton.hidden = !canImportLocalProgress(user.uid);
   if (old !== user.uid) {
     try { await pull(user.uid); } catch { /* The account cache remains available. */ }
     location.reload();
