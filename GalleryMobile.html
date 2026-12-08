@@ -169,7 +169,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css?v=shared-sizing-v4">
 
-  <link rel="stylesheet" href="cards.css?v=museum-tip-v1">
+  <link rel="stylesheet" href="cards.css?v=gallery-view-v1">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="gallery-shell--mobile min-h-[884px] flex flex-col justify-between mx-auto" data-page="gallery" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -206,9 +206,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- 2-Column Mobile Arch Gallery Grid -->
-      <section aria-label="Сетка открытых иллюстраций">
+      <section aria-label="Открытые иллюстрации">
         <button id="verbo-cloud-import" type="button" class="font-label text-label-sm underline underline-offset-4 disabled:opacity-60" hidden>Восстановить карточки из этого браузера</button>
         <p id="verbo-cloud-status" class="font-label text-label-sm" role="status" hidden></p>
+        <div class="verbo-gallery-controls">
+          <div class="verbo-gallery-views" role="group" aria-label="Вид галереи">
+            <button type="button" data-gallery-view="grid" aria-pressed="true">Сетка</button>
+            <button type="button" data-gallery-view="hierarchy" aria-pressed="false">Иерархия</button>
+          </div>
+          <label class="verbo-gallery-order" for="gallery-order">
+            <span>Сортировка</span>
+            <select id="gallery-order">
+              <option value="level">По уровням</option>
+              <option value="artist-asc">Художники A–Z</option>
+              <option value="artist-desc">Художники Z–A</option>
+            </select>
+          </label>
+        </div>
         <div id="gallery-grid" data-card-layout="mobile" class="verbo-card-grid grid items-stretch">
           <!-- Rendered by JS -->
         </div>
@@ -241,107 +255,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script>
-    const SILHOUETTES = {
-      swing: `<svg viewBox="0 0 120 160" class="w-20 h-28 text-light-surface-dim" fill="currentColor" aria-hidden="true"><line x1="36" y1="0" x2="36" y2="108" stroke="currentColor" stroke-width="2"/><line x1="84" y1="0" x2="84" y2="108" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="64" r="10"/><path d="M44 76 C44 72 76 72 76 76 L72 108 L48 108 Z"/><rect x="32" y="108" width="56" height="5" rx="2"/></svg>`,
-      tree: `<svg viewBox="0 0 120 160" class="w-20 h-28 text-light-surface-dim" fill="currentColor" aria-hidden="true"><rect x="56" y="96" width="8" height="48"/><circle cx="60" cy="68" r="34"/><circle cx="42" cy="78" r="22"/><circle cx="78" cy="78" r="22"/></svg>`,
-      window: `<svg viewBox="0 0 120 160" class="w-20 h-28 text-light-surface-dim" fill="currentColor" aria-hidden="true"><path d="M28 140 L28 56 A32 32 0 0 1 92 56 L92 140 Z"/><rect x="20" y="140" width="80" height="6" rx="2"/></svg>`,
-      profile: `<svg viewBox="0 0 120 160" class="w-20 h-28 text-light-surface-dim" fill="currentColor" aria-hidden="true"><circle cx="60" cy="54" r="18"/><path d="M36 144 C36 100 84 100 84 144 Z"/></svg>`,
-      prism: `<svg viewBox="0 0 120 160" class="w-20 h-28 text-light-surface-dim" fill="currentColor" aria-hidden="true"><polygon points="60,24 102,126 18,126"/></svg>`,
-      ribbon: `<svg viewBox="0 0 120 160" class="w-20 h-28 text-light-surface-dim" fill="currentColor" aria-hidden="true"><path d="M24 136 C44 96 36 52 68 28 C84 16 96 42 78 68 C60 94 94 112 96 136 Z"/></svg>`
-    };
-
-    const words = Verbo.allCatalog.filter(v=>Verbo.tenseIds.some(t=>Verbo.cards(v.word)[t]?.unlocked)).map(v=>v.word);
-    const silhouettes = Object.keys(SILHOUETTES);
-    const GALLERY_ITEMS = words.flatMap(verb => [...Verbo.tenseIds,'bonus'].map((id, i) => ({
-      verb, tenseId: id, tense: id==='bonus'?'Бонусная картина':Verbo.names[i], level: Verbo.entry(verb).level, image: window.VerboArt[i%6], artist: window.VerboMuseumFor(verb)?.artist || '', bonus:id==='bonus',
-      unlocked: id==='bonus'?Verbo.tenseIds.every(t=>Verbo.cards(verb)[t]?.unlocked):Boolean(Verbo.cards(verb)[id]?.unlocked), silhouette: silhouettes[i % silhouettes.length]
-    }))).filter(item=>item.unlocked);
-    const opened = GALLERY_ITEMS.filter(item => item.unlocked).length;
-    document.querySelectorAll('[data-verbo-art-count]').forEach(el => { el.textContent = opened + ' ОТКРЫТО'; });
-
-    let activeFilter = 'unlocked';
-    const grid = document.getElementById('gallery-grid');
-    const filterBtns = document.querySelectorAll('.gal-filter');
-
-    const counts = { all: ['Все', GALLERY_ITEMS.length], unlocked: ['Открытые', opened], locked: ['Силуэты', GALLERY_ITEMS.length - opened] };
-    filterBtns.forEach(btn => {
-      const [label, count] = counts[btn.dataset.filter];
-      btn.textContent = label + ' (' + count + ')';
-    });
-    function renderGallery() {
-      grid.innerHTML = '';
-      const filtered = GALLERY_ITEMS.filter((item) => {
-        if (activeFilter === 'unlocked') return item.unlocked;
-        if (activeFilter === 'locked') return !item.unlocked;
-        return true;
-      });
-
-      if (!filtered.length) {
-        grid.textContent = 'Пока нет открытых картин. Выполните упражнение, чтобы пополнить коллекцию.';
-        return;
-      }
-      let previous='';
-      filtered.sort((a,b)=>a.level.localeCompare(b.level)||words.indexOf(a.verb)-words.indexOf(b.verb));
-      filtered.forEach((item) => {
-        const key=item.level;
-        if(key!==previous){
-          previous=key; const heading=document.createElement('div'); heading.style.cssText='grid-column:1/-1;padding:12px 0 4px';
-          const title=document.createElement('h2');title.className='font-display text-headline-lg';title.textContent=window.VerboMuseumFor(item.verb)?.movement||item.level;
-          const meta=document.createElement('p');meta.className='font-label text-label-sm';const museum=window.VerboMuseumFor(item.verb);meta.textContent='Уровень '+item.level;
-          const artistVerbs=Verbo.catalog.filter(v=>v.level===item.level);const completed=artistVerbs.filter(v=>Verbo.tenseIds.every(t=>Verbo.cards(v.word)[t]?.unlocked)).length;
-          const progress=document.createElement('p');progress.className='font-label text-label-sm';progress.textContent=completed+' / '+artistVerbs.length+' глаголов полностью открыто';heading.append(title,meta,progress);grid.append(heading);
-        }
-        const card = document.createElement('article');
-        card.setAttribute('data-component-id', item.unlocked ? 'card-action' : 'card-outlined');
-        card.setAttribute('data-component-type', 'card');
-        card.setAttribute('data-component-variant', item.unlocked ? 'action' : 'outlined');
-
-        if (item.unlocked) {
-          card.className = 'relative overflow-hidden flex flex-col justify-end verbo-arch-card verbo-art-card bg-light-primary-container text-light-on-primary verbo-sized-card';
-          card.innerHTML = `
-            <img src="${item.image}" alt="${item.verb} — ${item.tense}" class="absolute inset-0 w-full h-full object-cover" />
-            <div class="relative z-10 p-gutter-sm verbo-art-footer bg-light-primary-container">
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-surface-container-highest block">${item.bonus?'БОНУС · ОТКРЫТО':item.level+' · ОТКРЫТО'}</span>
-              <h2 data-design-text-token="title-lg" class="font-display text-title-lg text-light-on-primary">${item.verb}</h2>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-surface-container-highest">${item.bonus&&!item.unlocked?'Откройте все 6 картин':item.tense}</span>
-            </div>
-          `;
-        } else {
-          card.className = 'relative overflow-hidden flex flex-col justify-between verbo-arch-card border border-light-outline-variant bg-light-surface-container verbo-sized-card';
-          card.innerHTML = `
-            <div class="flex-1 flex items-center justify-center p-gutter-sm">
-              ${SILHOUETTES[item.silhouette]}
-            </div>
-            <div class="p-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low">
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant block">${item.bonus?'БОНУС · 6/6':item.level+' · СИЛУЭТ'}</span>
-              <h2 data-design-text-token="title-lg" class="font-display text-title-lg text-light-on-surface">${item.verb}</h2>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">${item.bonus&&!item.unlocked?'Откройте все 6 картин':item.tense}</span>
-            </div>
-          `;
-        }
-
-        if(item.unlocked) window.VerboApplyPoster(card, item);
-        grid.appendChild(card);
-      });
-    }
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeFilter = btn.getAttribute('data-filter');
-        filterBtns.forEach((b) => {
-          const isActive = b.getAttribute('data-filter') === activeFilter;
-          b.className = isActive
-            ? 'gal-filter px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary'
-            : 'gal-filter px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface';
-        });
-        renderGallery();
-      });
-    });
-
-    renderGallery();
-    if (opened) window.VerboDecorateGallery(GALLERY_ITEMS, renderGallery);
-  </script>
+  <script src="gallery-view.js?v=1"></script>
 
 
 </body></html>
