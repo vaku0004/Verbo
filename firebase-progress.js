@@ -237,7 +237,17 @@ onAuthStateChanged(auth, async user => {
     location.replace(Verbo.link('landing'));
     return;
   }
-  if (!user) return;
+  if (!user) {
+    // A remembered Google profile without a live Firebase session means sync is silently off
+    // (for example on another computer). Send the user to sign-in once per tab session.
+    let staleUid = '';
+    try { staleUid = JSON.parse(localStorage.getItem(profileKey) || 'null')?.uid || ''; } catch { /* ignore */ }
+    if (staleUid && !sessionStorage.getItem('verbo:sync-signin-prompted')) {
+      sessionStorage.setItem('verbo:sync-signin-prompted', '1');
+      location.replace(Verbo.link('auth') + '?sync=google');
+    }
+    return;
+  }
   const old = storage.activeAccount();
   remember(user);
   if (importButton) importButton.hidden = !canImportLocalProgress(user.uid);
