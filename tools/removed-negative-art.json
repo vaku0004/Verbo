@@ -1,0 +1,1059 @@
+{
+ "faire|futur": {
+  "group": "game",
+  "level": "A1",
+  "title": "A Hare and a Leg of Lamb",
+  "artist": "Jean-Baptiste Oudry",
+  "image": "artworks/A1/cma-144743.webp"
+ },
+ "voir|passe": {
+  "group": "game",
+  "level": "A1",
+  "title": "Still Life with Cooking Utensils",
+  "artist": "Jean-Baptiste-Siméon Chardin",
+  "image": "artworks/A1/wikidata-Q104668430.webp"
+ },
+ "parler|present": {
+  "group": "game",
+  "level": "A1",
+  "title": "Still Life with Fowl",
+  "artist": "Jean-Baptiste-Siméon Chardin",
+  "image": "artworks/A1/wikidata-Q104696644.webp"
+ },
+ "attendre|conditionnel": {
+  "group": "game",
+  "level": "A1",
+  "title": "Partridge in a Niche",
+  "artist": "Nicolas de Largillière",
+  "image": "artworks/A1/wikidata-Q104445141.webp"
+ },
+ "partir|imparfait": {
+  "group": "game",
+  "level": "A1",
+  "title": "A Deer Chased by Dogs",
+  "artist": "Jean-Baptiste Oudry",
+  "image": "artworks/A1/wikidata-Q105444124.webp"
+ },
+ "partir|futur": {
+  "group": "game",
+  "level": "A1",
+  "title": "Still-Life with Two Rabbits",
+  "artist": "Jean-Baptiste-Siméon Chardin",
+  "image": "artworks/A1/wikidata-Q105434936.webp"
+ },
+ "entendre|futur": {
+  "group": "game",
+  "level": "A1",
+  "title": "Hawk Attacking Partridges and a Rabbit",
+  "artist": "Jean-Baptiste Oudry",
+  "image": "artworks/A1/wikidata-Q106465345.webp"
+ },
+ "payer|present": {
+  "group": "game",
+  "level": "A1",
+  "title": "Fox in the Poultry Yard",
+  "artist": "Jean-Baptiste Oudry",
+  "image": "artworks/A1/wikidata-Q106465413.webp"
+ },
+ "commencer|passe": {
+  "group": "game",
+  "level": "A1",
+  "title": "Spaniel Pursuing Ducks",
+  "artist": "Jean-Baptiste Oudry",
+  "image": "artworks/A1/wikidata-Q106465482.webp"
+ },
+ "fermer|subjonctif": {
+  "group": "game",
+  "level": "A1",
+  "title": "Still Life with a dead Pheasant and a Hunting Bag",
+  "artist": "Jean-Baptiste-Siméon Chardin",
+  "image": "artworks/A1/wikidata-Q107443352.webp"
+ },
+ "montrer|subjonctif": {
+  "group": "game",
+  "level": "A1",
+  "title": "A Fox in the Farmyard",
+  "artist": "Jean-Baptiste Oudry",
+  "image": "artworks/A1/wikidata-Q107358832.webp"
+ },
+ "se laver|futur": {
+  "group": "game",
+  "level": "A1",
+  "title": "Vanneau huppé pendu par une patte",
+  "artist": "Jean-Baptiste Oudry",
+  "image": "artworks/A1/wikidata-Q109689908.webp"
+ },
+ "rendre|subjonctif": {
+  "group": "game",
+  "level": "A2",
+  "title": "Cat, Weasel, and Rabbit",
+  "artist": "Alexandre-Gabriel Decamps",
+  "image": "artworks/A2/wikidata-Q104774209.webp"
+ },
+ "jeter|conditionnel": {
+  "group": "game",
+  "level": "B1",
+  "title": "After the Hunt",
+  "artist": "Gustave Courbet",
+  "image": "artworks/B1/met-436007.webp"
+ },
+ "plaire|passe": {
+  "group": "game",
+  "level": "B1",
+  "title": "Nature morte",
+  "artist": "Antoine Vollon",
+  "image": "artworks/B1/wikidata-Q115754037.webp"
+ },
+ "atteindre|imparfait": {
+  "group": "game",
+  "level": "B1",
+  "title": "Hunting Dogs with Dead Hare",
+  "artist": "Gustave Courbet",
+  "image": "artworks/B1/met-436014.webp"
+ },
+ "ajouter|bonus": {
+  "group": "game",
+  "level": "B1",
+  "title": "Meat and Legumes",
+  "artist": "François Bonvin",
+  "image": "artworks/B1/wikidata-Q134431071.webp"
+ },
+ "se comporter|conditionnel": {
+  "group": "game",
+  "level": "B1",
+  "title": "A roe deer in the forest",
+  "artist": "Rosa Bonheur",
+  "image": "artworks/B1/wikidata-Q123593771.webp"
+ },
+ "maintenir|conditionnel": {
+  "group": "game",
+  "level": "B2",
+  "title": "Nature morte au héron",
+  "artist": "Frédéric Bazille",
+  "image": "artworks/B2/wikidata-Q115652283.webp"
+ },
+ "lever|conditionnel": {
+  "group": "game",
+  "level": "A2",
+  "title": "Bird Hunting",
+  "artist": "Alexandre-Gabriel Decamps",
+  "image": "artworks/A2/wikidata-Q104774213.webp"
+ },
+ "manger|subjonctif": {
+  "group": "game",
+  "level": "A1",
+  "title": "Dog Pointing Pheasants",
+  "artist": "Jean-Baptiste Oudry",
+  "image": "artworks/A1/wikidata-Q106465404.webp"
+ },
+ "laisser|futur": {
+  "group": "game",
+  "level": "A2",
+  "title": "Departure for the Hunt in the Pontine Marshes",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/nga-129432.webp"
+ },
+ "essayer|futur": {
+  "group": "game",
+  "level": "A2",
+  "title": "Hunting in the Pontine Marshes",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/nga-70970.webp"
+ },
+ "répondre|conditionnel": {
+  "group": "game",
+  "level": "A2",
+  "title": "The Poacher",
+  "artist": "Alexandre-Gabriel Decamps",
+  "image": "artworks/A2/wikidata-Q104774211.webp"
+ },
+ "s’excuser|passe": {
+  "group": "game",
+  "level": "A2",
+  "title": "La Battue en plaine",
+  "artist": "Alexandre-Gabriel Decamps",
+  "image": "artworks/A2/wikidata-Q29862419.webp"
+ },
+ "lever|present": {
+  "group": "game",
+  "level": "A2",
+  "title": "Tiger and Snake",
+  "artist": "Eugène Delacroix",
+  "image": "artworks/A2/nga-195132.webp"
+ },
+ "changer|present": {
+  "group": "game",
+  "level": "A2",
+  "title": "Arabian Stallion Frightened by Two Big Cats",
+  "artist": "Théodore Géricault",
+  "image": "artworks/A2/wikidata-Q106702297.webp"
+ },
+ "s’amuser|imparfait": {
+  "group": "game",
+  "level": "A2",
+  "title": "Tigre et Éléphant à la source",
+  "artist": "Alexandre-Gabriel Decamps",
+  "image": "artworks/A2/wikidata-Q29862416.webp"
+ },
+ "préférer|present": {
+  "group": "game",
+  "level": "A2",
+  "title": "Polish Prometheus",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q11822573.webp"
+ },
+ "donner|imparfait": {
+  "group": "fish",
+  "level": "A1",
+  "title": "Kitchen Utensils and Three Herrings or Whitings",
+  "artist": "Jean-Baptiste-Siméon Chardin",
+  "image": "artworks/A1/wikidata-Q104774555.webp"
+ },
+ "valoir|imparfait": {
+  "group": "fish",
+  "level": "B1",
+  "title": "Fish",
+  "artist": "Antoine Vollon",
+  "image": "artworks/B1/wikidata-Q116298578.webp"
+ },
+ "limiter|subjonctif": {
+  "group": "fish",
+  "level": "B2",
+  "title": "Deux harengs",
+  "artist": "Frédéric Bazille",
+  "image": "artworks/B2/wikidata-Q115652280.webp"
+ },
+ "déduire|futur": {
+  "group": "fish",
+  "level": "C1",
+  "title": "Nature morte aux grondins",
+  "artist": "Louis Valtat",
+  "image": "artworks/C1/wikidata-Q131438688.webp"
+ },
+ "exprimer|subjonctif": {
+  "group": "fish",
+  "level": "B1",
+  "title": "Still Life",
+  "artist": "François Bonvin",
+  "image": "artworks/B1/wikidata-Q107353563.webp"
+ },
+ "devenir|imparfait": {
+  "group": "fish",
+  "level": "A2",
+  "title": "Still Life with Herring, Bread, and Cheese",
+  "artist": "Alexandre-Gabriel Decamps",
+  "image": "artworks/A2/cma-150043.webp"
+ },
+ "connaître|conditionnel": {
+  "group": "fish",
+  "level": "A2",
+  "title": "Still Life with Pipe and Matches and Still Life with Herring, Bread, and Cheese (pair)",
+  "artist": "Alexandre-Gabriel Decamps",
+  "image": "artworks/A2/cma-150041.webp"
+ },
+ "revenir|present": {
+  "group": "death",
+  "level": "A2",
+  "title": "Study of the Head of a Corpse",
+  "artist": "Charles-Émile-Callande de Champmartin",
+  "image": "artworks/A2/wikidata-Q20276064.webp"
+ },
+ "se reposer|conditionnel": {
+  "group": "death",
+  "level": "A2",
+  "title": "Head of a Guillotined Man",
+  "artist": "Théodore Géricault",
+  "image": "artworks/A2/wikidata-Q20275900.webp"
+ },
+ "répondre|futur": {
+  "group": "death",
+  "level": "A2",
+  "title": "La Femme de l'artiste, Louise Vernet, sur son lit de mort",
+  "artist": "Paul Delaroche",
+  "image": "artworks/A2/wikidata-Q111987262.webp"
+ },
+ "descendre|present": {
+  "group": "death",
+  "level": "A2",
+  "title": "Napoléon sur son lit de mort, 5 mai 1821",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q108927330.webp"
+ },
+ "visiter|bonus": {
+  "group": "death",
+  "level": "A2",
+  "title": "General Letellier on His Deathbed",
+  "artist": "Théodore Géricault",
+  "image": "artworks/A2/wikidata-Q126118963.webp"
+ },
+ "courir|futur": {
+  "group": "death",
+  "level": "A2",
+  "title": "Cheval mort",
+  "artist": "Théodore Géricault",
+  "image": "artworks/A2/wikidata-Q124331224.webp"
+ },
+ "souffrir|passe": {
+  "group": "death",
+  "level": "A2",
+  "title": "Study of a Dead Horse",
+  "artist": "Théodore Géricault",
+  "image": "artworks/A2/wikidata-Q18600976.webp"
+ },
+ "communiquer|imparfait": {
+  "group": "death",
+  "level": "B1",
+  "title": "Arab and a Dead Horse",
+  "artist": "Rosa Bonheur",
+  "image": "artworks/B1/wikidata-Q119080457.webp"
+ },
+ "faire|present": {
+  "group": "death",
+  "level": "A1",
+  "title": "La mort de Saint Joseph",
+  "artist": "Jacques Stella",
+  "image": "artworks/A1/wikidata-Q106306177.webp"
+ },
+ "savoir|passe": {
+  "group": "death",
+  "level": "A1",
+  "title": "Mort de Caton d'Utique",
+  "artist": "Pierre-Narcisse Guérin",
+  "image": "artworks/A1/wikidata-Q115270456.webp"
+ },
+ "devoir|passe": {
+  "group": "death",
+  "level": "A1",
+  "title": "The Death of Socrates",
+  "artist": "Jacques-Louis David",
+  "image": "artworks/A1/met-436105.webp"
+ },
+ "prendre|passe": {
+  "group": "death",
+  "level": "A1",
+  "title": "Atala portée au tombeau",
+  "artist": "Anne-Louis Girodet",
+  "image": "artworks/A1/wikidata-Q117435356.webp"
+ },
+ "prendre|imparfait": {
+  "group": "death",
+  "level": "A1",
+  "title": "La Mort du maréchal Lannes, duc de Montebello",
+  "artist": "Pierre-Narcisse Guérin",
+  "image": "artworks/A1/wikidata-Q121890101.webp"
+ },
+ "falloir|imparfait": {
+  "group": "death",
+  "level": "A1",
+  "title": "The Entombment of Atala",
+  "artist": "Anne-Louis Girodet",
+  "image": "artworks/A1/wikidata-Q119030215.webp"
+ },
+ "falloir|futur": {
+  "group": "death",
+  "level": "A1",
+  "title": "La Mort de Priam",
+  "artist": "Pierre-Narcisse Guérin",
+  "image": "artworks/A1/wikidata-Q122389396.webp"
+ },
+ "attendre|present": {
+  "group": "death",
+  "level": "A1",
+  "title": "La mort de Didon",
+  "artist": "Sébastien Bourdon",
+  "image": "artworks/A1/wikidata-Q106376261.webp"
+ },
+ "comprendre|subjonctif": {
+  "group": "death",
+  "level": "A1",
+  "title": "The Death of Brutus",
+  "artist": "Pierre-Narcisse Guérin",
+  "image": "artworks/A1/wikidata-Q132176194.webp"
+ },
+ "travailler|conditionnel": {
+  "group": "death",
+  "level": "A1",
+  "title": "The Death of Priam",
+  "artist": "Jean-Baptiste Regnault",
+  "image": "artworks/A1/wikidata-Q114918963.webp"
+ },
+ "lire|subjonctif": {
+  "group": "death",
+  "level": "A1",
+  "title": "Descente de croix",
+  "artist": "Sébastien Bourdon",
+  "image": "artworks/A1/wikidata-Q110890525.webp"
+ },
+ "lire|futur": {
+  "group": "death",
+  "level": "A1",
+  "title": "Pyrame et Thisbé",
+  "artist": "Laurent de La Hyre",
+  "image": "artworks/A1/wikidata-Q117306440.webp"
+ },
+ "tourner|passe": {
+  "group": "death",
+  "level": "A2",
+  "title": "La mort de l'espion Morris",
+  "artist": "Camille Roqueplan",
+  "image": "artworks/A2/wikidata-Q72800402.webp"
+ },
+ "tourner|subjonctif": {
+  "group": "death",
+  "level": "A2",
+  "title": "Tintoret peignant sa fille morte",
+  "artist": "Léon Cogniet",
+  "image": "artworks/A2/wikidata-Q17640047.webp"
+ },
+ "reprendre|futur": {
+  "group": "death",
+  "level": "A2",
+  "title": "Figure d'ange représentant Mademoiselle de Montblanc après sa mort",
+  "artist": "Ary Scheffer",
+  "image": "artworks/A2/wikidata-Q106594849.webp"
+ },
+ "servir|futur": {
+  "group": "death",
+  "level": "A2",
+  "title": "Cardinal Mazarin dying",
+  "artist": "Paul Delaroche",
+  "image": "artworks/A2/wikidata-Q136483365.webp"
+ },
+ "retourner|bonus": {
+  "group": "death",
+  "level": "A2",
+  "title": "Head of a Shipwrecked Man",
+  "artist": "Théodore Géricault",
+  "image": "artworks/A2/wikidata-Q114973530.webp"
+ },
+ "emmener|subjonctif": {
+  "group": "death",
+  "level": "A2",
+  "title": "Head of a woundet Man",
+  "artist": "Théodore Géricault",
+  "image": "artworks/A2/wikidata-Q116167899.webp"
+ },
+ "recevoir|imparfait": {
+  "group": "death",
+  "level": "A2",
+  "title": "Death of Prince Poniatowski on October 19th. 1813",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q123029750.webp"
+ },
+ "courir|passe": {
+  "group": "death",
+  "level": "A2",
+  "title": "Orpheus Mourning the Death of Eurydice",
+  "artist": "Ary Scheffer",
+  "image": "artworks/A2/wikidata-Q131299433.webp"
+ },
+ "compter|present": {
+  "group": "death",
+  "level": "A2",
+  "title": "Une Tombe en terre d'Afrique",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q134895223.webp"
+ },
+ "coûter|imparfait": {
+  "group": "death",
+  "level": "A2",
+  "title": "Mort d'Elisabeth, reine d'Angleterre, en 1603",
+  "artist": "Paul Delaroche",
+  "image": "artworks/A2/wikidata-Q29857685.webp"
+ },
+ "réserver|subjonctif": {
+  "group": "death",
+  "level": "A2",
+  "title": "Napoleon Rising Out of His Tomb",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q139418199.webp"
+ },
+ "souffrir|conditionnel": {
+  "group": "death",
+  "level": "A2",
+  "title": "Funérailles d’un officier de marine sous Louis XVI",
+  "artist": "Eugène Isabey",
+  "image": "artworks/A2/wikidata-Q124479033.webp"
+ },
+ "se sentir|conditionnel": {
+  "group": "death",
+  "level": "A2",
+  "title": "Cavaliers arabes emportant leurs morts, après une affaire contre des spahis",
+  "artist": "Théodore Chassériau",
+  "image": "artworks/A2/wikidata-Q29863078.webp"
+ },
+ "se dépêcher|bonus": {
+  "group": "death",
+  "level": "A2",
+  "title": "Angel of the Death",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q27977558.webp"
+ },
+ "enfreindre|imparfait": {
+  "group": "death",
+  "level": "C1",
+  "title": "Funeral palls 2",
+  "artist": "Émile Bernard",
+  "image": "artworks/C1/wikidata-Q112862014.webp"
+ },
+ "préférer|imparfait": {
+  "group": "death",
+  "level": "A2",
+  "title": "Study of Feet and Hands",
+  "artist": "Théodore Géricault",
+  "image": "artworks/A2/wikidata-Q117281459.webp"
+ },
+ "porter|bonus": {
+  "group": "death",
+  "level": "A1",
+  "title": "Les Saintes Femmes et saint Jean au pied de la croix",
+  "artist": "Charles de La Fosse",
+  "image": "artworks/A1/wikidata-Q138479445.webp"
+ },
+ "quitter|present": {
+  "group": "death",
+  "level": "A2",
+  "title": "Le Retour du Golgotha",
+  "artist": "Paul Delaroche",
+  "image": "artworks/A2/wikidata-Q135984360.webp"
+ },
+ "gagner|conditionnel": {
+  "group": "death",
+  "level": "A2",
+  "title": "Cromwell discovering the coffin of Charles I",
+  "artist": "Paul Delaroche",
+  "image": "artworks/A2/wikidata-Q17176901.webp"
+ },
+ "devoir|bonus": {
+  "group": "violence",
+  "level": "A1",
+  "title": "Justice punishing",
+  "artist": "Noël Coypel",
+  "image": "artworks/A1/wikidata-Q18683689.webp"
+ },
+ "écouter|subjonctif": {
+  "group": "violence",
+  "level": "A1",
+  "title": "L'Enlèvement de Proserpine",
+  "artist": "Joseph-Marie Vien",
+  "image": "artworks/A1/wikidata-Q106575143.webp"
+ },
+ "trouver|imparfait": {
+  "group": "violence",
+  "level": "A1",
+  "title": "Castaways during a sea storm",
+  "artist": "Joseph Vernet",
+  "image": "artworks/A1/wikidata-Q104538306.webp"
+ },
+ "rester|passe": {
+  "group": "violence",
+  "level": "A1",
+  "title": "The Abduction of the Sabine Women",
+  "artist": "Nicolas Poussin",
+  "image": "artworks/A1/met-437329.webp"
+ },
+ "entendre|imparfait": {
+  "group": "violence",
+  "level": "A1",
+  "title": "The sacrifice of Jephtah's daughter",
+  "artist": "Antoine Coypel",
+  "image": "artworks/A1/wikidata-Q116819091.webp"
+ },
+ "marcher|present": {
+  "group": "violence",
+  "level": "A1",
+  "title": "Hercule combattant Achelous",
+  "artist": "Noël Coypel",
+  "image": "artworks/A1/wikidata-Q72377127.webp"
+ },
+ "entrer|bonus": {
+  "group": "violence",
+  "level": "A1",
+  "title": "Salomé with the Head of John the Baptist",
+  "artist": "Simon Vouet",
+  "image": "artworks/A1/wikidata-Q106978991.webp"
+ },
+ "aider|futur": {
+  "group": "violence",
+  "level": "A1",
+  "title": "La prison des Madelonnettes, rue des Fontaines",
+  "artist": "Louis-Léopold Boilly",
+  "image": "artworks/A1/wikidata-Q104371518.webp"
+ },
+ "se coucher|subjonctif": {
+  "group": "violence",
+  "level": "A1",
+  "title": "Clytemnestra hesitates before killing the sleeping Agamemnon",
+  "artist": "Pierre-Narcisse Guérin",
+  "image": "artworks/A1/wikidata-Q23500220.webp"
+ },
+ "se réveiller|imparfait": {
+  "group": "violence",
+  "level": "A1",
+  "title": "Saint Paul Shipwrecked on Malta",
+  "artist": "Laurent de La Hyre",
+  "image": "artworks/A1/wikidata-Q18574087.webp"
+ },
+ "suivre|conditionnel": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Assassination",
+  "artist": "Eugène Devéria",
+  "image": "artworks/A2/wikidata-Q103834288.webp"
+ },
+ "croire|futur": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Combat devant l'Hôtel de Ville le 28 juillet 1830",
+  "artist": "Jean-Victor Schnetz",
+  "image": "artworks/A2/wikidata-Q104445708.webp"
+ },
+ "arrêter|passe": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Madame Lavergne et son mari sur la charette des condamnés ?",
+  "artist": "Achille Devéria",
+  "image": "artworks/A2/wikidata-Q115268880.webp"
+ },
+ "arrêter|subjonctif": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Femme assassinée",
+  "artist": "Jean-Victor Schnetz",
+  "image": "artworks/A2/wikidata-Q112861835.webp"
+ },
+ "rendre|futur": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Punishment of Cain",
+  "artist": "Théodore Chassériau",
+  "image": "artworks/A2/wikidata-Q106865414.webp"
+ },
+ "rendre|conditionnel": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Sequel to a duel",
+  "artist": "Paul Delaroche",
+  "image": "artworks/A2/wikidata-Q111231704.webp"
+ },
+ "retrouver|present": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Siege of the Citadel of Antwerp, December 22nd 1832",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q106205146.webp"
+ },
+ "changer|bonus": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Judith and Holofernes",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q106241116.webp"
+ },
+ "quitter|conditionnel": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The capture of Constantine. October 13, 1837",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q107289291.webp"
+ },
+ "espérer|present": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Assassination of the Duke of Guise",
+  "artist": "Paul Delaroche",
+  "image": "artworks/A2/wikidata-Q17174298.webp"
+ },
+ "gagner|bonus": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Le naufrage de l'Austria",
+  "artist": "Eugène Isabey",
+  "image": "artworks/A2/wikidata-Q106617299.webp"
+ },
+ "continuer|subjonctif": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Siege of Saragossa",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q113651026.webp"
+ },
+ "rappeler|conditionnel": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Joan of Arc is interrogated by The Cardinal of Winchester in her prison",
+  "artist": "Paul Delaroche",
+  "image": "artworks/A2/wikidata-Q17631000.webp"
+ },
+ "rappeler|bonus": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Naufrage du trois-mâts Emily en 1823",
+  "artist": "Eugène Isabey",
+  "image": "artworks/A2/wikidata-Q106671651.webp"
+ },
+ "emporter|imparfait": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Arab Chiefs Challenging each other to Single Combat under the Ramparts of a City",
+  "artist": "Théodore Chassériau",
+  "image": "artworks/A2/wikidata-Q17491031.webp"
+ },
+ "préférer|futur": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Macbeth and the Three Witches",
+  "artist": "Théodore Chassériau",
+  "image": "artworks/A2/wikidata-Q17493946.webp"
+ },
+ "préférer|bonus": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Duel",
+  "artist": "Eugène Isabey",
+  "image": "artworks/A2/wikidata-Q106859427.webp"
+ },
+ "voyager|passe": {
+  "group": "violence",
+  "level": "A2",
+  "title": "César-René-Marie-François-Rodolphe de Vachon, Marquis de Belmont-Briançon, a battlefield beyond",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q119794842.webp"
+ },
+ "perdre|present": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Shipwrecking of three-masted ship Emily 1823",
+  "artist": "Eugène Isabey",
+  "image": "artworks/A2/wikidata-Q107739456.webp"
+ },
+ "perdre|futur": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Combat",
+  "artist": "Alfred de Dreux",
+  "image": "artworks/A2/wikidata-Q90735755.webp"
+ },
+ "compter|futur": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Charles I Insulted by Cromwell's Soldiers",
+  "artist": "Paul Delaroche",
+  "image": "artworks/A2/wikidata-Q2959421.webp"
+ },
+ "coûter|conditionnel": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Naufrage",
+  "artist": "Eugène Isabey",
+  "image": "artworks/A2/wikidata-Q114176139.webp"
+ },
+ "manquer|passe": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Roman Emperor on Horseback and His Slave Hit by Lightning",
+  "artist": "Théodore Chassériau",
+  "image": "artworks/A2/wikidata-Q27030930.webp"
+ },
+ "cuisiner|subjonctif": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Italian Brigands Surprised by Papal Troops",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q18748591.webp"
+ },
+ "nettoyer|subjonctif": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Slave market",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q19888135.webp"
+ },
+ "s’asseoir|bonus": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Defeat of the Cimbri",
+  "artist": "Alexandre-Gabriel Decamps",
+  "image": "artworks/A2/wikidata-Q29862378.webp"
+ },
+ "se promener|present": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Taking of the Malakoff Redoubt",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q26869832.webp"
+ },
+ "se sentir|imparfait": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Wounded Arab Soldier",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q27955015.webp"
+ },
+ "s’amuser|present": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Raft of the Medusa",
+  "artist": "Théodore Géricault",
+  "image": "artworks/A2/wikidata-Q212616.webp"
+ },
+ "s’excuser|conditionnel": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Zouaves at the Malakoff",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q28024538.webp"
+ },
+ "imaginer|subjonctif": {
+  "group": "violence",
+  "level": "B1",
+  "title": "Siege of a city by the Romans",
+  "artist": "Gustave Brion",
+  "image": "artworks/B1/wikidata-Q17495623.webp"
+ },
+ "établir|passe": {
+  "group": "violence",
+  "level": "B1",
+  "title": "1805, Cuirassiers Before the Charge",
+  "artist": "Jean-Louis-Ernest Meissonier",
+  "image": "artworks/B1/wikidata-Q15973110.webp"
+ },
+ "paraître|subjonctif": {
+  "group": "violence",
+  "level": "B1",
+  "title": "The siege of Paris",
+  "artist": "Jean-Louis-Ernest Meissonier",
+  "image": "artworks/B1/wikidata-Q17493359.webp"
+ },
+ "se laver|passe": {
+  "group": "violence",
+  "level": "A1",
+  "title": "Fury of Achilles",
+  "artist": "Charles-Antoine Coypel",
+  "image": "artworks/A1/wikidata-Q21727796.webp"
+ },
+ "se coucher|imparfait": {
+  "group": "violence",
+  "level": "A1",
+  "title": "The Oath of Catiline (after Salvator Rosa)",
+  "artist": "Joseph-Marie Vien",
+  "image": "artworks/A1/wikidata-Q119824109.webp"
+ },
+ "laisser|imparfait": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Dante and Virgil Meeting the Shades of Francesca da Rimini and Paolo",
+  "artist": "Ary Scheffer",
+  "image": "artworks/A2/cma-150119.webp"
+ },
+ "revenir|conditionnel": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Count Eudes defends Paris",
+  "artist": "Jean-Victor Schnetz",
+  "image": "artworks/A2/wikidata-Q3228402.webp"
+ },
+ "tomber|present": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Somosierra",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q104755186.webp"
+ },
+ "retrouver|futur": {
+  "group": "violence",
+  "level": "A2",
+  "title": "La Lecture de la sentence de Marie Stuart by Eugène Devéria",
+  "artist": "Eugène Devéria",
+  "image": "artworks/A2/wikidata-Q17280656.webp"
+ },
+ "monter|imparfait": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Princes in the Tower (Edward V and the Duke of York)",
+  "artist": "Paul Delaroche",
+  "image": "artworks/A2/wikidata-Q119701936.webp"
+ },
+ "apprendre|conditionnel": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Arabs Skirmishing in the Mountains",
+  "artist": "Eugène Delacroix",
+  "image": "artworks/A2/nga-50686.webp"
+ },
+ "reprendre|subjonctif": {
+  "group": "violence",
+  "level": "A2",
+  "title": "La Ronde du Sabbat",
+  "artist": "Louis Boulanger",
+  "image": "artworks/A2/wikidata-Q97606651.webp"
+ },
+ "continuer|present": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Mary Stuart Swearing Revenge",
+  "artist": "Théodore Chassériau",
+  "image": "artworks/A2/wikidata-Q124519880.webp"
+ },
+ "continuer|passe": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Children of Edward",
+  "artist": "Paul Delaroche",
+  "image": "artworks/A2/wikidata-Q17190332.webp"
+ },
+ "emmener|present": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Women of Souli",
+  "artist": "Ary Scheffer",
+  "image": "artworks/A2/wikidata-Q115739419.webp"
+ },
+ "vendre|conditionnel": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Andromeda chained to the Rock by the Nereids",
+  "artist": "Théodore Chassériau",
+  "image": "artworks/A2/wikidata-Q19801587.webp"
+ },
+ "recevoir|passe": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Dante and Virgil with Paolo and Francesca",
+  "artist": "Ary Scheffer",
+  "image": "artworks/A2/wikidata-Q131299393.webp"
+ },
+ "courir|conditionnel": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Scene from the Gallic Wars: The Gaul Littavicus, Betraying the Roman Cause, Flees to Gergovie to Support Vercingétorix",
+  "artist": "Théodore Chassériau",
+  "image": "artworks/A2/wikidata-Q19913469.webp"
+ },
+ "coûter|present": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Crossing of the Arcole Bridge",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q136768128.webp"
+ },
+ "compter|subjonctif": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Hurricane before Saint-Malo",
+  "artist": "Eugène Isabey",
+  "image": "artworks/A2/wikidata-Q114052076.webp"
+ },
+ "réserver|present": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Banquo's Ghost",
+  "artist": "Théodore Chassériau",
+  "image": "artworks/A2/wikidata-Q27313254.webp"
+ },
+ "réparer|futur": {
+  "group": "violence",
+  "level": "A2",
+  "title": "The Wreck",
+  "artist": "Eugène Isabey",
+  "image": "artworks/A2/wikidata-Q119083761.webp"
+ },
+ "remplir|bonus": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Mazeppa",
+  "artist": "Théodore Géricault",
+  "image": "artworks/A2/wikidata-Q134893587.webp"
+ },
+ "grandir|imparfait": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Greek Women Plead for the Virgin's Help",
+  "artist": "Ary Scheffer",
+  "image": "artworks/A2/wikidata-Q23949060.webp"
+ },
+ "rencontrer|present": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Scene from the French Campaign of 1814",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q20201265.webp"
+ },
+ "se souvenir|present": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Defending the Chateâu",
+  "artist": "Eugène Isabey",
+  "image": "artworks/A2/wikidata-Q140369205.webp"
+ },
+ "connaître|passe": {
+  "group": "death",
+  "level": "A2",
+  "title": "Paysage italien au tombeau",
+  "artist": "Théodore Géricault",
+  "image": "artworks/A2/wikidata-Q104443828.webp"
+ },
+ "apprendre|bonus": {
+  "group": "violence",
+  "level": "A2",
+  "title": "La Captive",
+  "artist": "Théodore Chassériau",
+  "image": "artworks/A2/wikidata-Q115860726.webp"
+ },
+ "descendre|bonus": {
+  "group": "game",
+  "level": "A2",
+  "title": "Portrait de la comtesse de Ranchicourt partant pour la chasse à courre",
+  "artist": "Théodore Chassériau",
+  "image": "artworks/A2/wikidata-Q124479098.webp"
+ },
+ "gagner|futur": {
+  "group": "game",
+  "level": "A2",
+  "title": "Portrait du comte Oscar de Ranchicourt partant pour la chasse à courre",
+  "artist": "Théodore Chassériau",
+  "image": "artworks/A2/wikidata-Q124479099.webp"
+ },
+ "gagner|subjonctif": {
+  "group": "game",
+  "level": "A2",
+  "title": "Le garde-chasse",
+  "artist": "Alexandre-Gabriel Decamps",
+  "image": "artworks/A2/wikidata-Q114176127.webp"
+ },
+ "recevoir|futur": {
+  "group": "game",
+  "level": "A2",
+  "title": "Départ pour la chasse",
+  "artist": "Alfred de Dreux",
+  "image": "artworks/A2/wikidata-Q93897363.webp"
+ },
+ "remercier|present": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Study of Olympe Pelissier as Judith",
+  "artist": "Horace Vernet",
+  "image": "artworks/A2/wikidata-Q20539373.webp"
+ },
+ "remercier|subjonctif": {
+  "group": "violence",
+  "level": "A2",
+  "title": "Après le duel",
+  "artist": "Eugène Isabey",
+  "image": "artworks/A2/wikidata-Q124479032.webp"
+ },
+ "se reposer|passe": {
+  "group": "game",
+  "level": "A2",
+  "title": "Chiens de chasse au repos",
+  "artist": "Alexandre-Gabriel Decamps",
+  "image": "artworks/A2/wikidata-Q29862394.webp"
+ },
+ "contrecarrer|futur": {
+  "group": "game",
+  "level": "C1",
+  "title": "The Hunting Party",
+  "artist": "Pierre Bonnard",
+  "image": "artworks/C1/wikidata-Q108187496.webp"
+ }
+}

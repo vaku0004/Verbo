@@ -10,7 +10,8 @@
     const m=artNorm(medium), t=artNorm(type);
     return t==='painting' && paintingMedia.test(m) && !excludedArt.test(artNorm([type,medium,title,file].join(' '))) && safeArtTitle(title);
   };
-  const safeArtTitle = title=>!/\b(nude|naked|nu|nue|baigneuse|bather|toilette|massacre|execution|martyr|dead body|suicide|rape|battle|bataille|murder|crucifixion)\b/i.test(artNorm(title));
+  // Positive subjects only: no death, violence, hunting, dead game or nudity.
+  const safeArtTitle = title=>!/\b(nude|naked|nu|nue|baigneuse|bather|toilette|massacre|execution|martyr|dead|death|dying|mort de|la mort|lit de mort|deathbed|corpse|cadavre|guillotined|wounded|blesse|suicide|rape|viol|battle|bataille|combat|siege|murder|assassination|assassinat|crucifixion|descente de croix|entombment|tombeau|funeral|funerailles|hunt|hunting|chasse|battue|gibier|hare|hares|rabbit|rabbits|lievre|lapin|pheasant|partridge|fowl|vanneau|heron|herring|harengs|grondins|fish|meat|judith|holofernes|salome|sabine|abduction|enlevement|shipwreck|shipwrecked|naufrage|wreck|duel|captive|slave|brigands|poacher|witches|sabbat|prometheus|mazeppa|ghost)\b/i.test(artNorm(title));
   const commonsPainting = (page,m,title) => {
     const value=k=>plain(m[k]?.value);
     const medium=value('Medium')||value('Technique');
@@ -57,10 +58,10 @@
   window.VerboMuseumFor=word=>assignments.get(word);
   window.VerboMuseums=museums;
   let fixed={},fixedByKey={};
-  const catalogReady=get('./art-collection.json?v=a1-tivoli-v1').then(data=>{fixed=data.works||{};fixedByKey=data.byKey||{};return fixed;}).catch(()=>({}));
+  const catalogReady=get('./art-collection.json?v=positive-art-v1').then(data=>{fixed=data.works||{};fixedByKey=data.byKey||{};return fixed;}).catch(()=>({}));
   // A fixed catalog takes priority; absent entries remain pending, never assigned to another artist.
   const cache=new Map();
-  const safeTitle=t=>!/(\bnude\b|\bnaked\b|\bnu\b|\bnue\b|\bbaigneuse|\bbather|\btoilette|\bmassacre|\bexecution|\bmartyr|\bdead body)/i.test(t||'');
+  const safeTitle=t=>safeArtTitle(t||'');
   async function artistPool(artist){
     const p=new URLSearchParams({q:artist,limit:'100',fields:'id,title,artist_title,artist_display,image_id,is_public_domain,artwork_type_title,medium_display,date_display'});
     const d=await get('https://api.artic.edu/api/v1/artworks/search?'+p);
