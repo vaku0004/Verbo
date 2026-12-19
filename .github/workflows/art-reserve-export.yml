@@ -1,0 +1,57 @@
+name: Export positive art candidates for review
+on:
+  push:
+    branches: [art-review-tools]
+    paths: ['.github/workflows/art-reserve-export.yml', 'tools/positive_art_candidates.py']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: art-review-export
+  cancel-in-progress: true
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: french-static-*
+          run-id: 47746162946
+          github-token: ${{ github.token }}
+          path: previous-static
+      - run: python3 -m pip install Pillow
+      - name: Collect reserve pool
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, shutil
+          out = pathlib.Path('review/reserve'); out.mkdir(parents=True, exist_ok=True)
+          pool = {}
+          for d in sorted(pathlib.Path('previous-static').iterdir()):
+              level = d.name.split('-')[-1]
+              m = json.loads((d/'manifest.json').read_text())
+              kept = []
+              for w in m.get('reserve', {}).get(level, []):
+                  src = d/w['image']
+                  if not src.is_file(): continue
+                  dest = out/level/src.name; dest.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copyfile(src, dest)
+                  kept.append(dict(w, review_image=str(dest)))
+              pool[level] = kept
+              print(level, len(kept), 'reserve exported')
+          (out/'reserve.json').write_text(json.dumps(pool, ensure_ascii=False, indent=1))
+          PY
+      - name: Search new positive paintings
+        continue-on-error: true
+        run: python3 tools/positive_art_candidates.py review/new art-collection.json
+      - name: Push review branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan art-review
+          git rm -rq --cached .
+          git add review
+          git commit -qm "Positive art candidates for visual review"
+          git push -f origin art-review
