@@ -58,7 +58,7 @@
   window.VerboMuseumFor=word=>assignments.get(word);
   window.VerboMuseums=museums;
   let fixed={},fixedByKey={};
-  const catalogReady=get('./art-collection.json?v=positive-art-v2').then(data=>{fixed=data.works||{};fixedByKey=data.byKey||{};return fixed;}).catch(()=>({}));
+  const catalogReady=get('./art-collection.json?v=positive-art-v3').then(data=>{fixed=data.works||{};fixedByKey=data.byKey||{};return fixed;}).catch(()=>({}));
   // A fixed catalog takes priority; absent entries remain pending, never assigned to another artist.
   const cache=new Map();
   const safeTitle=t=>safeArtTitle(t||'');
