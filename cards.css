@@ -114,6 +114,8 @@ html { scrollbar-gutter: stable; }
   object-position: center top;
 }
 [data-verbo-art-frame] img {cursor:zoom-in}
+/* Card thumbnails are zoomed 15% to hide thin frames and uneven edges; the full-size dialog is unaffected. */
+:is([data-verbo-art-frame], [data-verb-art], .guest-museum-art) img {transform:scale(1.15);transform-origin:50% 50%}
 
 [data-verb-art] {min-height:130px}
 [data-verb-art] img {transition:filter .45s ease,opacity .45s ease}
