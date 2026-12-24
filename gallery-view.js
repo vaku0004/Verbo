@@ -5,8 +5,8 @@
   const initial = Verbo.settings();
   let view = ['hierarchy', 'masonry'].includes(initial.galleryView) ? 'masonry' : 'grid';
   // Optional: sort all paintings by year (oldest first). Off by default, so the gallery keeps its level order.
-  let byYear = initial.gallerySort === 'year';
-  const sortButton = document.querySelector('[data-gallery-sort="year"]');
+  let sortMode = ['year', 'artist'].includes(initial.gallerySort) ? initial.gallerySort : 'level';
+  const sortButtons = [...document.querySelectorAll('[data-gallery-sort]')];
 
   const { activeAccount, progress } = Verbo.syncStorage;
   const recorded = progress(activeAccount());
@@ -94,13 +94,28 @@
     const match = String(item.poster?.year ?? '').match(/\d{4}/);
     return match ? Number(match[0]) : Infinity;
   };
-  const sortKey = item => byYear ? (Number.isFinite(yearOf(item)) ? Math.floor(yearOf(item) / 10) * 10 : 'none') : item.level;
-  function yearHeading(item) {
-    const decade = sortKey(item);
+  const artistOf = item => String(item.poster?.artist ?? '').trim();
+  // Sort by surname (the last word of the name): "Jean-Baptiste Chardin" -> "chardin".
+  const surname = item => artistOf(item).split(/\s+/).at(-1).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const sortKey = item => {
+    if (sortMode === 'year') return Number.isFinite(yearOf(item)) ? Math.floor(yearOf(item) / 10) * 10 : 'none';
+    if (sortMode === 'artist') return artistOf(item) || 'none';
+    return item.level;
+  };
+  function sortHeading(item) {
+    const key = sortKey(item);
+    const text = key === 'none' ? (sortMode === 'year' ? 'Без даты' : 'Художник не указан')
+      : sortMode === 'year' ? key + '-е' : key;
     const heading = element('div', '', 'verbo-gallery-level');
-    heading.append(element('h2', decade === 'none' ? 'Без даты' : decade + '-е', 'font-display text-headline-lg'));
+    heading.append(element('h2', text, 'font-display text-headline-lg'));
     return heading;
   }
+  const compareBy = {
+    year: (a, b) => (yearOf(a) - yearOf(b) || 0) || byLevel(a, b),
+    artist: (a, b) => (!artistOf(a) - !artistOf(b)) || collator.compare(surname(a), surname(b))
+      || collator.compare(artistOf(a), artistOf(b)) || (yearOf(a) - yearOf(b) || 0) || byLevel(a, b),
+    level: byLevel
+  };
 
   function galleryGroups(sorted) {
     const groups = [];
@@ -116,7 +131,7 @@
   function renderGroups(sorted) {
     let rowIndex = 0;
     for (const group of galleryGroups(sorted)) {
-      grid.appendChild(byYear ? yearHeading(group.items[0]) : levelHeading(group.items[0]));
+      grid.appendChild(sortMode === 'level' ? levelHeading(group.items[0]) : sortHeading(group.items[0]));
       const cards = group.items.map(artworkCard);
       if (view === 'grid') {
         for (const card of cards) grid.appendChild(card);
@@ -145,10 +160,8 @@
       grid.textContent = 'Пока нет открытых картин. Выполните упражнение, чтобы пополнить коллекцию.';
       return;
     }
-    if (sortButton) sortButton.setAttribute('aria-pressed', String(byYear));
-    renderGroups([...items].sort(byYear
-      ? (a, b) => (yearOf(a) - yearOf(b) || 0) || byLevel(a, b)
-      : byLevel));
+    sortButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.gallerySort === sortMode)));
+    renderGroups([...items].sort(compareBy[sortMode]));
   }
 
   buttons.forEach(button => button.addEventListener('click', () => {
@@ -158,11 +171,12 @@
     Verbo.setSetting('galleryView', view);
     render();
   }));
-  sortButton?.addEventListener('click', () => {
-    byYear = !byYear;
-    Verbo.setSetting('gallerySort', byYear ? 'year' : 'level');
+  sortButtons.forEach(button => button.addEventListener('click', () => {
+    // Clicking the active button turns sorting off and returns to the default order by level.
+    sortMode = sortMode === button.dataset.gallerySort ? 'level' : button.dataset.gallerySort;
+    Verbo.setSetting('gallerySort', sortMode);
     render();
-  });
+  }));
   render();
   if (items.length) window.VerboDecorateGallery(items, render);
 })();
