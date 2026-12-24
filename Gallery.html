@@ -169,7 +169,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css?v=shared-sizing-v4">
 
-  <link rel="stylesheet" href="cards.css?v=zoom15-v1">
+  <link rel="stylesheet" href="cards.css?v=sort-year-v1">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="gallery-shell--desktop min-h-[1024px] flex flex-col justify-between mx-auto py-gutter-lg gap-gutter-xl" data-page="gallery" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -246,6 +246,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </svg>
             </button>
           </div>
+          <button type="button" class="verbo-gallery-sort" data-gallery-sort="year" aria-pressed="false" aria-controls="gallery-grid" title="Показать картины от старых к новым">По годам ↑</button>
         </div>
         <div id="gallery-grid" data-card-layout="desktop" class="verbo-card-grid grid items-stretch">
           <!-- Rendered by JS -->
@@ -255,7 +256,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script src="gallery-view.js?v=14"></script>
+  <script src="gallery-view.js?v=sort-year-v1"></script>
 
 
 </body></html>

@@ -346,6 +346,18 @@ html { scrollbar-gutter: stable; }
   outline: 2px solid #1c1b1b;
   outline-offset: 2px;
 }
+.verbo-gallery-sort {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  cursor: pointer;
+  border: 1px solid #c4c7c7;
+  border-radius: 999px;
+  background: #fff;
+  color: #1c1b1b;
+  font-size: 0.875rem;
+}
+.verbo-gallery-sort[aria-pressed="true"] {background:#1c1b1b;border-color:#1c1b1b;color:#fff}
+.verbo-gallery-sort:focus-visible {outline:2px solid #1c1b1b;outline-offset:2px}
 #gallery-grid[data-layout="masonry"] {
   display: flex;
   flex-direction: column;

@@ -4,6 +4,9 @@
   const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
   const initial = Verbo.settings();
   let view = ['hierarchy', 'masonry'].includes(initial.galleryView) ? 'masonry' : 'grid';
+  // Optional: sort all paintings by year (oldest first). Off by default, so the gallery keeps its level order.
+  let byYear = initial.gallerySort === 'year';
+  const sortButton = document.querySelector('[data-gallery-sort="year"]');
 
   const { activeAccount, progress } = Verbo.syncStorage;
   const recorded = progress(activeAccount());
@@ -87,10 +90,22 @@
     return heading;
   }
 
+  const yearOf = item => {
+    const match = String(item.poster?.year ?? '').match(/\d{4}/);
+    return match ? Number(match[0]) : Infinity;
+  };
+  const sortKey = item => byYear ? (Number.isFinite(yearOf(item)) ? Math.floor(yearOf(item) / 10) * 10 : 'none') : item.level;
+  function yearHeading(item) {
+    const decade = sortKey(item);
+    const heading = element('div', '', 'verbo-gallery-level');
+    heading.append(element('h2', decade === 'none' ? 'Без даты' : decade + '-е', 'font-display text-headline-lg'));
+    return heading;
+  }
+
   function galleryGroups(sorted) {
     const groups = [];
     for (const item of sorted) {
-      const key = item.level;
+      const key = sortKey(item);
       const group = groups.at(-1);
       if (group && group.key === key) group.items.push(item);
       else groups.push({ key, items: [item] });
@@ -101,7 +116,7 @@
   function renderGroups(sorted) {
     let rowIndex = 0;
     for (const group of galleryGroups(sorted)) {
-      grid.appendChild(levelHeading(group.items[0]));
+      grid.appendChild(byYear ? yearHeading(group.items[0]) : levelHeading(group.items[0]));
       const cards = group.items.map(artworkCard);
       if (view === 'grid') {
         for (const card of cards) grid.appendChild(card);
@@ -130,7 +145,10 @@
       grid.textContent = 'Пока нет открытых картин. Выполните упражнение, чтобы пополнить коллекцию.';
       return;
     }
-    renderGroups([...items].sort(byLevel));
+    if (sortButton) sortButton.setAttribute('aria-pressed', String(byYear));
+    renderGroups([...items].sort(byYear
+      ? (a, b) => (yearOf(a) - yearOf(b) || 0) || byLevel(a, b)
+      : byLevel));
   }
 
   buttons.forEach(button => button.addEventListener('click', () => {
@@ -140,6 +158,11 @@
     Verbo.setSetting('galleryView', view);
     render();
   }));
+  sortButton?.addEventListener('click', () => {
+    byYear = !byYear;
+    Verbo.setSetting('gallerySort', byYear ? 'year' : 'level');
+    render();
+  });
   render();
   if (items.length) window.VerboDecorateGallery(items, render);
 })();
