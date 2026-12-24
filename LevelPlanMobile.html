@@ -162,8 +162,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const alternate = window.VerboRoutes["plan"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
-  <script src="progress.js?v=completed-cards-v1"></script>
-  <script type="module" src="firebase-progress.js?v=sync-prompt-v1"></script>
+  <script src="progress.js?v=group-gate-v1"></script>
+  <script type="module" src="firebase-progress.js?v=group-gate-v1"></script>
   <script src="conjugation.js?v=300-v1"></script>
   <script src="interface.js" defer></script>
   <link rel="stylesheet" href="page-layout.css?v=shared-sizing-v4">
@@ -642,6 +642,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       groupFilters.style.display = locked ? 'none' : '';
       if (locked) return;
 
+      const openGroups = Verbo.unlockedGroups(currentLevel);
       const groups = Verbo.groupOrder(currentLevel).map(name => data.groups[Verbo.groupNames.indexOf(name)]);
       groups.forEach(group => {
         const tab = document.createElement('button');
@@ -649,7 +650,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         tab.type = 'button';
         tab.className = 'px-gutter-sm py-gutter-xs rounded-full border font-label text-label-sm '
           + (selected ? 'bg-light-primary text-light-on-primary border-light-primary' : 'border-light-outline-variant');
-        tab.textContent = group.title;
+        const groupName = Verbo.groupNames[data.groups.indexOf(group)];
+        const groupOpen = openGroups.includes(groupName);
+        tab.textContent = (groupOpen ? '' : '🔒 ') + group.title;
+        if (!groupOpen) tab.title = 'Откройте ' + Verbo.unlockPercent + '% карточек группы ' + Verbo.previousGroup(currentLevel, groupName);
         tab.setAttribute('aria-pressed', String(selected));
         tab.addEventListener('click', () => {
           currentGroup = Verbo.groupNames[data.groups.indexOf(group)];
@@ -660,6 +664,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       const group = data.groups[Verbo.groupNames.indexOf(currentGroup)];
+      if (!openGroups.includes(currentGroup)) {
+        const before = Verbo.previousGroup(currentLevel, currentGroup);
+        const need = Verbo.groupProgress(currentLevel, before);
+        note.textContent = 'Группа ' + currentGroup + ' закрыта. Откройте ' + threshold + ' карточек группы ' + before
+          + ' (' + need.open + ' / ' + need.required + ').';
+      }
       const counts = { done: 0, progress: 0, ahead: 0 };
       group.verbs.forEach(verb => { counts[verb.state]++; });
       document.getElementById('filter-all-label').textContent = 'Все (' + group.verbs.length + ')';

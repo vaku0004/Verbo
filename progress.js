@@ -193,13 +193,41 @@ window.Verbo = (() => {
     });
     return firstLocked === -1 ? levels : levels.slice(0, firstLocked + 1);
   }
+  // Cards (verb x tense) opened inside one group of one level.
+  function groupProgress(level, group, data = progress()) {
+    const words = curriculum.filter(verb => verb.level === level && verb.group === group);
+    const total = words.length * tenseIds.length;
+    const open = words.reduce((count, verb) =>
+      count + tenseIds.filter(id => data[verb.word]?.[id]?.unlocked).length, 0);
+    return { open, total, required: Math.ceil(total * unlockPercent / 100),
+      percent: total ? Math.floor(100 * open / total) : 0 };
+  }
+  // Inside the level being worked on, the next group opens only after 80% of the previous group's cards.
+  // Levels that are already passed keep all their groups open.
+  function unlockedGroups(level, data = progress()) {
+    const order = groupOrder(level);
+    if (unlockedLevels().at(-1) !== level && unlockedLevels().includes(level)) return order;
+    if (!unlockedLevels().includes(level)) return [];
+    const firstLocked = order.findIndex(group => {
+      const result = groupProgress(level, group, data);
+      return result.total && result.open < result.required;
+    });
+    return firstLocked === -1 ? order : order.slice(0, firstLocked + 1);
+  }
+  function previousGroup(level, group) {
+    const order = groupOrder(level);
+    return order[order.indexOf(group) - 1];
+  }
   function canPractice(word) {
     const verb = entry(word);
-    return Boolean(verb && unlockedLevels().includes(verb.level));
+    if (!verb || !unlockedLevels().includes(verb.level)) return false;
+    // A word that already has progress stays reachable even if its group is still closed.
+    return unlockedGroups(verb.level).includes(verb.group) || Boolean(progress()[verb.word]);
   }
   function practiceVerbs() {
-    const available = unlockedLevels();
-    return curriculum.filter(verb => available.includes(verb.level));
+    const data = progress();
+    const groups = Object.fromEntries(levels.map(level => [level, unlockedGroups(level, data)]));
+    return curriculum.filter(verb => groups[verb.level]?.includes(verb.group) || data[verb.word]);
   }
   function suggestVerb(words, data) {
     return words.find(verb => tenseIds.some(id => !data[verb.word]?.[id]?.solved))
@@ -284,5 +312,5 @@ window.Verbo = (() => {
   }
   return { archive, cards, catalog, allCatalog, day, entry, groupNames, link, names, record, requestedWord, roadmapCards, restoreForms, expireErrors, rowRetryAt, reviewWords,
     setSetting, settings, startDaily, stats, status, streak, todaysVerb, tenseIds,
-    levels, unlockPercent, groupOrder, levelProgress, unlockedLevels, canPractice, practiceVerbs, nextVerb, syncStorage };
+    levels, unlockPercent, groupOrder, levelProgress, groupProgress, unlockedGroups, previousGroup, unlockedLevels, canPractice, practiceVerbs, nextVerb, syncStorage };
 })();

@@ -163,8 +163,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const alternate = window.VerboRoutes["lesson"][Number(deviceChoice ? deviceChoice === 'mobile' : preferMobile)];
     if (!location.pathname.endsWith('/' + alternate)) location.replace(alternate + location.search + location.hash);
   </script>
-  <script src="progress.js?v=completed-cards-v1"></script>
-  <script type="module" src="firebase-progress.js?v=sync-prompt-v1"></script>
+  <script src="progress.js?v=group-gate-v1"></script>
+  <script type="module" src="firebase-progress.js?v=group-gate-v1"></script>
   <script src="lesson-input.js?v=3"></script>
   <script src="conjugation.js?v=300-v1"></script>
   <script src="interface.js?v=lesson-layout" defer></script>
@@ -433,7 +433,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const initialWord = blockedLevel ? Verbo.todaysVerb() : requested || Verbo.todaysVerb();
     if (blockedLevel) {
       const note = document.getElementById('lesson-level-note');
-      note.textContent = 'Уровень ' + blockedLevel + ' закрыт. Для перехода откройте 80% карточек предыдущего уровня.';
+      const blocked = Verbo.entry(requested);
+      if (Verbo.unlockedLevels().includes(blocked.level)) {
+        const before = Verbo.previousGroup(blocked.level, blocked.group);
+        const need = Verbo.groupProgress(blocked.level, before);
+        note.textContent = 'Группа ' + blocked.group + ' закрыта. Откройте ' + Verbo.unlockPercent + '% карточек группы '
+          + before + ' (' + need.open + ' / ' + need.required + ').';
+      } else {
+        note.textContent = 'Уровень ' + blockedLevel + ' закрыт. Для перехода откройте 80% карточек предыдущего уровня.';
+      }
       note.hidden = false;
       const url = new URL(location.href);
       url.searchParams.delete('verb');
@@ -608,6 +616,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 return;
               }
               const previousLevel = Verbo.unlockedLevels().at(-1);
+              const groupsBefore = Verbo.unlockedGroups(VERBS[verbIndex].level || Verbo.entry(VERBS[verbIndex].word).level).length;
               const result = Verbo.record(VERBS[verbIndex].word, tense.id, false, checkedRows);
               const availableLevel = Verbo.unlockedLevels().at(-1);
               if (availableLevel !== previousLevel) {
@@ -618,6 +627,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 plan.textContent = 'Открыть план';
                 note.replaceChildren('Уровень ' + availableLevel + ' открыт. ', plan);
                 note.hidden = false;
+              }
+              else {
+                const lvl = Verbo.entry(VERBS[verbIndex].word).level;
+                const groupsNow = Verbo.unlockedGroups(lvl);
+                if (groupsNow.length > groupsBefore) {
+                  const note = document.getElementById('lesson-level-note');
+                  note.textContent = 'Группа ' + groupsNow.at(-1) + ' открыта.';
+                  note.hidden = false;
+                }
               }
               const restored = Verbo.restoreForms(tense.forms, result);
               tense.forms = tense.forms.map((form, i) => (checkedRows[i] || restored[i].review) ? restored[i] : form);
